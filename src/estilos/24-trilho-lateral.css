@@ -1,0 +1,149 @@
+/* ===== TRILHO LATERAL =====  bolinhas que acompanham a rolagem */
+nav.trilho {
+  position: fixed;
+  z-index: 15;
+  right: 14px;
+  top: 50%;
+  left: auto;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  background: none;
+  clip-path: none;
+  visibility: visible;
+  border-radius: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  --at: #e6ad45;
+}
+nav.trilho a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 30px;
+  padding: 0;
+  background: none !important;
+  border-radius: 0;
+}
+.trilho i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: rgb(186 182 168/0.82);
+  border: 1.5px solid rgb(52 50 42/0.5);
+  box-shadow: 0 0 0 1.5px rgb(255 255 255/0.6);
+  transition:
+    width 0.45s var(--ease),
+    height 0.45s var(--ease),
+    background-color 0.4s,
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+.trilho a:hover i {
+  width: 15px;
+  height: 15px;
+  background: var(--at);
+}
+.trilho [aria-current] i {
+  width: 21px;
+  height: 21px;
+  background: var(--at);
+  border-color: transparent;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255/0.55),
+    0 3px 12px rgb(0 0 0/0.28);
+}
+.trilho[data-c='contato'] {
+  --at: #8f1d18;
+}
+.trilho span {
+  position: absolute;
+  right: 36px;
+  top: 50%;
+  padding: 6px 13px;
+  border-radius: 99px;
+  white-space: nowrap;
+  font: 600 0.8rem/1.4 var(--b);
+  color: #f6f4e4;
+  background: url(/imagens/fosco.png), rgb(8 34 22/0.84);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(8px, -50%);
+  transition:
+    opacity 0.3s,
+    transform 0.4s var(--ease),
+    visibility 0.3s;
+  pointer-events: none;
+}
+.trilho a:hover span,
+.trilho a:focus-visible span,
+.trilho.anda [aria-current] span {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+.trilho:hover a:not(:hover) span {
+  opacity: 0;
+}
+@media (max-width: 760px) {
+  nav.trilho {
+    right: 0;
+  }
+  nav.trilho a {
+    width: 21px;
+    height: 26px;
+  }
+  .trilho i {
+    width: 8px;
+    height: 8px;
+    border-width: 1px;
+    box-shadow: 0 0 0 1px rgb(255 255 255/0.55);
+  }
+  .trilho [aria-current] i {
+    width: 12px;
+    height: 12px;
+  }
+  .trilho span {
+    right: 24px;
+    font-size: 0.76rem;
+  }
+}
+@media (max-height: 430px) {
+  nav.trilho {
+    display: none;
+  }
+}
+.passo p.fecho {
+  margin-top: 20px;
+  font-size: clamp(1.95rem, 3.4vw, 2.5rem);
+  line-height: 1.15;
+  color: #c25f14;
+}
+#reveza {
+  margin-top: 18px;
+  padding: 15px 18px;
+  border-radius: 18px;
+  background: rgb(0 107 84/0.1);
+  color: var(--mata);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+#reveza b {
+  display: block;
+  font-weight: 600;
+  color: var(--esm);
+}
+.dc em.rv {
+  opacity: 0.92;
+  font-weight: 500;
+}
+.pj p.qd {
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 0.88rem;
+}

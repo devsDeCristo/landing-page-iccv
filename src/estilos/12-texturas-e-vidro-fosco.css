@@ -1,0 +1,334 @@
+/* ===== TEXTURAS E VIDRO FOSCO =====
+   Cada seção tem um material; o texto fica em painéis foscos por cima dele. */
+.vidro {
+  --vc: 250 249 238;
+  --va: 0.48;
+  --vb: 15px;
+  border: 1px solid transparent;
+  background: url(/imagens/fosco.png), linear-gradient(140deg, rgb(var(--vc) / calc(var(--va) + 0.16)), rgb(var(--vc) / var(--va)));
+  -webkit-backdrop-filter: blur(var(--vb)) saturate(1.45);
+  backdrop-filter: blur(var(--vb)) saturate(1.45);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255/0.65),
+    inset 0 0 44px rgb(255 255 255/0.1),
+    0 22px 54px rgb(3 41 21/0.2);
+}
+.vidro.escuro {
+  --vc: 4 34 20;
+  --va: 0.46;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255/0.28),
+    0 22px 54px rgb(0 0 0/0.25);
+}
+.vidro.fume {
+  --vc: 9 44 37;
+  --va: 0.56;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255/0.4),
+    0 26px 60px rgb(0 0 0/0.35);
+}
+.painel {
+  border-radius: 30px;
+  padding: 34px;
+}
+.rotulo {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  justify-self: start;
+  border-radius: 30px;
+  padding: 20px 32px 24px;
+}
+.btn:not(.sol) {
+  background: url(/imagens/fosco.png), rgb(250 249 238/0.14);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+}
+#proximo small {
+  width: fit-content;
+  justify-self: start;
+  margin: 0 0 8px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: url(/imagens/fosco.png), rgb(4 34 20/0.46);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+#proximo .cal {
+  grid-column: 1/-1;
+  justify-self: start;
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 99px;
+  font: 600 0.82rem var(--b);
+  text-decoration: none;
+  color: var(--creme);
+  background: url(/imagens/fosco.png), rgb(4 34 20/0.46);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255/0.28);
+  transition: background 0.3s;
+}
+#proximo .cal:hover {
+  background: url(/imagens/fosco.png), rgb(0 107 84/0.7);
+}
+footer .w {
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  padding: 12px 24px;
+  border-radius: 99px;
+  background: url(/imagens/fosco.png), rgb(4 34 20/0.4);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255/0.25);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vidro {
+    --va: 0.84;
+  }
+  .vidro.fume {
+    --vc: 10 48 38;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .vidro {
+    --va: 0.84;
+  }
+  .vidro.fume {
+    --vc: 10 48 38;
+  }
+}
+/* cabeçalho */
+.barra::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 99px;
+  background: url(/imagens/fosco.png), rgb(4 34 20/0.62);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: inset 0 0 26px rgb(255 255 255/0.07);
+}
+@media (max-width: 940px) {
+  nav {
+    background: url(/imagens/fosco.png), rgb(4 34 20/0.8);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+  }
+}
+/* início: folhagem real */
+#inicio h1 {
+  text-shadow: 0 6px 40px #000a;
+}
+#inicio .mao {
+  text-shadow: 0 3px 18px #000c;
+}
+.pe .painel {
+  max-width: 560px;
+}
+.pe .painel p {
+  margin-bottom: 22px;
+}
+#proximo b {
+  background: url(/imagens/fosco.png), rgb(0 107 84/0.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+#proximo i {
+  background: url(/imagens/fosco.png), rgb(241 244 224/0.8);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+#proximo small {
+  text-shadow: 0 1px 8px #000;
+}
+.fita {
+  background-image: url(/imagens/linho.webp);
+  background-size: 340px;
+  background-blend-mode: multiply;
+}
+/* quem somos: arcos em linha fina */
+.passo {
+  border-radius: 34px;
+  padding: 42px 44px;
+}
+#quem .txt {
+  gap: 90px;
+}
+.passo h2 .mao {
+  color: #c25f14;
+  filter: none;
+}
+/* programação: linho cru */
+#dia h3 {
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+}
+/* no que cremos: capa de tecido de uma Bíblia antiga, pétalas de vitral */
+#cremos {
+  background:
+    linear-gradient(#071c1899, #071c1866),
+    url(/imagens/capa.webp) center/cover;
+}
+#ponto h3 {
+  color: var(--creme);
+}
+#linhas {
+  opacity: 0.32;
+}
+#sol .p path {
+  fill-opacity: 0.7;
+  stroke: rgb(255 255 255/0.3);
+  stroke-width: 1.2;
+}
+#sol .p.on path {
+  fill-opacity: 0.95;
+}
+.atras {
+  position: relative;
+}
+.boia {
+  position: absolute;
+  width: 240px;
+  right: -84px;
+  top: -92px;
+  animation: boia 13s ease-in-out infinite alternate;
+}
+.boia.b {
+  width: 210px;
+  right: auto;
+  left: -86px;
+  top: auto;
+  bottom: -52px;
+  animation-duration: 17s;
+}
+@keyframes boia {
+  to {
+    transform: translate(-34px, 22px) rotate(60deg);
+  }
+}
+.boia.b {
+  animation-name: boiab;
+}
+@keyframes boiab {
+  to {
+    transform: translate(52px, -14px);
+  }
+}
+.lista.painel {
+  padding: 24px 28px;
+}
+/* palavra: papel em relevo, com os mesmos sóis e estrelas */
+.it {
+  background-color: transparent;
+}
+.it.claro {
+  --va: 0.56;
+}
+.capa::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(/imagens/linho.webp) 0 0/380px;
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.refl {
+  background: url(/imagens/fosco.png), linear-gradient(165deg, rgb(140 240 195/0.72), rgb(150 230 225/0.62) 55%, rgb(100 190 214/0.72));
+}
+.filtros button:not([aria-pressed='true']) {
+  background: rgb(250 249 238/0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+/* projetos: folhas de bananeira */
+#projetos {
+  background: #0d3f27 url(/imagens/bananeira-larga.webp) center/cover;
+  padding: 120px 0;
+}
+#projetos::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#052414b3, #05241422 46%);
+}
+#projetos h2 {
+  color: var(--creme);
+}
+.pj:nth-child(n) {
+  background: url(/imagens/fosco.png), linear-gradient(140deg, rgb(var(--vc) / calc(var(--va) + 0.14)), rgb(var(--vc) / var(--va)));
+}
+@media (max-width: 760px) {
+  #projetos {
+    background-image: url(/imagens/bananeira.webp);
+    background-size: 100% auto;
+    background-repeat: repeat-y;
+  }
+  .painel,
+  .passo {
+    padding: 26px 24px;
+  }
+  .boia {
+    width: 150px;
+    right: -34px;
+    top: -64px;
+  }
+  .boia.b {
+    width: 130px;
+    left: -30px;
+    bottom: -40px;
+  }
+}
+/* eventos: trilhas douradas */
+.varal figure {
+  background: #fbf6e6 url(/imagens/linho.webp) 0 0/420px;
+  background-blend-mode: multiply;
+}
+.varal figure::before {
+  opacity: 1;
+  background: url(/imagens/fosco.png), color-mix(in srgb, var(--fc) 52%, transparent);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 2px 6px #0002;
+}
+/* contato: o jardim passa por trás do vidro */
+#contato {
+  background: var(--sol) url(/imagens/linho.webp) 0 0/520px;
+  background-blend-mode: multiply;
+  padding-bottom: 128px;
+}
+#contato .w {
+  align-items: stretch;
+}
+#contato .vidro {
+  --va: 0.55;
+}
+#contato ul.painel {
+  display: grid;
+  align-content: center;
+}
+#contato li:first-child a {
+  border-top: 0;
+}
+#contato address {
+  font-size: 1.6rem;
+}
+footer {
+  background:
+    linear-gradient(#071c18b0, #071c18b0),
+    url(/imagens/capa.webp) center/cover;
+  color: var(--creme);
+}
+#leitor {
+  background: #f5efdc url(/imagens/linho.webp) 0 0/520px;
+  background-blend-mode: multiply;
+}
+#leitor::backdrop {
+  background: rgb(3 41 21/0.45);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}

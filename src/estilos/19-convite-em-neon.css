@@ -1,0 +1,68 @@
+/* ===== CONVITE EM NEON ===== */
+@property --an {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+#ler {
+  position: relative;
+  isolation: isolate;
+  padding: 17px 30px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #fff1dc;
+  background: rgb(24 14 4/0.55);
+  text-shadow: 0 0 6px rgb(255 177 99/0.45);
+  box-shadow:
+    0 0 8px rgb(255 160 70/0.28),
+    0 0 22px rgb(255 130 40/0.14),
+    inset 0 0 12px rgb(255 160 70/0.14);
+  animation: neon 4s ease-in-out infinite alternate;
+}
+#ler::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  padding: 1.5px;
+  opacity: 0.75;
+  background: conic-gradient(from var(--an), #ffb163, #ffb163 40%, #ffe2bd 50%, #7fd3a8 58%, #ffb163 72%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: volta 6s linear infinite;
+  pointer-events: none;
+}
+#ler::after {
+  filter: drop-shadow(0 0 3px rgb(255 177 99/0.6));
+}
+#ler:hover {
+  color: #221003;
+  background: #ffb163;
+  text-shadow: none;
+  box-shadow:
+    0 0 14px rgb(255 177 99/0.55),
+    0 0 34px rgb(255 140 50/0.3);
+}
+@keyframes neon {
+  to {
+    box-shadow:
+      0 0 12px rgb(255 170 85/0.4),
+      0 0 30px rgb(255 130 40/0.22),
+      inset 0 0 14px rgb(255 160 70/0.2);
+  }
+}
+@keyframes volta {
+  to {
+    --an: 360deg;
+  }
+}
+.mais {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--sol);
+  font-weight: 600;
+}

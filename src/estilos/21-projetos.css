@@ -1,0 +1,115 @@
+/* ===== PROJETOS =====  a forma só muda nos cantos de cima, longe do texto */
+.tri {
+  grid-template-columns: repeat(6, 1fr);
+}
+.pj {
+  grid-column: span 2;
+}
+.pj:nth-child(-n + 2) {
+  grid-column: span 3;
+  min-height: 420px;
+}
+.pj:nth-child(n) {
+  color: var(--creme);
+  border-radius: 150px 28px 28px 28px;
+}
+.pj:nth-child(even) {
+  border-radius: 28px 150px 28px 28px;
+}
+.pj:nth-child(odd):hover {
+  border-radius: 28px 150px 28px 28px;
+}
+.pj:nth-child(even):hover {
+  border-radius: 150px 28px 28px 28px;
+}
+.pj:nth-child(1) {
+  --vc: 10 84 92;
+  --va: 0.55;
+}
+.pj:nth-child(2) {
+  --vc: 38 78 112;
+  --va: 0.52;
+}
+.pj:nth-child(3) {
+  --vc: 3 36 19;
+  --va: 0.52;
+}
+.pj:nth-child(4) {
+  --vc: 122 32 46;
+  --va: 0.58;
+}
+.pj:nth-child(5) {
+  --vc: 255 177 99;
+  --va: 0.72;
+  color: var(--mata);
+}
+.pj > div {
+  position: relative;
+}
+.pj:nth-child(-n + 2) p {
+  max-width: 33rem;
+}
+.ramo {
+  stroke-dasharray: 100;
+  animation: ramo 8s ease-in-out infinite backwards;
+}
+@keyframes ramo {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  22%,
+  82% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  96%,
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+.broto {
+  animation: broto 8s cubic-bezier(0.2, 1.4, 0.4, 1) infinite backwards;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@keyframes broto {
+  0% {
+    transform: scale(0);
+  }
+  9%,
+  84% {
+    transform: scale(1);
+  }
+  96%,
+  to {
+    transform: scale(0);
+  }
+}
+.petala {
+  stroke-width: 7;
+}
+.abre-flor {
+  animation: balanca-flor 9s ease-in-out infinite alternate;
+}
+@keyframes balanca-flor {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+@media (max-width: 860px) {
+  .tri {
+    grid-template-columns: 1fr;
+  }
+  .pj:nth-child(n) {
+    grid-column: auto;
+    min-height: 390px;
+  }
+}

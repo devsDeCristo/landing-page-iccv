@@ -1,0 +1,21 @@
+/* ===== FIM DA PÁGINA =====  uma textura só atrás da animação e dos dados da igreja */
+.base {
+  background:
+    linear-gradient(#071c18b0, #071c1894),
+    url(/imagens/capa.webp) center/cover;
+}
+.base #fim,
+.base footer {
+  background: none;
+}
+footer .w {
+  border-radius: 28px;
+  padding: 16px 30px;
+  line-height: 1.6;
+}
+.razao {
+  display: block;
+  text-wrap: balance;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}

@@ -1,0 +1,43 @@
+.fitas {
+  position: relative;
+  z-index: 3;
+  height: 128px;
+  margin: -58px 0 -40px;
+  overflow-x: clip;
+}
+.fita {
+  position: absolute;
+  left: -4%;
+  width: 108%;
+  padding: 11px 0;
+  font: 400 1.7rem/1.1 var(--d);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.fita div {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.fita span {
+  flex: none;
+}
+.fita svg {
+  display: inline-block;
+  width: 20px;
+  margin: 0 22px;
+  vertical-align: -1px;
+  fill: currentColor;
+}
+.f1 {
+  background: var(--sol);
+  color: var(--mata);
+  top: 44px;
+  transform: rotate(2deg);
+}
+.f2 {
+  background: var(--menta);
+  color: var(--mata);
+  top: 34px;
+  transform: rotate(-2.2deg);
+}

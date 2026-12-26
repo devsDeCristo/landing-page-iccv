@@ -1,0 +1,134 @@
+#programacao {
+  background: var(--areia);
+  overflow: hidden;
+}
+.orna {
+  position: absolute;
+  pointer-events: none;
+}
+#programacao h2 {
+  color: var(--esm);
+}
+.semana {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  margin-top: 40px;
+}
+#leque {
+  position: relative;
+  height: 560px;
+  touch-action: pan-y;
+}
+#leque button {
+  position: absolute;
+  left: 50%;
+  top: 22px;
+  width: 276px;
+  margin-left: -138px;
+  aspect-ratio: 9/16;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px #03291545;
+  transition:
+    transform 0.9s var(--ease),
+    filter 0.6s;
+  transform-origin: 50% 110%;
+  transform: translateX(calc(var(--k) * 24px - 40px)) rotate(calc(var(--k) * 5.4deg)) scale(calc(1 - var(--ab) * 0.05));
+  z-index: calc(10 - var(--ab));
+  filter: brightness(calc(1 - var(--ab) * 0.07));
+}
+#leque button:hover {
+  transform: translateX(calc(var(--k) * 30px - 40px)) translateY(-14px) rotate(calc(var(--k) * 5.4deg)) scale(calc(1 - var(--ab) * 0.05));
+}
+#leque img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#dia .mao {
+  font-size: 3.6rem;
+  color: var(--vinho);
+}
+#dia h3 {
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  color: var(--esm);
+  margin: 4px 0 14px;
+  min-height: 1.04em;
+}
+#dia p {
+  max-width: 27rem;
+  min-height: 5.1em;
+}
+.troca {
+  animation: troca 0.7s var(--ease);
+}
+@keyframes troca {
+  from {
+    transform: translateX(26px);
+    opacity: 0.2;
+  }
+}
+.dias {
+  display: grid;
+  margin-top: 22px;
+  border-top: 1.5px solid #006b5440;
+}
+.dias button {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr auto;
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1.5px solid #006b5440;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition:
+    background 0.35s,
+    color 0.35s,
+    padding 0.35s var(--ease);
+}
+.dias b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dias button:hover {
+  padding-left: 22px;
+}
+.dias [aria-pressed='true'] {
+  background: var(--esm);
+  color: var(--creme);
+  border-radius: 14px;
+  border-color: transparent;
+  padding-left: 22px;
+}
+@media (max-width: 900px) {
+  .semana {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  #leque {
+    height: 470px;
+  }
+  #leque button {
+    width: 222px;
+    margin-left: -111px;
+    transform: translateX(calc(var(--k) * 16px - 8px)) rotate(calc(var(--k) * 5deg)) scale(calc(1 - var(--ab) * 0.06));
+  }
+  .dias button {
+    grid-template-columns: 4.8rem 1fr auto;
+    font-size: 0.88rem;
+  }
+  #dia .mao {
+    font-size: 2.9rem;
+  }
+  #programacao .orna:not(.luas) {
+    width: 330px !important;
+    right: -110px !important;
+    top: auto !important;
+    bottom: 1170px;
+  }
+  .luas {
+    display: none;
+  }
+}

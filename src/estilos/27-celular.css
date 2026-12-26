@@ -1,0 +1,323 @@
+/* ===== CELULAR =====  revisão da leitura em telas estreitas */
+#onde {
+  display: none;
+}
+@media (max-width: 940px) {
+  #onde {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    max-width: calc(100% - 200px);
+    font: 400 1.12rem/1.1 var(--d);
+    white-space: nowrap;
+    color: var(--mt);
+    pointer-events: none;
+    transition:
+      opacity 0.5s 0.9s,
+      color 0.9s;
+  }
+  .topo #onde,
+  .digita #onde {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  #onde.muda {
+    animation: onde 0.5s var(--ease);
+  }
+}
+@keyframes onde {
+  from {
+    transform: translate(-50%, -10%);
+    opacity: 0;
+  }
+}
+@media (max-width: 760px) {
+  /* passagem entre texturas: primeiro a cor, depois o desenho, sem um aparecer por cima do outro */
+  section {
+    --f: 150px;
+  }
+  #quem {
+    --f: 96px;
+  }
+  #quem::before,
+  #cremos::before,
+  #palavra::before,
+  #programacao::before,
+  #projetos::before,
+  #eventos::before,
+  #contato::before {
+    background: linear-gradient(var(--cor) var(--f), transparent calc(var(--f) + 170px)), var(--tex);
+    background-color: var(--cor);
+  }
+  .ests::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--f) + 150px);
+    background: linear-gradient(#fbf8ea var(--f), transparent);
+  }
+  #quem,
+  #cremos,
+  #palavra,
+  #programacao,
+  #agenda,
+  #projetos,
+  #eventos {
+    padding: 84px 0 130px;
+  }
+  .fitas {
+    height: 118px;
+    margin: -78px 0 -30px;
+  }
+  .fita {
+    font-size: 1.14rem;
+  }
+  .f1 {
+    top: 62px;
+  }
+  #quem::before {
+    --me: linear-gradient(transparent 26px, #000 56px);
+  }
+  /* início */
+  #inicio {
+    padding-bottom: 128px;
+  }
+  #inicio .est:first-of-type {
+    top: 100px !important;
+    left: auto !important;
+    right: 26px;
+    width: 22px !important;
+  }
+  #inicio .pe .acoes {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  #inicio .pe .acoes .btn {
+    flex: 1;
+    justify-content: center;
+    padding: 14px 8px;
+    white-space: nowrap;
+  }
+  #inicio .pe .acoes .btn::after {
+    display: none;
+  }
+  /* quem somos: trepadeira mais fina, texto mais largo */
+  #quem .w {
+    padding-left: 56px;
+    padding-right: 20px;
+  }
+  #vinha {
+    width: 58px;
+    left: -4px;
+  }
+  #quem .txt {
+    gap: 44px;
+  }
+  .passo:nth-child(n) {
+    width: 100%;
+    max-width: none;
+    border-radius: 28px;
+  }
+  .passo p {
+    font-size: 1.02rem;
+    line-height: 1.65;
+  }
+  .data {
+    font-size: 1.95rem;
+    white-space: nowrap;
+  }
+  .fonte {
+    border-radius: 24px;
+  }
+  /* firmados */
+  #mundo {
+    height: 340px;
+  }
+  /* palavra: capa ao lado do texto */
+  .filtros {
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -22px;
+    padding: 0 22px;
+    max-width: 100vw;
+  }
+  .filtros::-webkit-scrollbar {
+    display: none;
+  }
+  .filtros button {
+    flex: none;
+    padding: 10px 13px;
+    font-size: 0.82rem;
+    min-height: 42px;
+  }
+  #grade {
+    gap: 14px;
+  }
+  .it:not(.g) {
+    flex-direction: row;
+    min-height: 138px;
+  }
+  .it:not(.g) .capa {
+    flex: none;
+    width: 104px;
+    height: auto;
+  }
+  .it:not(.g) .capa svg {
+    position: absolute;
+    inset: 0;
+  }
+  .it:not(.g) .c {
+    padding: 17px 16px 18px 18px;
+    gap: 6px;
+    min-width: 0;
+  }
+  .it:not(.g) h3 {
+    font-size: 1.34rem;
+  }
+  .it .c small {
+    line-height: 1.5;
+    font-size: 0.8rem;
+  }
+  .it.g .capa {
+    height: 200px;
+  }
+  /* programação */
+  #programacao .orna:not(.luas) {
+    width: 250px !important;
+    right: -96px !important;
+    top: 44px !important;
+    bottom: auto !important;
+  }
+  #dia h3 {
+    min-height: 0;
+  }
+  #dia p {
+    min-height: 0;
+  }
+  #leque {
+    height: 440px;
+  }
+  #leque button {
+    width: 206px;
+    margin-left: -103px;
+  }
+  .dias button,
+  .dias [aria-pressed='true'],
+  .dias button:hover {
+    padding: 12px 10px;
+    column-gap: 8px;
+    grid-template-columns: 4.4rem 1fr auto;
+  }
+  .sala {
+    border-radius: 30px;
+  }
+  /* agenda */
+  .cal-t {
+    min-height: 0;
+    gap: 18px;
+  }
+  #cal-corpo {
+    margin-top: 66px;
+  }
+  .cal-v {
+    background:
+      var(--jato),
+      linear-gradient(
+        color-mix(in srgb, var(--k1) 96%, transparent),
+        color-mix(in srgb, var(--k1) 92%, transparent) 222px,
+        color-mix(in srgb, var(--k2) 90%, transparent) 322px,
+        color-mix(in srgb, var(--k3) 93%, transparent) 60%,
+        color-mix(in srgb, var(--k3) 94%, transparent)
+      );
+  }
+  .dc em {
+    font-size: 0.7rem;
+    max-width: 52px;
+  }
+  span.dc .num {
+    opacity: 0.84;
+  }
+  .cm .foi .num,
+  .foi .brs {
+    opacity: 0.56;
+  }
+  /* horários e botões que não quebram */
+  #dia .mao {
+    font-size: clamp(2.4rem, 11.6vw, 2.9rem);
+    white-space: nowrap;
+  }
+  .dias b {
+    max-width: 4.4rem;
+    text-align: right;
+    line-height: 1.35;
+  }
+  .vira {
+    flex-wrap: nowrap;
+  }
+  .vira .btn {
+    flex: 1;
+    justify-content: center;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  #palavra a.btn {
+    white-space: nowrap;
+    padding-left: 20px;
+    padding-right: 20px;
+    font-size: 0.9rem;
+  }
+  .mais {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  /* projetos: cartões do tamanho do conteúdo */
+  .tri {
+    gap: 14px;
+  }
+  .pj:nth-child(n) {
+    min-height: 0;
+    gap: 22px;
+    padding: 28px 24px 26px;
+  }
+  .pj:nth-child(odd),
+  .pj:nth-child(even):hover {
+    border-radius: 96px 26px 26px 26px;
+  }
+  .pj:nth-child(even),
+  .pj:nth-child(odd):hover {
+    border-radius: 26px 96px 26px 26px;
+  }
+  .pj svg {
+    height: 158px;
+  }
+  .pj h3 {
+    font-size: 2rem;
+    margin-bottom: 6px;
+  }
+}
+@media (max-width: 376px) {
+  header {
+    --lh: 26px;
+  }
+  h2 {
+    font-size: 2.35rem;
+  }
+  .filtros {
+    gap: 5px;
+  }
+  .filtros button {
+    padding: 10px;
+    font-size: 0.78rem;
+  }
+  .dias button,
+  .dias [aria-pressed='true'],
+  .dias button:hover {
+    grid-template-columns: 4.1rem 1fr auto;
+    font-size: 0.84rem;
+  }
+}

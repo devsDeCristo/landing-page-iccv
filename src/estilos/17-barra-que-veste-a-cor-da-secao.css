@@ -1,0 +1,118 @@
+/* ===== BARRA QUE VESTE A COR DA SEÇÃO =====  mb fundo, mt texto, ma destaque, mc texto do destaque */
+header {
+  --mb: rgb(4 34 20/0.6);
+  --mt: #f1f4e0;
+  --ma: #ffb163;
+  --mc: #032915;
+}
+header[data-s='quem'] {
+  --mb: rgb(250 247 234/0.74);
+  --mt: #0a3a26;
+  --ma: #c25f14;
+  --mc: #fffaf0;
+}
+header[data-s='cremos'] {
+  --mb: rgb(12 48 45/0.66);
+  --mt: #e9f5ec;
+  --ma: #7fd3a8;
+  --mc: #032915;
+}
+header[data-s='palavra'] {
+  --mb: rgb(243 233 208/0.78);
+  --mt: #5c1512;
+  --ma: #8f1d18;
+  --mc: #fff6e6;
+}
+header[data-s='programacao'] {
+  --mb: rgb(214 236 218/0.78);
+  --mt: #00452f;
+  --ma: #006b54;
+  --mc: #f1f4e0;
+}
+header[data-s='projetos'] {
+  --mb: rgb(20 68 40/0.62);
+  --mt: #f1f4e0;
+  --ma: #b9d98a;
+  --mc: #0b2f1b;
+}
+header[data-s='eventos'] {
+  --mb: rgb(10 78 92/0.66);
+  --mt: #eaf7f6;
+  --ma: #ffc53d;
+  --mc: #07303a;
+}
+header[data-s='contato'] {
+  --mb: rgb(255 196 130/0.78);
+  --mt: #3a1407;
+  --ma: #032915;
+  --mc: #ffe2bd;
+}
+.barra {
+  color: var(--mt);
+  transition:
+    color 0.9s,
+    padding 0.9s cubic-bezier(0.6, 0, 0.15, 1) !important;
+}
+.barra::before {
+  background-color: var(--mb);
+  background-image: url(/imagens/fosco.png), linear-gradient(rgb(255 255 255/0.12), rgb(255 255 255/0.03));
+  background-position: 0 0;
+  transition:
+    background-color 0.9s,
+    opacity 0.9s;
+}
+#nav a {
+  transition:
+    background-color 0.6s,
+    color 0.6s;
+}
+#nav a:hover {
+  background-color: color-mix(in srgb, currentColor 13%, transparent);
+}
+#nav a.aqui,
+#menu {
+  background-image: url(/imagens/fosco.png);
+  background-color: var(--ma);
+  color: var(--mc);
+  transition:
+    background-color 0.9s,
+    color 0.9s;
+}
+@media (max-width: 940px) {
+  header {
+    --lh: 30px;
+  }
+  #nav {
+    background-image: url(/imagens/fosco.png);
+    background-color: color-mix(in srgb, var(--mb) 40%, var(--mc) 60%);
+    background-color: var(--ms, #0b3321);
+    color: var(--mst, #f1f4e0);
+    transition:
+      clip-path 0.5s var(--ease),
+      visibility 0.5s,
+      background-color 0.9s,
+      color 0.9s;
+  }
+  header[data-s='quem'] {
+    --ms: #f6f2e3;
+    --mst: #0a3a26;
+  }
+  header[data-s='palavra'] {
+    --ms: #f1e7cd;
+    --mst: #5c1512;
+  }
+  header[data-s='programacao'] {
+    --ms: #d9eedd;
+    --mst: #00452f;
+  }
+  header[data-s='eventos'] {
+    --ms: #0d4f5c;
+  }
+  header[data-s='contato'] {
+    --ms: #ffc88b;
+    --mst: #3a1407;
+  }
+  header[data-s='cremos'] {
+    --ms: #123c38;
+  }
+}

@@ -1,0 +1,82 @@
+#contato {
+  background: var(--sol);
+  padding-bottom: 250px;
+  overflow: hidden;
+}
+#contato .w {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 44px;
+  align-items: end;
+  z-index: 2;
+}
+#contato h2 {
+  font-size: clamp(3.2rem, 10.5vw, 8.6rem);
+  grid-column: 1/-1;
+}
+#contato h2 .mao {
+  color: var(--vinho);
+}
+#contato address {
+  font-style: normal;
+  font: 400 1.75rem/1.3 var(--d);
+  margin-bottom: 26px;
+}
+#contato ul {
+  list-style: none;
+}
+#contato li a {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 17px 4px;
+  border-top: 1.5px solid #03291555;
+  text-decoration: none;
+  font-weight: 600;
+  transition: padding 0.4s var(--ease);
+}
+#contato li a:hover {
+  padding-left: 16px;
+}
+#aviso {
+  min-height: 1.7em;
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+#jardim {
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 270px;
+  overflow: visible;
+}
+#jardim .pl {
+  transition: transform 1.2s var(--ease);
+}
+#jardim .bal {
+  animation: balanca 6s ease-in-out infinite alternate;
+  animation-delay: var(--a);
+}
+@keyframes balanca {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3.5deg);
+  }
+}
+footer {
+  background: var(--mata);
+  color: var(--menta);
+  padding: 30px 0;
+  font-size: 0.86rem;
+  position: relative;
+  z-index: 3;
+}
+@media (max-width: 780px) {
+  #contato .w {
+    grid-template-columns: 1fr;
+  }
+}

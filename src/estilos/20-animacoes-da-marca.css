@@ -1,0 +1,83 @@
+/* ===== ANIMAÇÕES DA MARCA ===== */
+.palco {
+  display: block;
+  width: 100%;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.palco canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.marco {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+.marco .ano {
+  margin-bottom: 0;
+  flex: none;
+}
+#nasce {
+  flex: 1;
+  min-width: 0;
+  height: 168px;
+}
+.abre {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 30px;
+  align-items: center;
+}
+#mundo {
+  height: clamp(360px, 40vw, 500px);
+}
+#fim {
+  background:
+    linear-gradient(#071c18c4, #071c188f),
+    url(/imagens/capa.webp) center/cover;
+  color: var(--creme);
+  padding: 14px 0 0;
+}
+#fim .palco {
+  height: clamp(190px, 20vw, 250px);
+  max-width: 900px;
+  margin: auto;
+}
+footer {
+  padding: 10px 0 22px;
+  background:
+    linear-gradient(#071c188f, #071c18c4),
+    url(/imagens/capa.webp) center bottom/cover;
+}
+header[data-s='fim'] {
+  --mb: rgb(12 48 45/0.66);
+  --mt: #e9f5ec;
+  --ma: #ffb163;
+  --mc: #032915;
+  --ms: #123c38;
+}
+.sim {
+  width: calc(var(--lh) * 0.658);
+}
+@media (max-width: 860px) {
+  .marco {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  #nasce {
+    flex: none;
+    width: 100%;
+    height: 150px;
+  }
+  .abre {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  #mundo {
+    height: 400px;
+  }
+}

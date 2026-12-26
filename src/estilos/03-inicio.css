@@ -1,0 +1,133 @@
+#inicio {
+  background: #0b1510;
+  color: var(--creme);
+  padding: 150px 0 130px;
+  overflow: hidden;
+}
+#inicio .f {
+  position: absolute;
+  inset: -5%;
+  background:
+    linear-gradient(#07120c38, #07120c80),
+    url(/imagens/fitonia.webp) center/cover;
+  animation: respira 22s ease-in-out infinite alternate;
+}
+@keyframes respira {
+  to {
+    transform: scale(1.07) rotate(0.8deg);
+  }
+}
+#inicio h1 {
+  position: relative;
+  font-size: clamp(3.5rem, 16.6vw, 13.4rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+#inicio h1 span {
+  display: inline-block;
+  animation: brota 1.3s var(--ease) both;
+  animation-delay: calc(var(--i) * 75ms + 0.15s);
+  transform-origin: 50% 100%;
+}
+@keyframes brota {
+  from {
+    transform: translateY(60%) scaleY(0.3) rotate(6deg);
+    opacity: 0;
+  }
+}
+#inicio .mao {
+  position: absolute;
+  right: 3%;
+  bottom: -0.42em;
+  font-size: clamp(2.4rem, 7.4vw, 6rem);
+  color: var(--sol);
+  transform: rotate(-7deg);
+  text-transform: none;
+  clip-path: inset(-40% -10% -50% -10%);
+  animation: escreve 1.6s 1s ease-out both;
+}
+@keyframes escreve {
+  from {
+    clip-path: inset(-40% 110% -50% -10%);
+  }
+}
+.pe {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 30px;
+  align-items: end;
+  margin-top: 92px;
+}
+.pe p {
+  max-width: 30rem;
+  font-size: 1.08rem;
+  margin-bottom: 24px;
+}
+.acoes {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#proximo {
+  justify-self: end;
+  display: grid;
+  grid-template-columns: auto auto;
+  font: 400 1.25rem/1.2 var(--d);
+  text-align: left;
+}
+#proximo small {
+  grid-column: 1/-1;
+  font: 600 0.78rem var(--b);
+  padding: 0 4px 10px;
+  color: var(--menta);
+}
+#proximo b {
+  background: var(--esm);
+  padding: 18px 22px;
+  font-weight: 400;
+  border-radius: 22px 0 0 22px;
+}
+#proximo i {
+  font-style: normal;
+  background: var(--creme);
+  color: var(--esm);
+  padding: 18px 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 0 22px 22px 0;
+  font: 700 1.15rem var(--b);
+}
+.est {
+  position: absolute;
+  fill: var(--sol);
+  animation: pisca 4.5s ease-in-out infinite;
+  animation-delay: var(--a);
+}
+@media (max-width: 760px) {
+  .pe {
+    grid-template-columns: 1fr;
+    margin-top: 74px;
+  }
+  #proximo {
+    justify-self: start;
+  }
+  #inicio {
+    padding: 140px 0 110px;
+  }
+  #inicio .mao {
+    bottom: -0.95em;
+    font-size: 2.7rem;
+  }
+  #inicio .est {
+    display: none;
+  }
+  #inicio .est:first-of-type {
+    display: block;
+    top: 14% !important;
+    left: 6% !important;
+    width: 30px !important;
+  }
+}

@@ -1,0 +1,115 @@
+/* ===== TEXTURAS QUE SE ESMAECEM =====
+   Cada textura fica numa camada atrás do conteúdo, começa acima da própria seção e surge aos poucos sobre a anterior. */
+section {
+  --f: 270px;
+}
+#quem,
+#cremos,
+#palavra,
+#programacao,
+#agenda,
+#projetos,
+#eventos,
+#contato {
+  background: none;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding: 120px 0 190px;
+}
+#programacao .luas {
+  margin-bottom: 78px;
+}
+#inicio {
+  background: none;
+}
+#inicio .f {
+  z-index: -1;
+}
+#quem::before,
+#cremos::before,
+#palavra::before,
+#programacao::before,
+#agenda::before,
+#projetos::before,
+#eventos::before,
+#contato::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: calc(var(--f) * -1);
+  background: var(--tex);
+  background-color: var(--cor);
+  --me: linear-gradient(
+    transparent,
+    rgb(0 0 0/0.06) calc(var(--f) * 0.18),
+    rgb(0 0 0/0.24) calc(var(--f) * 0.38),
+    rgb(0 0 0/0.5) calc(var(--f) * 0.54),
+    rgb(0 0 0/0.78) calc(var(--f) * 0.72),
+    rgb(0 0 0/0.95) calc(var(--f) * 0.9),
+    #000 var(--f)
+  );
+  -webkit-mask-image: var(--me);
+  mask-image: var(--me);
+  pointer-events: none;
+}
+#quem {
+  --f: 200px;
+  --tex: url(/imagens/arcos.webp) center top/720px;
+  --cor: #f4f1e4;
+}
+#cremos {
+  --tex: linear-gradient(#071c1880, #071c184d), url(/imagens/capa.webp) center/cover;
+  --cor: #0c2320;
+}
+#palavra {
+  --tex: url(/imagens/relevo.webp) center top/310px;
+  --cor: #efe6cd;
+}
+#programacao {
+  --tex: url(/imagens/arcos.webp) center top/720px;
+  --cor: #cbe6d3;
+}
+#projetos {
+  --tex: linear-gradient(#0524144d, #05241426), url(/imagens/bananeira-larga.webp) center/cover;
+  --cor: #0d3f27;
+}
+#eventos {
+  --tex: linear-gradient(rgb(13 95 108/0.6), rgb(8 66 78/0.72)), url(/imagens/capa.webp) center/cover;
+  --cor: #0d5f6c;
+}
+#contato {
+  --tex: url(/imagens/relevo.webp) center top/310px;
+  --cor: #ffb163;
+  padding-bottom: 128px;
+}
+#linhas {
+  -webkit-mask-image: linear-gradient(transparent, #000 180px, #000 calc(100% - 420px), transparent calc(100% - 120px));
+  mask-image: linear-gradient(transparent, #000 180px, #000 calc(100% - 420px), transparent calc(100% - 120px));
+}
+@media (max-width: 760px) {
+  section {
+    --f: 200px;
+  }
+  #quem,
+  #cremos,
+  #palavra,
+  #programacao,
+  #agenda,
+  #projetos,
+  #eventos {
+    padding: 100px 0 160px;
+  }
+  #contato {
+    padding-top: 104px;
+  }
+  #projetos {
+    --tex: linear-gradient(#0524144d, #05241426), url(/imagens/bananeira.webp) center top/100% auto repeat-y;
+  }
+  #quem,
+  #programacao {
+    --tex: url(/imagens/arcos.webp) center top/560px;
+  }
+}

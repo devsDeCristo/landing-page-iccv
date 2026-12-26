@@ -1,0 +1,256 @@
+#palavra {
+  background: var(--creme);
+}
+.cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 26px;
+  flex-wrap: wrap;
+  margin-bottom: 38px;
+}
+.cab h2 {
+  color: var(--mata);
+}
+.cab .mao {
+  color: var(--vinho);
+  font-size: 1.15em;
+}
+.filtros {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filtros button {
+  padding: 10px 19px;
+  border-radius: 99px;
+  border: 1.5px solid var(--esm);
+  color: var(--esm);
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: 0.3s;
+}
+.filtros [aria-pressed='true'] {
+  background: var(--esm);
+  color: var(--creme);
+}
+#grade {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 22px;
+}
+.it {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  text-decoration: none;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s;
+  color: var(--mata);
+}
+.it:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 44px #03291524;
+}
+.it.g {
+  grid-column: span 8;
+  flex-direction: row;
+}
+.it.g .capa {
+  flex: 1.15;
+  height: auto;
+  min-height: 340px;
+}
+.it.g .c {
+  flex: 1;
+  justify-content: center;
+  padding: 34px;
+}
+.it.g h3 {
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+}
+.capa {
+  height: 176px;
+  overflow: hidden;
+  position: relative;
+}
+.capa svg {
+  width: 100%;
+  height: 100%;
+}
+.capa g.mv {
+  transition: transform 1.6s var(--ease);
+  transform-origin: var(--ox, 200px) var(--oy, 130px);
+}
+.it:hover .mv {
+  transform: rotate(42deg) scale(1.12);
+}
+.it:hover .mv.desl {
+  transform: translateX(34px);
+}
+.c {
+  padding: 22px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+.c em {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--esm);
+}
+.c h3 {
+  font-size: 1.52rem;
+  line-height: 1.14;
+}
+.c p {
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+.c small {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 0.84rem;
+  opacity: 0.8;
+}
+.refl {
+  grid-column: span 4;
+  border-radius: 20px;
+  padding: 30px 28px;
+  background: linear-gradient(165deg, #9df5c8, #a8efe9 55%, #7cc9de);
+  color: var(--mata);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.refl em {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+.refl blockquote {
+  font: 400 1.6rem/1.2 var(--d);
+  color: #00543f;
+}
+.refl .mao {
+  font-size: 2.1rem;
+  color: var(--petro);
+}
+.refl .btn {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 11px 20px;
+  font-size: 0.86rem;
+}
+.refl > .est {
+  right: 20px;
+  top: 20px;
+  width: 30px;
+  fill: var(--petro);
+}
+@media (max-width: 960px) {
+  .it,
+  .refl {
+    grid-column: span 6;
+  }
+  .it.g {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 640px) {
+  .it,
+  .refl {
+    grid-column: 1/-1;
+  }
+  .it.g {
+    flex-direction: column;
+  }
+  .it.g .capa {
+    flex: none;
+    min-height: 0;
+    height: 230px;
+  }
+  .it.g .c {
+    padding: 24px;
+  }
+}
+#leitor {
+  border: 0;
+  margin: auto;
+  width: min(760px, 100%);
+  height: min(92dvh, 100%);
+  max-width: 100%;
+  max-height: 100%;
+  background: var(--creme);
+  color: var(--mata);
+  border-radius: 26px;
+  overflow: hidden;
+}
+#leitor[open] {
+  animation: abre 0.7s var(--ease);
+  display: flex;
+  flex-direction: column;
+}
+@keyframes abre {
+  from {
+    transform: translateY(12%) rotate(1.5deg);
+  }
+}
+#leitor::backdrop {
+  background: #032915cc;
+}
+#leitor .prog {
+  height: 5px;
+  background: var(--sol);
+  transform-origin: 0 0;
+  transform: scaleX(0);
+  flex: none;
+}
+#leitor .rol {
+  overflow: auto;
+  flex: 1;
+}
+#leitor .capa {
+  height: 200px;
+}
+#leitor article {
+  padding: 36px clamp(22px, 7vw, 70px) 60px;
+}
+#leitor h3 {
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  color: var(--esm);
+  margin-bottom: 14px;
+}
+#leitor article p {
+  margin-top: 20px;
+  font-size: 1.06rem;
+  line-height: 1.8;
+}
+#leitor blockquote {
+  font: 400 1.55rem/1.3 var(--d);
+  color: var(--vinho);
+  margin: 30px 0;
+  padding-left: 22px;
+  border-left: 4px solid var(--sol);
+}
+#leitor .fecha {
+  position: absolute;
+  right: 16px;
+  top: 20px;
+  z-index: 2;
+  background: var(--mata);
+  color: var(--creme);
+  padding: 10px 20px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 0.86rem;
+}

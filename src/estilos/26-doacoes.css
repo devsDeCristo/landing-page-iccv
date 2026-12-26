@@ -1,0 +1,417 @@
+/* ===== DOAÇÕES ===== */
+.junto {
+  white-space: nowrap;
+}
+.passo p.past {
+  margin-top: 18px;
+}
+footer .w {
+  text-align: center;
+}
+footer .junto {
+  display: inline-block;
+  margin-left: 14px;
+  padding-left: 16px;
+  border-left: 1.5px solid rgb(241 244 224/0.4);
+}
+#nav a.doa {
+  background-color: color-mix(in srgb, var(--ma) 30%, transparent);
+  font-weight: 600;
+}
+#nav a.doa.aqui,
+#nav a.doa:hover {
+  background-color: var(--ma);
+  color: var(--mc);
+}
+@media (min-width: 941px) {
+  #nav a {
+    white-space: nowrap;
+  }
+}
+@media (min-width: 941px) and (max-width: 1180px) {
+  #nav a {
+    padding: 9px clamp(5px, calc(3.2vw - 26px), 11px);
+    font-size: clamp(0.78rem, 1.32vw, 0.92rem);
+  }
+  .g {
+    gap: 2px;
+  }
+}
+.obra {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+}
+.obra h3 {
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  color: var(--mata);
+}
+.obra h3 .mao {
+  color: #8f3d0a;
+  font-size: 1.1em;
+}
+.obra p {
+  margin-top: 8px;
+  max-width: 36rem;
+}
+.obra .btn:not(.sol) {
+  flex: none;
+  background: var(--jato), var(--mata);
+  color: var(--creme);
+}
+/* a página fica por baixo da barra do site, que veste as cores daqui */
+header[data-s='doar'] {
+  --mb: rgb(250 246 230/0.8);
+  --mt: #00452f;
+  --ma: #006b54;
+  --mc: #fffaf0;
+  --ms: #f3ecd6;
+  --mst: #00452f;
+}
+html.doando {
+  overflow: hidden;
+}
+#doacoes {
+  position: fixed;
+  inset: 0;
+  z-index: 16;
+  border: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 118px max(22px, calc(50vw - 570px)) 64px;
+  color: var(--mata);
+  background:
+    radial-gradient(90% 60% at 8% 100%, rgb(127 211 168/0.5), transparent),
+    radial-gradient(70% 50% at 100% 0, rgb(255 177 99/0.42), transparent),
+    linear-gradient(rgb(245 239 220/0.66), rgb(245 239 220/0.66)),
+    url(/imagens/relevo.webp) center top/310px #f3ecd6;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#doacoes[open] {
+  animation: doa 0.6s var(--ease);
+}
+@keyframes doa {
+  from {
+    opacity: 0;
+  }
+}
+#dvolta:not(.sol) {
+  display: flex;
+  width: fit-content;
+  margin: 26px auto 0;
+  background: var(--jato), rgb(0 107 84/0.14);
+  color: var(--esm);
+}
+.dgrade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 56px;
+  align-items: center;
+  padding-top: 14px;
+}
+.dtxt h2 {
+  color: var(--esm);
+  font-size: clamp(2.7rem, 6vw, 4.7rem);
+  line-height: 1.02;
+}
+.dtxt h2 .mao {
+  display: block;
+  color: #c25f14;
+  font-size: 1.12em;
+  line-height: 0.95;
+}
+.dtxt > p {
+  margin-top: 24px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 34rem;
+}
+.dtxt blockquote {
+  margin: 24px 0 0;
+  max-width: 34rem;
+  font: 400 1.4rem/1.35 var(--d);
+  color: var(--esm);
+}
+.dtxt cite {
+  display: block;
+  margin-top: 8px;
+  font: 600 0.9rem var(--b);
+  color: #a84f0e;
+}
+.broto-d {
+  width: min(330px, 100%);
+  height: auto;
+  margin: 22px 0 0;
+  overflow: visible;
+}
+.haste {
+  stroke-dasharray: 100;
+  animation: haste 1.8s 0.25s ease-out backwards;
+}
+@keyframes haste {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+.fo {
+  animation:
+    folha 0.8s calc(0.5s + var(--n) * 0.22s) cubic-bezier(0.2, 1.5, 0.4, 1) backwards,
+    brisa 5s calc(2.6s + var(--n) * 0.2s) ease-in-out infinite alternate;
+}
+@keyframes folha {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes brisa {
+  to {
+    transform: rotate(5deg);
+  }
+}
+.raios {
+  animation: raios 60s linear infinite alternate;
+}
+@keyframes raios {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+.dpix {
+  --va: 0.7;
+  padding: 34px;
+  display: grid;
+  gap: 14px;
+}
+.dpix h3 {
+  font-size: 2.3rem;
+  color: var(--esm);
+}
+.dcel {
+  display: none;
+}
+.qrc {
+  justify-self: center;
+  width: min(290px, 100%);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 34px rgb(3 41 21/0.16);
+}
+.qr {
+  width: 100%;
+  height: auto;
+}
+#doacoes #dcopia {
+  justify-content: center;
+  background: var(--jato), var(--esm);
+  color: #fffaf0;
+  padding: 17px 26px;
+  font-size: 1.02rem;
+}
+#dcopia.ok {
+  background: var(--jato), #c25f14 !important;
+}
+#dmsg {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #a84f0e;
+  text-align: center;
+}
+#dmsg:empty {
+  display: none;
+}
+.dpix summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--esm);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.dpix code {
+  display: block;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgb(0 107 84/0.1);
+  font:
+    500 0.82rem/1.6 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.dpix dl {
+  display: grid;
+  gap: 10px;
+  border-top: 1.5px solid rgb(0 107 84/0.2);
+  padding-top: 16px;
+}
+.dpix dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  font-size: 0.92rem;
+}
+.dpix dt {
+  white-space: nowrap;
+}
+.dpix dd {
+  font-weight: 600;
+  text-align: right;
+}
+.dconf {
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.dfim {
+  margin-top: 44px;
+  text-align: center;
+  font: 400 clamp(1.5rem, 3vw, 2.1rem)/1.2 var(--d);
+  color: var(--esm);
+}
+.dfim .mao {
+  color: #c25f14;
+  font-size: 1.25em;
+}
+@media (max-width: 860px) {
+  .dgrade {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-top: 4px;
+  }
+  .dtxt {
+    display: contents;
+  }
+  .dtxt h2 {
+    order: 0;
+  }
+  .dtxt > p,
+  .dtxt blockquote {
+    margin-top: -12px;
+  }
+  .dpix {
+    order: 2;
+    padding: 26px 22px;
+  }
+  .dtxt blockquote {
+    order: 3;
+    margin-top: 0;
+  }
+  .broto-d {
+    order: 4;
+    margin: -6px auto 0;
+    width: min(280px, 80%);
+  }
+  .dpc {
+    display: none;
+  }
+  .dcel {
+    display: block;
+  }
+  #dcopia {
+    order: -1;
+  }
+  .dpix h3,
+  .dcel {
+    order: -2;
+  }
+  #dmsg {
+    order: -1;
+  }
+  .qrc {
+    width: min(230px, 100%);
+  }
+  #doacoes {
+    padding-top: 104px;
+    padding-bottom: 44px;
+  }
+  .dfim {
+    margin-top: 20px;
+  }
+  .obra {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  footer .w {
+    padding: 16px 20px;
+  }
+  footer .junto {
+    display: block;
+    margin: 4px 0 0;
+    padding: 0;
+    border: 0;
+  }
+}
+@media (max-width: 940px) {
+  /* fitas: uma abaixo da outra, só as pontas se encontram */
+  .fitas {
+    height: 150px;
+    margin: -86px 0 -30px;
+  }
+  .fita {
+    left: -6%;
+    width: 112%;
+    padding: 8px 0;
+    font-size: 1.4rem;
+    line-height: 1.2;
+  }
+  .fita svg {
+    width: 13px;
+    margin: 0 14px;
+    vertical-align: 0;
+  }
+  .f2 {
+    top: 18px;
+    transform: rotate(-2.4deg);
+    background: var(--jato), rgb(127 211 168/0.95);
+  }
+  .f1 {
+    top: 78px;
+    transform: rotate(1.8deg);
+    background: var(--jato), rgb(255 177 99/0.96);
+  }
+  /* bolinhas: discretas, acendem ao rolar; o nome da parte fica no menu */
+  .trilho span {
+    display: none;
+  }
+  nav.trilho {
+    opacity: 0.4;
+    transition: opacity 0.9s 0.5s;
+  }
+  nav.trilho.rola {
+    opacity: 1;
+    transition: opacity 0.2s;
+  }
+  nav.trilho a {
+    width: 20px;
+    height: 24px;
+  }
+  .trilho i,
+  .trilho a:hover i {
+    width: 6px;
+    height: 6px;
+    border: 0;
+    background: rgb(250 247 234/0.95);
+    box-shadow: 0 0 0 1px rgb(8 48 32/0.42);
+  }
+  .trilho [aria-current] i {
+    width: 10px;
+    height: 10px;
+    background: var(--at);
+    box-shadow: 0 0 0 1.5px rgb(250 247 234/0.9);
+  }
+}

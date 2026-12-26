@@ -1,0 +1,250 @@
+/* ===== MENU QUE SE DIVIDE =====
+   No topo, a logo fica no centro e separa o menu. Ao rolar, ela desliza para a lateral. As distâncias são medidas no script. */
+header {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 12px;
+}
+.barra {
+  padding: 8px 14px 8px 24px;
+}
+.logo {
+  display: block;
+  flex: none;
+  transform-origin: 50% 50%;
+}
+.g {
+  display: flex;
+  gap: 4px;
+}
+.pronto .barra {
+  transition: padding 0.9s cubic-bezier(0.6, 0, 0.15, 1);
+}
+.pronto .logo,
+.pronto .g {
+  transition: transform 0.95s cubic-bezier(0.6, 0, 0.15, 1);
+}
+.pronto #g2 {
+  transition-delay: 0.05s;
+}
+.topo .barra {
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+.topo .logo {
+  transform: translateX(var(--lx, 0)) scale(var(--ls, 1));
+}
+.topo #g1 {
+  transform: translateX(var(--g1, 0));
+}
+.topo #g2 {
+  transform: translateX(var(--g2, 0));
+}
+.barra::before {
+  transition: opacity 0.9s;
+}
+.topo .barra::before {
+  opacity: 0.82;
+}
+@media (max-width: 940px) {
+  .barra img {
+    height: 29px;
+  }
+  .g {
+    flex-direction: column;
+  }
+  .topo .g {
+    transform: none !important;
+  }
+  nav {
+    top: calc(100% + 10px);
+  }
+}
+/* história */
+#quem .txt {
+  gap: 64px;
+}
+.passo {
+  max-width: 690px;
+}
+.passo:nth-child(even) {
+  justify-self: end;
+}
+.passo:nth-child(odd) {
+  justify-self: start;
+}
+.passo:nth-child(n) h3 {
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  color: var(--esm);
+}
+.passo h3 + p {
+  margin-top: 16px;
+}
+.passo:nth-child(2) h2 {
+  color: var(--esm);
+}
+.ano {
+  font: 400 clamp(4.8rem, 13vw, 9.4rem)/0.86 var(--d);
+  color: var(--esm);
+  letter-spacing: -0.03em;
+  margin: 0 0 18px -0.04em;
+}
+.ano[data-de] {
+  color: #c25f14;
+}
+.data {
+  font-size: clamp(2.3rem, 5vw, 3.3rem);
+  color: #c25f14;
+  margin-bottom: 10px;
+}
+.passo:nth-child(n) .lema {
+  font-size: clamp(2.3rem, 5.4vw, 4.2rem);
+  color: var(--mata);
+}
+.nomes {
+  margin-top: 20px;
+}
+.nomes summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--esm);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.nomes summary::before {
+  content: '';
+  width: 13px;
+  height: 13px;
+  margin-right: 10px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  transition: transform 0.6s var(--ease);
+}
+.nomes[open] summary::before {
+  transform: rotate(180deg) scale(1.4);
+}
+.nomes p {
+  margin-top: 6px;
+  font-size: 0.96rem;
+}
+.fonte {
+  border-radius: 99px;
+  padding: 12px 24px;
+  font-size: 0.86rem;
+  width: fit-content;
+}
+.uma {
+  height: 62px;
+  margin: -31px 0;
+}
+.uma .fita {
+  top: 0;
+}
+.f3 {
+  background: var(--jato), rgb(13 95 108/0.8);
+  color: var(--creme);
+  transform: rotate(-1.3deg);
+  -webkit-backdrop-filter: blur(11px) saturate(1.5);
+  backdrop-filter: blur(11px) saturate(1.5);
+}
+/* firmados: leitura completa */
+#cremos .rotulo .mao {
+  color: var(--sol);
+  font-size: 1.12em;
+}
+.vira {
+  margin-top: 12px;
+}
+#msgfe:not(:empty),
+#msgler:not(:empty) {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+#sol .p {
+  outline: none;
+}
+.cb {
+  height: 230px !important;
+  background:
+    linear-gradient(#071c1866, #071c1822),
+    url(/imagens/capa.webp) center/cover;
+}
+.cb::after {
+  display: none;
+}
+.cb .num {
+  font: 400 76px var(--d);
+  fill: var(--mata);
+  text-anchor: middle;
+}
+#leitor .resumo {
+  font-weight: 600;
+  color: var(--esm);
+}
+#leitor .vida {
+  background: var(--jato), rgb(127 211 168/0.4);
+  border-radius: 22px;
+  padding: 22px 26px;
+  margin-top: 30px;
+}
+#leitor .vida b {
+  display: block;
+  font: 400 2rem/1 var(--m);
+  color: var(--esm);
+  margin-bottom: 6px;
+}
+#leitor .refs {
+  font-size: 0.92rem !important;
+  font-weight: 600;
+}
+.pel {
+  flex: none;
+  padding: 14px clamp(16px, 4vw, 30px);
+  background: var(--jato), rgb(4 34 20/0.9);
+  color: var(--creme);
+}
+.pel .acoes {
+  gap: 8px;
+}
+.pel .btn {
+  padding: 12px 18px;
+  min-height: 44px;
+}
+.pel #lant::after,
+.pel #lseg::after {
+  display: none;
+}
+.pel #baixa1 {
+  margin-left: auto;
+}
+@media (max-width: 560px) {
+  .pel .btn {
+    padding: 11px 14px;
+    font-size: 0.84rem;
+  }
+  .pel #baixa1 {
+    margin-left: 0;
+  }
+  .pel .btn::after {
+    display: none;
+  }
+}
+/* cartaz desenhado */
+.varal .cartaz {
+  height: min(400px, 88vw);
+  width: auto;
+  aspect-ratio: 4/5;
+  max-width: none;
+}
+.bl {
+  animation: bl 5s ease-in-out infinite alternate;
+  animation-delay: var(--d);
+}
+@keyframes bl {
+  from {
+    transform: translateY(-9px);
+  }
+}
