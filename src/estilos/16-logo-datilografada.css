@@ -50,27 +50,26 @@ header {
 .cur {
   width: 1px;
   height: calc(var(--lh) * 0.98);
-  margin: 0 calc(var(--lh) * 0.11) 0 calc(var(--lh) * 0.06);
+  /* --k vai de 1 a 0 quando as últimas letras se apagam: o cursor e o espaço dele fecham junto */
+  margin: 0 calc(var(--lh) * 0.11 * var(--k, 1)) 0 calc(var(--lh) * 0.06 * var(--k, 1) - (1px - 1px * var(--k, 1)));
   background: currentColor;
+  opacity: var(--k, 1);
   transition:
-    opacity 0.4s,
-    margin 0.4s;
-}
-header:not(.topo) .logo:not(.digita) .cur {
-  opacity: 0;
-  margin: 0 0 0 -1px;
+    background 0.3s,
+    transform 0.3s,
+    box-shadow 0.3s;
 }
 .digita .cur {
-  width: 2px;
+  transform: scaleX(2);
   background: var(--ma);
-  box-shadow: 0 0 9px var(--ma);
+  box-shadow: 0 0 5px var(--ma);
   animation: cursor 0.5s steps(2, jump-none) infinite;
 }
 @keyframes cursor {
   from {
-    opacity: 1;
+    opacity: var(--k, 1);
   }
   to {
-    opacity: 0.25;
+    opacity: calc(var(--k, 1) * 0.25);
   }
 }

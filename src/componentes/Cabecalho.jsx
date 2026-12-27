@@ -18,6 +18,7 @@ const menu = [
 ]
 const ALTURA_DA_ARTE = 404
 const LARGURA_DA_LOGO = 1946
+const FIM_DO_NOME = C2[C2.length - 1]
 
 /* Barra do site. No topo da página a logo fica no centro e divide o menu; ao rolar, vai para a lateral e o nome se apaga
    letra por letra. A barra veste a cor da seção que passa por baixo dela (as cores ficam em estilos/17-...).
@@ -31,41 +32,45 @@ export default function Cabecalho({ doando, doacoes, parte, estacao }) {
 
   useLayoutEffect(() => {
     const cab = barra.current.parentElement
-    const [logo, tx, l1, l2, g1, g2] = ['.logo', '.tx', '.l1', '.l2', '#g1', '#g2'].map((s) => cab.querySelector(s))
+    const [logo, tx, l1, l2, cursor, g1, g2] = ['.logo', '.tx', '.l1', '.l2', '.cur', '#g1', '#g2'].map((s) => cab.querySelector(s))
     const rolagem = () => (doandoAgora.current ? (doacoes.current?.scrollTop ?? 0) : window.scrollY)
     const escala = () => parseFloat(getComputedStyle(cab).getPropertyValue('--lh')) / ALTURA_DA_ARTE
 
-    /* máquina de escrever: quantas letras da logo estão à mostra */
-    let letra = window.scrollY < 48 ? C2.length - 1 : 0
-    let meta = letra
+    /* máquina de escrever. pos: até onde o cursor está. Ele e o símbolo deslizam sem parar;
+       só as letras aparecem e somem inteiras */
+    let pos = window.scrollY < 48 ? FIM_DO_NOME : 0
     let relogio
+    let passo
     let montado = true
     const corta = () => {
       const u = escala()
-      const x = C2[letra]
-      tx.style.width = `${x * u}px`
+      const x = C2.filter((c) => c <= pos + 0.5).pop()
+      tx.style.width = `${pos * u}px`
       l2.style.width = `${x * u}px`
-      l1.style.width = `${C1.filter((c) => c <= x + 70).pop() * (x ? 1 : 0) * u}px`
+      l1.style.width = `${Math.min(pos, C1.filter((c) => c <= x + 70).pop() * (x ? 1 : 0)) * u}px`
+      cursor.style.setProperty('--k', Math.min(1, pos / C2[3]).toFixed(3))
     }
-    const datilografa = (n, espera) => {
-      meta = n
+    const datilografa = (fim, espera) => {
       clearTimeout(relogio)
+      cancelAnimationFrame(passo)
       if (calmo) {
-        letra = n
+        pos = fim
         corta()
         return
       }
       logo.classList.add('digita')
-      const tecla = () => {
-        if (letra === meta) {
-          relogio = setTimeout(() => logo.classList.remove('digita'), meta ? 500 : 1100)
-          return
-        }
-        letra += letra < meta ? 1 : -1
+      const de = pos
+      const dura = (fim ? 800 : 720) * Math.max(0.3, Math.abs(fim - de) / FIM_DO_NOME)
+      let comeco
+      const anda = (agora) => {
+        comeco ??= agora + espera
+        const q = Math.min(1, Math.max(0, (agora - comeco) / dura))
+        pos = de + (fim - de) * (0.5 - Math.cos(Math.PI * q) / 2)
         corta()
-        relogio = setTimeout(tecla, meta ? 62 : 46)
+        if (q < 1) passo = requestAnimationFrame(anda)
+        else relogio = setTimeout(() => logo.classList.remove('digita'), fim ? 500 : 200)
       }
-      relogio = setTimeout(tecla, espera)
+      passo = requestAnimationFrame(anda)
     }
 
     /* mede quanto a logo e as duas metades do menu precisam andar para ficarem centradas no topo */
@@ -99,7 +104,7 @@ export default function Cabecalho({ doando, doacoes, parte, estacao }) {
       const novo = topo ? y < 48 : y < 10
       if (novo === topo) return
       cab.classList.toggle('topo', novo)
-      datilografa(novo ? C2.length - 1 : 0, novo ? 320 : 60)
+      datilografa(novo ? FIM_DO_NOME : 0, novo ? 320 : 60)
       if (!calmo && window.innerWidth > 940)
         g1.animate(
           [
@@ -137,6 +142,13 @@ export default function Cabecalho({ doando, doacoes, parte, estacao }) {
       divide()
       tom()
     }
+    /* só a largura importa: no celular a altura muda quando a barra do navegador some, e medir ali cortaria a animação */
+    let larguraAntes = window.innerWidth
+    const aoRedimensionar = () => {
+      if (window.innerWidth === larguraAntes) return
+      larguraAntes = window.innerWidth
+      mede()
+    }
     acoes.current = { rolagem, aoRolar }
     cab.classList.toggle('topo', window.scrollY < 48)
     mede()
@@ -144,14 +156,15 @@ export default function Cabecalho({ doando, doacoes, parte, estacao }) {
     document.fonts.ready.then(() => montado && mede())
     /* capture: também escuta a rolagem de dentro da página de doações */
     window.addEventListener('scroll', aoRolar, { passive: true, capture: true })
-    window.addEventListener('resize', mede)
+    window.addEventListener('resize', aoRedimensionar)
     const quadro = requestAnimationFrame(() => requestAnimationFrame(() => cab.classList.add('pronto')))
     return () => {
       montado = false
       clearTimeout(relogio)
+      cancelAnimationFrame(passo)
       cancelAnimationFrame(quadro)
       window.removeEventListener('scroll', aoRolar, { capture: true })
-      window.removeEventListener('resize', mede)
+      window.removeEventListener('resize', aoRedimensionar)
     }
   }, [doacoes])
 
