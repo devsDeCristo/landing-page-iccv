@@ -1,0 +1,21 @@
+.git
+.github
+.gitignore
+
+# refeitos dentro do Dockerfile
+node_modules
+dist
+
+.env
+.env.*
+
+*.log
+.DS_Store
+.vscode
+.idea
+
+# nginx.conf NÃO entra aqui: o Dockerfile faz COPY dele no stage runtime
+Dockerfile
+.dockerignore
+
+**/*.md
