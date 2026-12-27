@@ -300,6 +300,17 @@
     margin-bottom: 6px;
   }
 }
+/* espaço entre as linhas: Firmados na rocha e Sala de Oração (vale para todas as telas) */
+#cremos .rotulo h2 .mao {
+  display: block;
+  margin-top: -0.2em;
+}
+.sala h3 .mao {
+  margin-bottom: 0.06em;
+}
+.sala .sub {
+  margin-top: 26px;
+}
 @media (max-width: 376px) {
   header {
     --lh: 26px;

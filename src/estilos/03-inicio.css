@@ -8,23 +8,59 @@
   position: absolute;
   inset: -5%;
   background:
-    linear-gradient(#07120c38, #07120c80),
-    url(/imagens/fitonia.webp) center/cover;
+    linear-gradient(#07120c85, #07120cb8),
+    url(/imagens/folhas-hero-max.jpg) center/cover;
   animation: respira 22s ease-in-out infinite alternate;
+}
+#inicio .f::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(/imagens/grao.png);
 }
 @keyframes respira {
   to {
     transform: scale(1.07) rotate(0.8deg);
   }
 }
+@font-face {
+  font-family: 'Cinzel Decorative';
+  src: url(/fontes/cinzel-decorative-regular.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
 #inicio h1 {
   position: relative;
-  font-size: clamp(3.5rem, 16.6vw, 13.4rem);
-  line-height: 0.95;
-  text-transform: uppercase;
+  font:
+    400 clamp(2.4rem, 14.1vw, 11.5rem)/0.95 'Cinzel Decorative',
+    var(--d);
+  text-transform: none;
   white-space: nowrap;
   text-align: center;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
+}
+/* nesta fonte, letra maiúscula no texto = enfeitada, minúscula = simples.
+   --c: ajuste entre letras que a própria fonte pede, para as caudas se entrelaçarem */
+#inicio h1 span {
+  margin-right: calc(var(--c, 0) * 0.001em);
+  text-shadow: none;
+}
+/* desfoque da foto atrás do Bem-vindo, com bordas que se dissolvem */
+#inicio h1::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -0.45em -0.4em -0.6em;
+  opacity: 0.55;
+  pointer-events: none;
+  background: url(/imagens/grao.png), rgb(7 18 12/0.2);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  -webkit-mask:
+    linear-gradient(transparent, #000 32%, #000 68%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(transparent, #000 32%, #000 68%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-composite: intersect;
 }
 #inicio h1 span {
   display: inline-block;
@@ -41,7 +77,7 @@
 #inicio .mao {
   position: absolute;
   right: 3%;
-  bottom: -0.42em;
+  bottom: -0.8em;
   font-size: clamp(2.4rem, 7.4vw, 6rem);
   color: var(--sol);
   transform: rotate(-7deg);
@@ -59,7 +95,7 @@
   grid-template-columns: 1.25fr 1fr;
   gap: 30px;
   align-items: end;
-  margin-top: 92px;
+  margin-top: 122px;
 }
 .pe p {
   max-width: 30rem;
@@ -118,7 +154,7 @@
     padding: 140px 0 110px;
   }
   #inicio .mao {
-    bottom: -0.95em;
+    bottom: -1.05em;
     font-size: 2.7rem;
   }
   #inicio .est {

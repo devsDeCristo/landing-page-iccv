@@ -143,7 +143,7 @@ export default function desenhaMaos(x, W, H, t) {
     x.restore()
   }
   const nx = x0 + sw + hs * 0.17,
-    ny = cy - hs * 0.44
+    ny = cy - hs * 0.384
   nome(x, nx, ny, hw, t, 6.55, 2)
   const ke = seg(t, 7.6, 8.8)
   if (ke > 0) {
@@ -154,7 +154,7 @@ export default function desenhaMaos(x, W, H, t) {
     f *= Math.min(nw / w, 1.6)
     x.font = `400 ${f}px "Ms Madi",cursive`
     w = x.measureText(tx).width
-    const by = cy + hs * 0.36
+    const by = cy + hs * 0.287
     x.save()
     x.beginPath()
     x.rect(nx - f * 0.4, by - f * 1.4, (w + f * 0.9) * vv(ke) * 1, f * 2.4)

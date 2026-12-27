@@ -1,5 +1,9 @@
 import QuadroEncontro from './QuadroEncontro'
 
+/* fonte Cinzel Decorative: maiúscula sai enfeitada, minúscula sai simples. AJUSTE: distância até a letra seguinte */
+const BEM_VINDO = [...'BeM-viNdO']
+const AJUSTE = { 0: -10, 3: -50, 7: 15 }
+
 export default function Inicio() {
   return (
     <section id="inicio">
@@ -20,8 +24,8 @@ export default function Inicio() {
       </svg>
       <div className="w">
         <h1 aria-label="Bem-vindo">
-          {[...'Bem-vindo'].map((letra, i) => (
-            <span key={i} aria-hidden="true" style={{ '--i': i }}>
+          {BEM_VINDO.map((letra, i) => (
+            <span key={i} aria-hidden="true" style={{ '--i': i, '--c': AJUSTE[i] }}>
               {letra}
             </span>
           ))}
