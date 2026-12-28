@@ -239,61 +239,66 @@ export default function Agenda({ onEstacao }) {
       <Queda key={estacao} estacao={estacao} />
       <div className="w">
         <div className={classes('cal-v', `t-${tempo}`, detalhado && 'det')} id="cal">
-          <div className="cal-t">
-            <div>
-              <span className="mao">Nossa agenda</span>
-              <h2 id="cal-mes" aria-live="polite">
-                {MESES[dias[0].getMonth()]}
-                {ano !== agora.getFullYear() && (
-                  <>
-                    {' '}
-                    <sup>{ano}</sup>
-                  </>
+          {/* o mês envelhece: no HTML gerado pelo build fica só a lista fixa abaixo */}
+          {!import.meta.env.SSR && (
+            <>
+              <div className="cal-t">
+                <div>
+                  <span className="mao">Nossa agenda</span>
+                  <h2 id="cal-mes" aria-live="polite">
+                    {MESES[dias[0].getMonth()]}
+                    {ano !== agora.getFullYear() && (
+                      <>
+                        {' '}
+                        <sup>{ano}</sup>
+                      </>
+                    )}
+                  </h2>
+                  <p id="cal-tempo">
+                    <span>
+                      <u />
+                      {TEMPOS[tempo].nome}
+                    </span>
+                    <span>{ESTACOES[estacao].nome}</span>
+                  </p>
+                </div>
+                <div className="cal-b">
+                  <button id="cal-ant" aria-label="Mês anterior" disabled={distancia <= 0} onClick={() => muda(-1)}>
+                    ←
+                  </button>
+                  <button id="cal-seg" aria-label="Próximo mês" disabled={distancia >= MESES_A_FRENTE} onClick={() => muda(1)}>
+                    →
+                  </button>
+                  <button
+                    className="btn"
+                    id="cal-ver"
+                    aria-pressed={detalhado}
+                    onClick={() => {
+                      setDetalhado(!detalhado)
+                      setFoco(null)
+                    }}
+                  >
+                    {detalhado ? 'Ver calendário' : 'Ver detalhes'}
+                  </button>
+                </div>
+              </div>
+              <div id="cal-corpo" key={`${distancia}${detalhado}`}>
+                {detalhado ? (
+                  <Detalhes dias={dias} hoje={hoje} foco={foco} />
+                ) : (
+                  <Mes
+                    dias={dias}
+                    hoje={hoje}
+                    onDia={(k) => {
+                      setFoco(k)
+                      setDetalhado(true)
+                    }}
+                  />
                 )}
-              </h2>
-              <p id="cal-tempo">
-                <span>
-                  <u />
-                  {TEMPOS[tempo].nome}
-                </span>
-                <span>{ESTACOES[estacao].nome}</span>
-              </p>
-            </div>
-            <div className="cal-b">
-              <button id="cal-ant" aria-label="Mês anterior" disabled={distancia <= 0} onClick={() => muda(-1)}>
-                ←
-              </button>
-              <button id="cal-seg" aria-label="Próximo mês" disabled={distancia >= MESES_A_FRENTE} onClick={() => muda(1)}>
-                →
-              </button>
-              <button
-                className="btn"
-                id="cal-ver"
-                aria-pressed={detalhado}
-                onClick={() => {
-                  setDetalhado(!detalhado)
-                  setFoco(null)
-                }}
-              >
-                {detalhado ? 'Ver calendário' : 'Ver detalhes'}
-              </button>
-            </div>
-          </div>
-          <div id="cal-corpo" key={`${distancia}${detalhado}`}>
-            {detalhado ? (
-              <Detalhes dias={dias} hoje={hoje} foco={foco} />
-            ) : (
-              <Mes
-                dias={dias}
-                hoje={hoje}
-                onDia={(k) => {
-                  setFoco(k)
-                  setDetalhado(true)
-                }}
-              />
-            )}
-          </div>
-          <Liturgia tempo={tempo} faixas={faixas} mes={chave(dias[0]).slice(0, 7)} />
+              </div>
+              <Liturgia tempo={tempo} faixas={faixas} mes={chave(dias[0]).slice(0, 7)} />
+            </>
+          )}
           <div className="cal-l">
             <h3>Esses você já conhece</h3>
             <ul id="cal-leg">

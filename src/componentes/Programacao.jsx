@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { encontros } from '../dados/agenda'
 import { estrela } from '../lib/desenho'
 import { imagem } from '../lib/caminhos'
 import { proximoDaSemana, revezamento, semanaDaTela } from '../lib/semana'
@@ -70,7 +71,7 @@ function AvisoRevezamento({ agora }) {
 
 export default function Programacao() {
   const agora = useMemo(agoraEmFortaleza, [])
-  const semana = useMemo(() => semanaDaTela(agora), [agora])
+  const semana = useMemo(() => (import.meta.env.SSR ? encontros : semanaDaTela(agora)), [agora])
   const [atual, setAtual] = useState(() => proximoDaSemana(semana, agora))
   const [mudou, setMudou] = useState(false)
   const escolhe = (i) => {
@@ -131,7 +132,7 @@ export default function Programacao() {
                 </button>
               ))}
             </div>
-            <AvisoRevezamento agora={agora} />
+            {!import.meta.env.SSR && <AvisoRevezamento agora={agora} />}
             <a className="btn" style={{ marginTop: 22, color: 'var(--esm)' }} href="#agenda">
               Ver o mês inteiro
             </a>

@@ -45,6 +45,7 @@ const CartazAlicerce = () => (
 
 /* " · faltam 41 dias", " · é amanhã", " · acontecendo agora" ou null, quando já passou */
 function contagem({ de, ate }) {
+  if (import.meta.env.SSR) return null
   const hoje = chave(agoraEmFortaleza())
   if (hoje > ate) return null
   const falta = Math.round((Date.parse(de) - Date.parse(hoje)) / DIA_EM_MS)

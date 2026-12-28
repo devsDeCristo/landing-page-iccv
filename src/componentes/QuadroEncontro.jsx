@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { encontros } from '../dados/agenda'
 import { links, LOCAL_COMPLETO } from '../dados/igreja'
 import { baixaArquivo } from '../lib/ambiente'
 import { arquivoIcs, linkGoogle } from '../lib/convite'
@@ -46,8 +47,24 @@ function Convite({ encontro, inicio, tipo }) {
   )
 }
 
+/* No HTML gerado pelo build não há "agora": mostra o culto de domingo, que vale em qualquer dia */
+function QuadroFixo() {
+  const culto = encontros.find((e) => e.aoVivo)
+  return (
+    <div id="proximo" className="vidro escuro">
+      <small>Culto da semana</small>
+      <b>
+        {DIAS[culto.dia]}
+        <br />
+        {culto.titulo}
+      </b>
+      <i>{culto.hora}</i>
+    </div>
+  )
+}
+
 /* Quadro do início: data especial, encontro em andamento ou próximo encontro. Confere o relógio sozinho */
-export default function QuadroEncontro() {
+function QuadroVivo() {
   const [agora, setAgora] = useState(() => situacao(agoraEmFortaleza()))
 
   useEffect(() => {
@@ -111,3 +128,5 @@ export default function QuadroEncontro() {
     </div>
   )
 }
+
+export default import.meta.env.SSR ? QuadroFixo : QuadroVivo

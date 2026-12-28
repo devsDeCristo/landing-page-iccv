@@ -14,7 +14,7 @@ npm run dev
 | Comando           | O que faz                                          |
 | ----------------- | -------------------------------------------------- |
 | `npm run dev`     | abre o site em modo de desenvolvimento             |
-| `npm run build`   | gera a versão final na pasta `dist`                |
+| `npm run build`   | gera a versão final, já com o texto no HTML        |
 | `npm run preview` | mostra a versão final no computador                |
 | `npm run lint`    | procura erros no código                            |
 | `npm run formata` | organiza a formatação dos arquivos                 |
@@ -76,6 +76,7 @@ src/
 
 - **Endereços internos:** `#doar` abre as doações e `#ler-...` abre as leituras. O voltar do navegador fecha cada uma.
 - **Calendário:** o fundo muda com a estação do ano, e as cores do painel, com o tempo litúrgico, calculado a partir da Páscoa (`src/lib/liturgia.js`).
+- **Google e IAs:** o build grava o texto da página e os dados estruturados no `index.html` (`scripts/gera-html.mjs` e `src/servidor.jsx`). O que depende do dia de hoje fica de fora desse HTML, porque envelheceria; use `import.meta.env.SSR` para isso.
 - **Menos movimento:** quem pede menos animação no aparelho vê os quadros finais, sem movimento.
 
 ## Colocar no ar

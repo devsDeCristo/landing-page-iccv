@@ -21,7 +21,8 @@ export const C1 = [0, 201, 414, 491, 669, 925, 1248, 1445, 1600]
 
 /* Peças da logo, carregadas uma vez */
 export const figs = {}
-for (const n of ['logo-l1', 'logo-l2', 'logo-globo', 'logo-ic', 'logo-cruz', 'logo-simbolo']) {
+const pecas = ['logo-l1', 'logo-l2', 'logo-globo', 'logo-ic', 'logo-cruz', 'logo-simbolo']
+for (const n of import.meta.env.SSR ? [] : pecas) {
   const i = new Image()
   i.src = imagem(n + '.png')
   figs[n] = i

@@ -1,5 +1,5 @@
 /* Verdadeiro para quem pediu menos movimento no aparelho: as animações mostram só o quadro final */
-export const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+export const calmo = !import.meta.env.SSR && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /* Copia um texto. Devolve true quando deu certo, mesmo em navegadores sem a API de área de transferência */
 export async function copia(texto, dentroDe = document.body) {

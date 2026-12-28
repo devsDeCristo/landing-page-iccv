@@ -6,17 +6,18 @@ const ouvintes = new Set()
 const avisa = () => ouvintes.forEach((f) => f())
 const porCima = (h) => h === '#doar' || h.startsWith('#ler-')
 
-let anterior = window.location.hash
+let anterior = import.meta.env.SSR ? '' : window.location.hash
 /* verdadeiro quando a página de cima foi aberta por um clique aqui dentro, e não por um link direto */
 let abriuAqui = false
 
-window.addEventListener('hashchange', () => {
-  const agora = window.location.hash
-  if (porCima(agora) && !porCima(anterior)) abriuAqui = true
-  if (!porCima(agora)) abriuAqui = false
-  anterior = agora
-  avisa()
-})
+if (!import.meta.env.SSR)
+  window.addEventListener('hashchange', () => {
+    const agora = window.location.hash
+    if (porCima(agora) && !porCima(anterior)) abriuAqui = true
+    if (!porCima(agora)) abriuAqui = false
+    anterior = agora
+    avisa()
+  })
 
 export const useRota = () =>
   useSyncExternalStore(
@@ -25,6 +26,7 @@ export const useRota = () =>
       return () => ouvintes.delete(f)
     },
     () => window.location.hash,
+    () => '',
   )
 
 /* Abre uma página por cima. Se já houver uma aberta, troca sem criar outro passo no histórico */

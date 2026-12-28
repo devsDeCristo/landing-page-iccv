@@ -112,6 +112,15 @@ svg {
   border-color: var(--sol);
   color: var(--mata);
 }
+/* texto para leitores de tela e buscadores, sem aparecer na página */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 /* chegada suave: o conteúdo já é visível, só se acomoda */
 .sobe {
   transform: translateY(44px);

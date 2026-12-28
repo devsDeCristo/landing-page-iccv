@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CEP, ENDERECO, links } from '../dados/igreja'
+import { CEP, ENDERECO, ESQUINA, links } from '../dados/igreja'
 import { copia } from '../lib/ambiente'
 import Jardim, { inclinaJardim } from './Jardim'
 
@@ -20,6 +20,8 @@ export default function Contato() {
             Nova Parnamirim, Parnamirim/RN
             <br />
             CEP 59152-020
+            <br />
+            {ESQUINA}
           </address>
           <div className="acoes">
             <a

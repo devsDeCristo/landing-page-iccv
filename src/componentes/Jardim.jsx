@@ -64,7 +64,7 @@ export function inclinaJardim(e) {
 }
 
 export default function Jardim() {
-  const [largura, setLargura] = useState(() => document.documentElement.clientWidth)
+  const [largura, setLargura] = useState(() => (import.meta.env.SSR ? 0 : document.documentElement.clientWidth))
   useEffect(() => {
     const mede = () => setLargura(document.documentElement.clientWidth)
     window.addEventListener('resize', mede)

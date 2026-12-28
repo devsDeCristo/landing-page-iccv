@@ -23,7 +23,8 @@ export default function Inicio() {
         <use href="#e4" />
       </svg>
       <div className="w">
-        <h1 aria-label="Bem-vindo">
+        <h1>
+          <b className="so-leitor">Bem-vindo à Igreja de Cristo Cidade Verde, em Nova Parnamirim</b>
           {BEM_VINDO.map((letra, i) => (
             <span key={i} aria-hidden="true" style={{ '--i': i, '--c': AJUSTE[i] }}>
               {letra}
