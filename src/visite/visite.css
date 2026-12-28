@@ -141,6 +141,15 @@ dd span:last-child {
 .tel {
   white-space: nowrap;
 }
+.quando em {
+  font-style: normal;
+  color: var(--sol);
+}
+.aviso {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #ffb16355;
+}
 .nota {
   margin-top: 40px;
 }

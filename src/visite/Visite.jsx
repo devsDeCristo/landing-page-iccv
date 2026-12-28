@@ -1,12 +1,31 @@
-import { encontros } from '../dados/agenda'
+import { cancelados, encontros, recesso } from '../dados/agenda'
 import { CEP, CNPJ, ENDERECO, ESQUINA, links, RAZAO_SOCIAL, TELEFONE } from '../dados/igreja'
 import { imagem } from '../lib/caminhos'
-import { diaBarraMes, DIAS, horaCurta, MEIA_NOITE } from '../lib/tempo'
+import { emRecesso } from '../lib/semana'
+import { agoraEmFortaleza, chave, diaBarraMes, DIAS, horaCurta, MEIA_NOITE } from '../lib/tempo'
 
 const externo = { target: '_blank', rel: 'noopener' }
 const inicio = import.meta.env.BASE_URL
 const horario = (e) => (e.fim ? `5h à ${MEIA_NOITE}` : horaCurta(e.hora))
 const dias = DIAS.map((nome, dia) => ({ nome, lista: encontros.filter((e) => e.dia === dia) })).filter((d) => d.lista.length)
+
+/* A página é gerada no build: os avisos levam a data por extenso para não enganar se ela ficar no ar por mais tempo */
+const agora = agoraEmFortaleza()
+const comAno = (data) => `${diaBarraMes(data)}/${data.slice(0, 4)}`
+const ebdParada = emRecesso('ebd', agora)
+const pausa = `em recesso${recesso.ate ? ` até ${comAno(recesso.ate)}` : ''}`
+
+/* O que vem depois do horário: recesso, dias cancelados ou o revezamento */
+function situacaoDe(e) {
+  if (emRecesso(e.arte, agora)) return <em>, {pausa}</em>
+  const fora = cancelados.filter((c) => c.arte === e.arte && c.data >= chave(agora)).map((c) => comAno(c.data))
+  return (
+    <>
+      {e.cadaDias === 14 && `, a cada 15 dias, a partir de ${comAno(e.desde)}`}
+      {fora.length > 0 && <em>, não haverá em {fora.join(' e ')}</em>}
+    </>
+  )
+}
 
 /* Página /visite: o que quem vem pela primeira vez precisa saber. Os horários vêm de dados/agenda.js */
 export default function Visite() {
@@ -64,6 +83,15 @@ export default function Visite() {
                 <strong className="hora">9h30</strong>
                 <h3>Escola Bíblica Dominical</h3>
                 <p>Uma manhã para abrir a Bíblia em grupo, perguntar e aprender com calma. As crianças têm uma aula só para elas.</p>
+                {ebdParada && (
+                  <p className="aviso">
+                    A Escola Bíblica está {pausa}. Acompanhe os avisos no{' '}
+                    <a href={links.instagram} {...externo}>
+                      nosso Instagram
+                    </a>
+                    .
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -80,7 +108,7 @@ export default function Visite() {
                 acompanha a mensagem.
               </p>
               <p>
-                <b>No domingo de manhã,</b> a Escola Bíblica Dominical tem uma aula dedicada a elas.
+                <b>No domingo de manhã,</b> a Escola Bíblica Dominical tem uma aula dedicada a elas{ebdParada && ` (${pausa})`}.
               </p>
             </div>
           </div>
@@ -100,7 +128,7 @@ export default function Visite() {
                       <b>{e.titulo}</b>
                       <span className="quando">
                         {horario(e)}
-                        {e.cadaDias === 14 && `, a cada 15 dias, a partir de ${diaBarraMes(e.desde)}/${e.desde.slice(0, 4)}`}
+                        {situacaoDe(e)}
                       </span>
                       <span>{e.texto}</span>
                     </dd>
