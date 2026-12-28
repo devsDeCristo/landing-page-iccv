@@ -6,6 +6,7 @@ import { fecha, troca } from '../lib/rota'
 import Capa from './Capa'
 
 const TOTAL = pontos.length
+const PETALA = 'M0-84C-34-118-32-168 0-204C32-168 34-118 0-84Z'
 
 function CapaDoPonto({ numero }) {
   return (
@@ -16,17 +17,17 @@ function CapaDoPonto({ numero }) {
             let cor = j % 2 ? '#0b8468' : '#006b54'
             if (j === numero) cor = '#ffb163'
             return (
-              <path
-                key={p.titulo}
-                transform={`rotate(${((j - numero) * 360) / TOTAL})`}
-                d="M0-84C-34-118-32-168 0-204C32-168 34-118 0-84Z"
-                fill={cor}
-                fillOpacity={j === numero ? 1 : 0.8}
-                stroke="#ffffff55"
-              />
+              <g key={p.titulo} transform={`rotate(${((j - numero) * 360) / TOTAL})`}>
+                <path d={PETALA} fill={cor} fillOpacity={j === numero ? 1 : 0.8} stroke="#ffffff55" />
+                <path d="M0-84V-204C32-168 34-118 0-84Z" fill="#02180f" fillOpacity=".2" />
+                <path d={PETALA} fill="url(#fundo-flor)" />
+                <path d={PETALA} fill="url(#grao-svg)" />
+              </g>
             )
           })}
           <circle r="80" fill="#f1f4e0" />
+          <circle r="80" fill="url(#luz-svg)" />
+          <circle r="80" fill="url(#grao-svg)" />
           <text className="num" y="-18">
             {numero + 1}
           </text>
@@ -140,17 +141,17 @@ export default function Leitor({ rota }) {
       </button>
       <div className="rol" ref={rolo} onScroll={progresso}>
         {numero !== null && <Ponto numero={numero} />}
-        {artigo && <Artigo item={artigo} />}
+        {artigo && <Artigo key={artigo.id} item={artigo} />}
       </div>
       <div className="pel" hidden={numero === null}>
         <div className="acoes">
-          <button className="btn" id="lant" aria-label="Base anterior" onClick={() => vaiPara(numero - 1)}>
+          <button className="btn" id="lant" aria-label="Ponto anterior" onClick={() => vaiPara(numero - 1)}>
             ←
           </button>
-          <button className="btn" id="lseg" aria-label="Próxima base" onClick={() => vaiPara(numero + 1)}>
+          <button className="btn" id="lseg" aria-label="Próximo ponto" onClick={() => vaiPara(numero + 1)}>
             →
           </button>
-          <button className="btn sol" id="baixa1" onClick={() => baixa([numero], `base-de-fe-${numero + 1}.pdf`)}>
+          <button className="btn sol" id="baixa1" onClick={() => baixa([numero], `ponto-de-fe-${numero + 1}.pdf`)}>
             Baixar este texto
           </button>
           <button className="btn" id="baixa14" onClick={() => baixa(todosOsPontos, 'firmados-na-rocha.pdf')}>

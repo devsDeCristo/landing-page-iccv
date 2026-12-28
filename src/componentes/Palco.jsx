@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { figs } from '../animacoes/comum'
 import { calmo } from '../lib/ambiente'
 import { preparaCanvas } from '../lib/desenho'
+import { quieto } from '../lib/movimento'
 
 /* Animação em canvas. Em repouso mostra o quadro final; toca quando entra na tela e de novo ao clicar. */
 export default function Palco({ id, rotulo, duracao, desenha }) {
@@ -23,6 +24,11 @@ export default function Palco({ id, rotulo, duracao, desenha }) {
       tela.x.restore()
     }
     const passo = (ms) => {
+      if (quieto()) {
+        quadro = 0
+        pinta(duracao)
+        return
+      }
       if (inicio === null) inicio = ms
       const t = (ms - inicio) / 1000
       pinta(Math.min(duracao, t))

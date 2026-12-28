@@ -28,7 +28,7 @@
   grid-column: 2;
   position: relative;
   color: var(--creme);
-  --va: 0.6;
+  --va: 0.7;
 }
 .sala h3 {
   font-size: clamp(2.6rem, 5.4vw, 4.3rem);
@@ -61,7 +61,6 @@
   height: 10px;
   border-radius: 50%;
   background: var(--sol);
-  animation: pulsa 2s ease-out infinite;
 }
 .aberta .st i {
   background: #8df0b4;
@@ -93,9 +92,6 @@
   color: var(--mata);
   font: 600 0.86rem var(--b);
   text-decoration: none;
-}
-#programacao .luas {
-  margin-bottom: 722px;
 }
 @media (max-width: 900px) {
   #leque button {

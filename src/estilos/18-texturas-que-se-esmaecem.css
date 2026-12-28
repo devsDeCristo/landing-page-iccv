@@ -16,9 +16,6 @@ section {
   overflow-y: visible;
   padding: 120px 0 190px;
 }
-#programacao .luas {
-  margin-bottom: 78px;
-}
 #inicio {
   background: none;
 }
@@ -55,9 +52,10 @@ section {
   mask-image: var(--me);
   pointer-events: none;
 }
+/* cada desenho leva por cima um véu da própria cor: a textura aparece, o texto manda */
 #quem {
   --f: 200px;
-  --tex: url(/imagens/arcos.webp) center top/720px;
+  --tex: linear-gradient(rgb(244 241 228/0.5), rgb(244 241 228/0.5)), url(/imagens/arcos.webp) center top/720px;
   --cor: #f4f1e4;
 }
 #cremos {
@@ -65,29 +63,26 @@ section {
   --cor: #0c2320;
 }
 #palavra {
-  --tex: url(/imagens/relevo.webp) center top/310px;
+  --tex: linear-gradient(rgb(239 230 205/0.72), rgb(239 230 205/0.72)), url(/imagens/relevo.webp) center top/310px;
   --cor: #efe6cd;
 }
 #programacao {
-  --tex: url(/imagens/arcos.webp) center top/720px;
-  --cor: #cbe6d3;
+  --tex: linear-gradient(rgb(211 233 217/0.5), rgb(211 233 217/0.5)), url(/imagens/arcos.webp) center top/720px;
+  --cor: #d3e9d9;
 }
 #projetos {
   --tex: linear-gradient(#0524144d, #05241426), url(/imagens/bananeira-larga.webp) center/cover;
   --cor: #0d3f27;
 }
 #eventos {
-  --tex: linear-gradient(rgb(13 95 108/0.6), rgb(8 66 78/0.72)), url(/imagens/capa.webp) center/cover;
+  --tex: linear-gradient(rgb(13 95 108/0.84), rgb(8 66 78/0.9)), url(/imagens/capa.webp) center/cover;
   --cor: #0d5f6c;
 }
 #contato {
-  --tex: url(/imagens/relevo.webp) center top/310px;
-  --cor: #ffb163;
+  --mini: url(data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADwAgCdASoYABAAPu1iqU2ppaOiMAgBMB2JZwDE2C0kAAD+7x0Q1jPptj3XUgAA) center/cover;
+  --tex: url(/imagens/acanto.webp) center/cover, var(--mini);
+  --cor: #e6e5dc;
   padding-bottom: 128px;
-}
-#linhas {
-  -webkit-mask-image: linear-gradient(transparent, #000 180px, #000 calc(100% - 420px), transparent calc(100% - 120px));
-  mask-image: linear-gradient(transparent, #000 180px, #000 calc(100% - 420px), transparent calc(100% - 120px));
 }
 @media (max-width: 760px) {
   section {
@@ -108,8 +103,16 @@ section {
   #projetos {
     --tex: linear-gradient(#0524144d, #05241426), url(/imagens/bananeira.webp) center top/100% auto repeat-y;
   }
-  #quem,
-  #programacao {
-    --tex: url(/imagens/arcos.webp) center top/560px;
+  #quem {
+    --tex: linear-gradient(rgb(244 241 228/0.5), rgb(244 241 228/0.5)), url(/imagens/arcos.webp) center top/560px;
   }
+  #programacao {
+    --tex: linear-gradient(rgb(211 233 217/0.5), rgb(211 233 217/0.5)), url(/imagens/arcos.webp) center top/560px;
+  }
+}
+.mais {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--sol);
+  font-weight: 600;
 }

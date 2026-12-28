@@ -3,9 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 const partes = [
   ['inicio', 'Início'],
   ['quem', 'Quem somos'],
-  ['ano-1932', '1932'],
-  ['ano-2002', '2002'],
-  ['cremos', 'Firmados'],
+  ['cremos', 'No que cremos'],
   ['palavra', 'Palavra'],
   ['programacao', 'Programação'],
   ['sala', 'Sala de Oração'],

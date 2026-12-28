@@ -1,0 +1,69 @@
+/* ===== REVISÃO =====  datas na letra dos títulos, agenda legível e celular mais compacto */
+.data.mao,
+#dia .mao {
+  font: 400 clamp(1.45rem, 2.4vw, 1.75rem)/1.2 var(--d);
+  font-variant-ligatures: none !important;
+  white-space: normal;
+}
+.data.mao {
+  margin-bottom: 6px;
+}
+#dia h3 {
+  margin-top: 2px;
+}
+.cal-t .cal-n {
+  font: 600 1rem/1.3 var(--b);
+  color: var(--sol);
+}
+.dc em {
+  font-size: 0.75rem;
+  overflow-wrap: normal;
+}
+@media (max-width: 760px) {
+  .dc em {
+    font-size: 0.7rem;
+  }
+  section {
+    --f: 110px;
+  }
+  #cremos,
+  #palavra,
+  #programacao,
+  #agenda,
+  #projetos,
+  #eventos,
+  #contato {
+    padding-top: 44px;
+  }
+  #quem {
+    padding-top: 64px;
+  }
+  #quem,
+  #cremos,
+  #palavra,
+  #programacao,
+  #agenda,
+  #projetos,
+  #eventos {
+    padding-bottom: 88px;
+  }
+  #programacao .orna:not(.luas) {
+    top: 8px !important;
+  }
+  #leque {
+    height: 262px;
+  }
+  #leque button {
+    width: 130px;
+    margin-left: -65px;
+    top: 14px;
+    border-radius: 14px;
+    transform: translateX(calc(var(--k) * 34px)) rotate(calc(var(--k) * 5deg)) scale(calc(1 - var(--ab) * 0.07));
+  }
+  .dias b {
+    max-width: 5.4rem;
+  }
+  .setas {
+    display: none;
+  }
+}

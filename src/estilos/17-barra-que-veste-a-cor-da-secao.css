@@ -42,15 +42,16 @@ header[data-s='eventos'] {
   --mc: #07303a;
 }
 header[data-s='contato'] {
-  --mb: rgb(255 196 130/0.78);
-  --mt: #3a1407;
-  --ma: #032915;
-  --mc: #ffe2bd;
+  --mb: rgb(250 249 242/0.82);
+  --mt: #0a3a26;
+  --ma: #0a4630;
+  --mc: #f6f3e6;
 }
+/* a letra troca de cor no meio da troca do fundo, para nunca se confundir com ele */
 .barra {
   color: var(--mt);
   transition:
-    color 0.9s,
+    color 0s 0.14s,
     padding 0.9s cubic-bezier(0.6, 0, 0.15, 1) !important;
 }
 .barra::before {
@@ -58,13 +59,11 @@ header[data-s='contato'] {
   background-image: url(/imagens/fosco.png), linear-gradient(rgb(255 255 255/0.12), rgb(255 255 255/0.03));
   background-position: 0 0;
   transition:
-    background-color 0.9s,
+    background-color 0.28s,
     opacity 0.9s;
 }
 #nav a {
-  transition:
-    background-color 0.6s,
-    color 0.6s;
+  transition: background-color 0.28s;
 }
 #nav a:hover {
   background-color: color-mix(in srgb, currentColor 13%, transparent);
@@ -74,9 +73,7 @@ header[data-s='contato'] {
   background-image: url(/imagens/fosco.png);
   background-color: var(--ma);
   color: var(--mc);
-  transition:
-    background-color 0.9s,
-    color 0.9s;
+  transition: background-color 0.28s;
 }
 @media (max-width: 940px) {
   header {
@@ -90,8 +87,8 @@ header[data-s='contato'] {
     transition:
       clip-path 0.5s var(--ease),
       visibility 0.5s,
-      background-color 0.9s,
-      color 0.9s;
+      background-color 0.28s,
+      color 0s 0.14s;
   }
   header[data-s='quem'] {
     --ms: #f6f2e3;
@@ -109,8 +106,8 @@ header[data-s='contato'] {
     --ms: #0d4f5c;
   }
   header[data-s='contato'] {
-    --ms: #ffc88b;
-    --mst: #3a1407;
+    --ms: #f1f0e6;
+    --mst: #0a3a26;
   }
   header[data-s='cremos'] {
     --ms: #123c38;

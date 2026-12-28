@@ -232,19 +232,3 @@ header {
     display: none;
   }
 }
-/* cartaz desenhado */
-.varal .cartaz {
-  height: min(400px, 88vw);
-  width: auto;
-  aspect-ratio: 4/5;
-  max-width: none;
-}
-.bl {
-  animation: bl 5s ease-in-out infinite alternate;
-  animation-delay: var(--d);
-}
-@keyframes bl {
-  from {
-    transform: translateY(-9px);
-  }
-}

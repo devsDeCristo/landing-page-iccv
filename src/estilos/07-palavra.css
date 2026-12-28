@@ -54,8 +54,8 @@
   color: var(--mata);
 }
 .it:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 22px 44px #03291524;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px #03291524;
 }
 .it.g {
   grid-column: span 8;

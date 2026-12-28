@@ -1,4 +1,5 @@
-import { CR, LA, ME, e4, mix, mola, nome, sai, seg, tinta, vv } from './comum'
+import { CR, LA, ME, seg, sai, vv, mola, mix, tinta, nome } from './comum'
+import { corpo, grao } from '../lib/tinta'
 
 function mao(x, X, Y, r, ang, esc, cor, ded, pol, lado, borda) {
   if (esc <= 0) return
@@ -36,9 +37,6 @@ function mao(x, X, Y, r, ang, esc, cor, ded, pol, lado, borda) {
     x.fill()
     x.globalCompositeOperation = 'source-over'
   }
-  x.fillStyle = cor
-  forma()
-  x.fill('nonzero')
   if (pol > 0) {
     x.strokeStyle = cor
     x.lineWidth = r * 0.52
@@ -47,7 +45,13 @@ function mao(x, X, Y, r, ang, esc, cor, ded, pol, lado, borda) {
     x.moveTo(-r * 0.6, r * 0.12)
     x.lineTo(-r * (0.6 + 0.62 * pol), r * (0.12 + 0.78 * pol))
     x.stroke()
+    x.strokeStyle = grao(x)
+    x.stroke()
   }
+  x.fillStyle = cor
+  forma()
+  x.fill()
+  corpo(x, 0, r * 0.5, r * 1.5)
   x.restore()
 }
 
@@ -67,7 +71,7 @@ export default function desenhaMaos(x, W, H, t) {
   if (gi < 1) {
     x.save()
     x.translate(cx, cy)
-    x.rotate(gi * Math.PI * 3)
+    x.rotate(gi * Math.PI)
     x.scale((1 - gi * 0.96) * bt, (1 - gi * 0.96) * bt)
     const f = (l) => {
       const X = mix(mix(l * W * 0.2, l * D, en), l * r * 1.95, so),
@@ -91,7 +95,6 @@ export default function desenhaMaos(x, W, H, t) {
         x.stroke()
       }
       x.globalAlpha = 1
-      e4(x, 0, -r * 1.1, r * 0.8 * mola(br), LA, t * 0.5)
     }
     const ded = mix(seg(t, 0.5, 1.4), 1, so),
       pol = seg(t, 3.2, 3.8)
@@ -99,8 +102,8 @@ export default function desenhaMaos(x, W, H, t) {
     mao(x, ...f(1), ME, ded, pol, -1, so < 0.35)
     const im = seg(t, 1.5, 2.2)
     if (im > 0 && im < 1)
-      for (let i = 0; i < 10; i++) {
-        const a = (i * Math.PI) / 5 + 0.3
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI * (0.2 + 0.15 * i) + [0.06, -0.05, 0.03, -0.06, 0.05][i]
         x.globalAlpha = 1 - im
         x.strokeStyle = CR
         x.lineWidth = r * 0.09
@@ -123,22 +126,12 @@ export default function desenhaMaos(x, W, H, t) {
     sb = tinta('logo-simbolo', CR),
     ks = mola(seg(t, 5.45, 6.15)),
     mv = vv(seg(t, 6.15, 6.85))
-  const on = seg(t, 5.4, 6.3)
-  if (on > 0 && on < 1) {
-    x.strokeStyle = LA
-    x.lineWidth = 3 * (1 - on) + 0.5
-    x.globalAlpha = 1 - on
-    x.beginPath()
-    x.arc(cx, cy, hs * (0.2 + 0.75 * sai(on)), 0, 7)
-    x.stroke()
-    x.globalAlpha = 1
-  }
   if (sb && ks > 0) {
     const X = mix(cx, x0 + sw / 2, mv)
     x.save()
     x.translate(X, cy)
     x.scale(ks, ks)
-    x.rotate((1 - seg(t, 5.45, 6.15)) * -1.2)
+    x.rotate((1 - seg(t, 5.45, 6.15)) * -0.35)
     x.drawImage(sb, -sw / 2, -hs / 2, sw, hs)
     x.restore()
   }
@@ -163,6 +156,5 @@ export default function desenhaMaos(x, W, H, t) {
     x.textBaseline = 'alphabetic'
     x.fillText(tx, nx, by)
     x.restore()
-    if (ke < 1) e4(x, nx + (w + f * 0.2) * vv(ke), by - f * 0.25, f * 0.3, CR, t * 5)
   }
 }

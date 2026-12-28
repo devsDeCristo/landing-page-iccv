@@ -5,44 +5,6 @@ import { calmo } from '../lib/ambiente'
 import { imagem } from '../lib/caminhos'
 import { agoraEmFortaleza, chave, DIA_EM_MS } from '../lib/tempo'
 
-/* Parede do cartaz da Conferência Alicerce: [x, y, largura, cor] de cada bloco */
-const blocos = [
-  [-40, 640, 170, '#0b8468'],
-  [138, 640, 150, '#7fd3a8'],
-  [296, 640, 190, '#d9c8a4'],
-  [494, 640, 150, '#0b8468'],
-  [20, 570, 130, '#7fd3a8'],
-  [158, 570, 176, '#ffb163'],
-  [342, 570, 130, '#0b8468'],
-  [480, 570, 160, '#7fd3a8'],
-  [100, 500, 150, '#d9c8a4'],
-  [258, 500, 120, '#0b8468'],
-  [386, 500, 150, '#7fd3a8'],
-]
-const CartazAlicerce = () => (
-  <svg className="cartaz" viewBox="0 0 600 750" role="img" aria-label="Cartaz da Conferência Alicerce">
-    <rect width="600" height="750" fill="#0b2b22" />
-    <g fill="none" stroke="#f1f4e0" strokeOpacity=".16" strokeWidth="2">
-      <path d="M300 480V60M180 480V130M420 480V130M60 480V240M540 480V240" />
-      <circle cx="300" cy="480" r="150" />
-      <circle cx="300" cy="480" r="270" />
-      <circle cx="300" cy="480" r="390" />
-    </g>
-    <text x="300" y="205" textAnchor="middle" fontFamily="Ms Madi" fontSize="82" fill="#ffb163">
-      Conferência
-    </text>
-    <text x="300" y="325" textAnchor="middle" fontFamily="Elsie" fontSize="136" fill="#f1f4e0">
-      Alicerce
-    </text>
-    <text x="300" y="392" textAnchor="middle" fontFamily="Montserrat" fontWeight="500" fontSize="23" fill="#bdf1d6">
-      1 Coríntios 3.11
-    </text>
-    {blocos.map(([x, y, largura, cor], i) => (
-      <rect key={`${x} ${y}`} className="bl" style={{ '--d': `${-0.35 * i}s` }} x={x} y={y} width={largura} height="62" rx="5" fill={cor} />
-    ))}
-  </svg>
-)
-
 /* " · faltam 41 dias", " · é amanhã", " · acontecendo agora" ou null, quando já passou */
 function contagem({ de, ate }) {
   if (import.meta.env.SSR) return null
@@ -53,25 +15,31 @@ function contagem({ de, ate }) {
   return falta === 1 ? ' · é amanhã' : ' · acontecendo agora'
 }
 
+const jaPassou = ({ periodo }) => !import.meta.env.SSR && Boolean(periodo) && chave(agoraEmFortaleza()) > periodo.ate
+
 function Cartaz({ item }) {
-  const falta = item.periodo && contagem(item.periodo)
   return (
-    <figure className={item.deitada ? 'paisagem' : undefined} style={{ '--r': `${item.giro}deg`, '--fc': item.fita }}>
-      {item.cartaz === 'alicerce' ? (
-        <CartazAlicerce />
-      ) : (
-        <img src={imagem(item.arte)} alt={item.alt} width={item.largura} height={item.altura} draggable="false" />
-      )}
+    <figure style={{ '--r': `${item.giro}deg`, '--fc': item.fita }}>
+      <img
+        loading="lazy"
+        decoding="async"
+        src={imagem(item.arte)}
+        alt={item.alt}
+        width={item.largura}
+        height={item.altura}
+        draggable="false"
+      />
       <figcaption>
         {item.titulo}
         {item.legenda && <small>{item.legenda}</small>}
+        {item.detalhe && <small>{item.detalhe}</small>}
         {item.quando && (
           <small>
             <b>{item.quando}</b>
-            {falta}
+            {contagem(item.periodo)}
           </small>
         )}
-        {falta && (
+        {item.periodo && (
           <a className="btn ins" href={item.periodo.inscricao} target="_blank" rel="noopener">
             Ver o retiro e se inscrever
           </a>
@@ -84,7 +52,7 @@ function Cartaz({ item }) {
 export default function Eventos() {
   const varal = useRef(null)
   const pego = useRef(null)
-  const passa = (d) => varal.current.scrollBy({ left: d * Math.min(460, window.innerWidth * 0.8), behavior: calmo ? 'auto' : 'smooth' })
+  const passa = (d) => varal.current.scrollBy({ left: d * Math.min(548, window.innerWidth * 0.8), behavior: calmo ? 'auto' : 'smooth' })
   /* no computador, o varal também anda arrastando com o mouse */
   useEffect(() => {
     const move = (e) => {
@@ -107,8 +75,7 @@ export default function Eventos() {
         <div className="cab vidro escuro painel" style={{ margin: '0' }}>
           <div>
             <h2 className="sobe">
-              Ao longo
-              <br />
+              Ao longo <br />
               do ano
             </h2>
           </div>
@@ -149,9 +116,11 @@ export default function Eventos() {
           passa(e.key === 'ArrowRight' ? 1 : -1)
         }}
       >
-        {artes.map((item) => (
-          <Cartaz key={item.titulo} item={item} />
-        ))}
+        {artes
+          .filter((item) => !jaPassou(item))
+          .map((item) => (
+            <Cartaz key={item.titulo} item={item} />
+          ))}
       </div>
     </section>
   )

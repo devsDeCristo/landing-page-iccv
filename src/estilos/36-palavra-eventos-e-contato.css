@@ -1,0 +1,146 @@
+/* ===== PALAVRA, EVENTOS E CONTATO =====  passagens curtas e cartões sem vazio */
+@media (min-width: 761px) {
+  #cremos {
+    padding-bottom: 100px;
+  }
+  #palavra {
+    --f: 125px;
+    padding: 24px 0 100px;
+  }
+  #programacao {
+    --f: 160px;
+  }
+  #projetos {
+    padding-bottom: 104px;
+  }
+  #eventos {
+    --f: 170px;
+    padding: 24px 0 72px;
+  }
+  #contato {
+    --f: 150px;
+    padding-top: 30px;
+  }
+  /* sem descrição, o desenho cresce e ocupa o espaço */
+  .it.sem:not(.g) .capa {
+    flex: 1 0 210px;
+    height: auto;
+  }
+  .it.sem:not(.g) .capa svg {
+    position: absolute;
+    inset: 0;
+  }
+  .it.sem:not(.g) .c {
+    flex: none;
+  }
+}
+@media (min-width: 961px) {
+  .it.yt.t0,
+  .it.yt.t1 {
+    flex-direction: row;
+  }
+  .it.yt.t0 .c,
+  .it.yt.t1 .c {
+    flex: 1 !important;
+    padding: 34px;
+  }
+  #eventos .cab {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 36px;
+    padding: 22px 32px;
+  }
+  #eventos .cab h2 {
+    font-size: 3.3rem;
+    line-height: 1;
+  }
+  #eventos .insc {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 32px;
+  }
+  #eventos .insc p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .varal {
+    padding-top: 38px;
+  }
+}
+@media (max-width: 760px) {
+  #cremos,
+  #palavra,
+  #projetos {
+    padding-bottom: 58px;
+  }
+  #palavra,
+  #eventos {
+    padding-top: 26px;
+  }
+  #eventos {
+    padding-bottom: 40px;
+  }
+  #contato {
+    padding-top: 30px;
+  }
+  #eventos .cab {
+    gap: 12px;
+  }
+  #eventos .cab h2 {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+  #eventos .cab h2 br {
+    display: none;
+  }
+}
+/* estrelas ao lado do que bom: acompanham o tamanho da letra */
+#inicio .mao {
+  clip-path: inset(-60% -10% -50% -25%);
+}
+.estq {
+  position: absolute;
+  left: -0.5em;
+  top: 0.14em;
+  width: 0.4em;
+  fill: var(--sol);
+  opacity: 0.55;
+  animation: brilho 4.5s ease-in-out infinite;
+}
+.estq + .estq {
+  left: -0.12em;
+  top: -0.1em;
+  width: 0.19em;
+  animation-delay: -1.5s;
+}
+@keyframes brilho {
+  50% {
+    opacity: 0.25;
+  }
+}
+/* estrelas nas bordas da tela. No celular ficam só duas, acima do título */
+.estb {
+  position: absolute;
+  left: var(--x, auto);
+  right: var(--r, auto);
+  top: var(--y);
+  width: var(--t);
+  fill: var(--sol);
+  opacity: 0.5;
+  animation: brilho 5.5s var(--a, 0s) ease-in-out infinite;
+}
+@media (max-width: 760px) {
+  .estb {
+    display: none;
+  }
+  .estb.cel {
+    display: block;
+    left: var(--xc, auto);
+    right: var(--rc, auto);
+    top: var(--yc);
+    width: var(--tc);
+  }
+}

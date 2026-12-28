@@ -1,31 +1,29 @@
 /* ===== TEXTURAS E VIDRO FOSCO =====
    Cada seção tem um material; o texto fica em painéis foscos por cima dele. */
+/* claro e fume: superfície quase sólida, para leitura. escuro: o único com desfoque, sobre foto ou cena */
+:root {
+  --jato: url(/imagens/fosco.png), url(/imagens/fosco.png) 61px 37px;
+}
 .vidro {
   --vc: 250 249 238;
-  --va: 0.48;
-  --vb: 15px;
-  border: 1px solid transparent;
-  background: url(/imagens/fosco.png), linear-gradient(140deg, rgb(var(--vc) / calc(var(--va) + 0.16)), rgb(var(--vc) / var(--va)));
-  -webkit-backdrop-filter: blur(var(--vb)) saturate(1.45);
-  backdrop-filter: blur(var(--vb)) saturate(1.45);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255/0.65),
-    inset 0 0 44px rgb(255 255 255/0.1),
-    0 22px 54px rgb(3 41 21/0.2);
+  --va: 0.96;
+  background: var(--jato), rgb(var(--vc) / var(--va));
+  box-shadow: 0 14px 34px rgb(3 41 21/0.14);
+}
+.vidro.escuro,
+.vidro.fume {
+  background: var(--jato), linear-gradient(140deg, rgb(222 240 228/0.1), rgb(222 240 228/0.03)), rgb(var(--vc) / var(--va));
+  box-shadow: 0 18px 44px rgb(0 0 0/0.28);
 }
 .vidro.escuro {
   --vc: 4 34 20;
-  --va: 0.46;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255/0.28),
-    0 22px 54px rgb(0 0 0/0.25);
+  --va: 0.64;
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
 }
 .vidro.fume {
   --vc: 9 44 37;
-  --va: 0.56;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255/0.4),
-    0 26px 60px rgb(0 0 0/0.35);
+  --va: 0.88;
 }
 .painel {
   border-radius: 30px;
@@ -36,13 +34,6 @@
   width: fit-content;
   max-width: 100%;
   justify-self: start;
-  border-radius: 30px;
-  padding: 20px 32px 24px;
-}
-.btn:not(.sol) {
-  background: url(/imagens/fosco.png), rgb(250 249 238/0.14);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4);
-  backdrop-filter: blur(12px) saturate(1.4);
 }
 #proximo small {
   width: fit-content;
@@ -80,26 +71,6 @@ footer .w {
   max-width: calc(100% - 24px);
   padding: 12px 24px;
   border-radius: 99px;
-  background: url(/imagens/fosco.png), rgb(4 34 20/0.4);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  box-shadow: inset 0 1px 0 rgb(255 255 255/0.25);
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .vidro {
-    --va: 0.84;
-  }
-  .vidro.fume {
-    --vc: 10 48 38;
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .vidro {
-    --va: 0.84;
-  }
-  .vidro.fume {
-    --vc: 10 48 38;
-  }
 }
 /* cabeçalho */
 .barra::before {
@@ -176,9 +147,6 @@ footer .w {
 #ponto h3 {
   color: var(--creme);
 }
-#linhas {
-  opacity: 0.32;
-}
 #sol .p path {
   fill-opacity: 0.7;
   stroke: rgb(255 255 255/0.3);
@@ -187,47 +155,10 @@ footer .w {
 #sol .p.on path {
   fill-opacity: 0.95;
 }
-.atras {
-  position: relative;
-}
-.boia {
-  position: absolute;
-  width: 240px;
-  right: -84px;
-  top: -92px;
-  animation: boia 13s ease-in-out infinite alternate;
-}
-.boia.b {
-  width: 210px;
-  right: auto;
-  left: -86px;
-  top: auto;
-  bottom: -52px;
-  animation-duration: 17s;
-}
-@keyframes boia {
-  to {
-    transform: translate(-34px, 22px) rotate(60deg);
-  }
-}
-.boia.b {
-  animation-name: boiab;
-}
-@keyframes boiab {
-  to {
-    transform: translate(52px, -14px);
-  }
-}
 .lista.painel {
   padding: 24px 28px;
 }
 /* palavra: papel em relevo, com os mesmos sóis e estrelas */
-.it {
-  background-color: transparent;
-}
-.it.claro {
-  --va: 0.56;
-}
 .capa::after {
   content: '';
   position: absolute;
@@ -239,11 +170,6 @@ footer .w {
 }
 .refl {
   background: url(/imagens/fosco.png), linear-gradient(165deg, rgb(140 240 195/0.72), rgb(150 230 225/0.62) 55%, rgb(100 190 214/0.72));
-}
-.filtros button:not([aria-pressed='true']) {
-  background: rgb(250 249 238/0.6);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
 }
 /* projetos: folhas de bananeira */
 #projetos {
@@ -259,9 +185,6 @@ footer .w {
 #projetos h2 {
   color: var(--creme);
 }
-.pj:nth-child(n) {
-  background: url(/imagens/fosco.png), linear-gradient(140deg, rgb(var(--vc) / calc(var(--va) + 0.14)), rgb(var(--vc) / var(--va)));
-}
 @media (max-width: 760px) {
   #projetos {
     background-image: url(/imagens/bananeira.webp);
@@ -271,16 +194,6 @@ footer .w {
   .painel,
   .passo {
     padding: 26px 24px;
-  }
-  .boia {
-    width: 150px;
-    right: -34px;
-    top: -64px;
-  }
-  .boia.b {
-    width: 130px;
-    left: -30px;
-    bottom: -40px;
   }
 }
 /* eventos: trilhas douradas */
@@ -303,9 +216,6 @@ footer .w {
 }
 #contato .w {
   align-items: stretch;
-}
-#contato .vidro {
-  --va: 0.55;
 }
 #contato ul.painel {
   display: grid;

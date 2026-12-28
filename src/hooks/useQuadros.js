@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { calmo } from '../lib/ambiente'
+import { quieto } from '../lib/movimento'
 
 /* Chama desenha(segundos) a cada quadro enquanto o elemento observado estiver na tela.
-   Com menos movimento, chama uma vez só, com animado = false. */
+   Com menos movimento no aparelho, chama uma vez só, com animado = false. Com as animações pausadas, continua chamando com 0 e false. */
 export function useQuadros(alvo, desenha) {
   const atual = useRef(desenha)
   useEffect(() => {
@@ -15,7 +16,8 @@ export function useQuadros(alvo, desenha) {
     }
     let quadro = 0
     const passo = (ms) => {
-      atual.current(ms / 1000, true)
+      if (quieto()) atual.current(0, false)
+      else atual.current(ms / 1000, true)
       quadro = requestAnimationFrame(passo)
     }
     const olho = new IntersectionObserver(([v]) => {

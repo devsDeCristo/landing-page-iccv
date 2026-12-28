@@ -1,0 +1,8 @@
+/* ===== AO VIVO ===== */
+#proximo .cal.viva {
+  background: var(--jato), var(--sol);
+  color: var(--mata);
+}
+#proximo .cal.viva:hover {
+  background: var(--jato), #ffc487;
+}

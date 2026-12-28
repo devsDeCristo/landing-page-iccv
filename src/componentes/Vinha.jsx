@@ -15,7 +15,8 @@ function planta(svg) {
   const A = w * 0.3
   const n = Math.max(4, Math.round(h / 210))
   const s = h / n
-  let d = `M${c} -40`
+  /* nasce atrás das faixas */
+  let d = `M${c} ${window.innerWidth <= 760 ? -128 : -200}`
   for (let i = 0; i < n; i++) {
     const l = i % 2 ? 1 : -1
     d += `C${c + l * A * 1.5} ${i * s + s * 0.25} ${c + l * A * 1.5} ${i * s + s * 0.75} ${c} ${(i + 1) * s}`
@@ -31,7 +32,7 @@ function planta(svg) {
     const a = caule.getPointAtLength(q)
     const b = caule.getPointAtLength(q + 2)
     const e = document.createElementNS('http://www.w3.org/2000/svg', 'use')
-    e.setAttribute('href', '#folha')
+    e.setAttribute('href', '#folha-g')
     e.setAttribute('fill', VERDES[i % 7 === 5 ? 3 : i % 3])
     svg.append(e)
     folhas.push({

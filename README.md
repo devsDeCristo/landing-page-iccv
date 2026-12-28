@@ -24,14 +24,14 @@ npm run dev
 
 Quase tudo o que muda no dia a dia fica em `src/dados`:
 
-| Arquivo        | Conteúdo                                                                                     |
-| -------------- | -------------------------------------------------------------------------------------------- |
-| `agenda.js`    | encontros da semana, revezamento de Teleios e Ezer, datas especiais e eventos de vários dias |
-| `eventos.js`   | artes do varal "Ao longo do ano"                                                             |
-| `palavra.js`   | mensagens do YouTube, artigos e reflexões                                                    |
-| `confissao.js` | textos dos 14 pontos da Confissão de Fé                                                      |
-| `igreja.js`    | nome, razão social, CNPJ, endereço e links                                                   |
-| `doacao.js`    | Pix e QR Code                                                                                |
+| Arquivo        | Conteúdo                                                                                           |
+| -------------- | -------------------------------------------------------------------------------------------------- |
+| `agenda.js`    | encontros da semana, revezamento, recesso, cancelamentos, datas especiais e eventos de vários dias |
+| `eventos.js`   | artes do varal "Ao longo do ano"                                                                   |
+| `palavra.js`   | mensagens do YouTube, artigos e reflexões                                                          |
+| `confissao.js` | textos dos 14 pontos da Confissão de Fé                                                            |
+| `igreja.js`    | nome, razão social, CNPJ, endereço e links                                                         |
+| `doacao.js`    | Pix e QR Code                                                                                      |
 
 O quadro do início, a lista da semana, o calendário e os convites leem o mesmo `agenda.js`, então basta mudar lá uma vez. Os horários são sempre os de Fortaleza.
 
@@ -47,12 +47,17 @@ Em `src/dados/agenda.js`, dentro de `especiais`:
   hora: '18:30',
   duracao: 120,
   titulo: 'Culto de Páscoa',
-  arte: 'pascoa', // public/imagens/pascoa.webp, em pé, como as outras artes da semana
+  arte: 'pascoa', // public/imagens/pascoa.webp, a imagem do evento
+  arteEmPe: 'pascoa-alta', // opcional: arte vertical, para entrar também na lista e no leque da semana
   texto: 'Culto de Páscoa na Igreja de Cristo Cidade Verde.',
 }
 ```
 
 Naquele dia ela entra no lugar dos encontros da semana, no quadro do início e no calendário.
+
+### Recesso e cancelamentos
+
+Também em `src/dados/agenda.js`. `recesso` tira do quadro do início e do calendário os encontros listados em `artes`; quando a data de volta estiver certa, preencha `ate` com o último dia do recesso e eles voltam sozinhos no dia seguinte. `cancelados` serve para um encontro que não acontece em um dia só. A Sala de Oração, o Teleios e o Ezer continuam na lista da semana, com o aviso.
 
 ### Trocar o Pix
 
@@ -75,9 +80,10 @@ src/
 ```
 
 - **Endereços internos:** `#doar` abre as doações e `#ler-...` abre as leituras. O voltar do navegador fecha cada uma.
-- **Calendário:** o fundo muda com a estação do ano, e as cores do painel, com o tempo litúrgico, calculado a partir da Páscoa (`src/lib/liturgia.js`).
+- **Calendário:** a fita embaixo do mês mostra o tempo litúrgico, calculado a partir da Páscoa (`src/lib/liturgia.js`).
+- **Tinta e volume:** a textura granulada dos desenhos é feita no navegador (`src/lib/tinta.js`).
 - **Google e IAs:** o build grava o texto da página e os dados estruturados no `index.html` (`scripts/gera-html.mjs` e `src/servidor.jsx`). O que depende do dia de hoje fica de fora desse HTML, porque envelheceria; use `import.meta.env.SSR` para isso.
-- **Menos movimento:** quem pede menos animação no aparelho vê os quadros finais, sem movimento.
+- **Menos movimento:** quem pede menos animação no aparelho vê os quadros finais, sem movimento. O botão de pausa, no início e no rodapé, faz o mesmo para qualquer pessoa (`src/lib/movimento.js`).
 
 ## Colocar no ar
 

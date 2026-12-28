@@ -1,0 +1,87 @@
+/* ===== NO QUE CREMOS =====  título grande e passagem curta entre os fundos */
+#cremos .rotulo h2 {
+  font-size: clamp(3.6rem, 19.5vw, 7.4rem);
+  line-height: 0.92;
+}
+#cremos .rotulo h2 + p {
+  margin-top: 14px !important;
+}
+@media (min-width: 861px) {
+  #cremos .rotulo h2 {
+    font-size: clamp(5.4rem, 10.2vw, 8rem);
+  }
+}
+@media (min-width: 761px) {
+  #quem {
+    padding-bottom: 104px;
+  }
+  #cremos {
+    --f: 180px;
+    padding: 18px 0 116px;
+  }
+  #palavra {
+    --f: 190px;
+  }
+}
+@media (max-width: 760px) {
+  #quem {
+    padding-bottom: 58px;
+  }
+  #cremos {
+    padding-top: 26px;
+  }
+}
+/* duas colunas que correm sozinhas: título e flor de um lado, globo e texto do outro */
+#cremos .lista ol {
+  padding-top: 0;
+}
+#lista:focus {
+  outline: none;
+}
+#lista {
+  scroll-margin-top: 100px;
+}
+@media (min-width: 861px) {
+  #cremos .w {
+    display: grid;
+    grid-template: 'tit glo' auto 'flor glo' 1fr 'flor pon' auto 'lis lis' auto/minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 44px;
+  }
+  #cremos .abre,
+  #cremos .credo {
+    display: contents;
+  }
+  #cremos .rotulo {
+    grid-area: tit;
+    padding-top: 14px;
+  }
+  #mundo {
+    grid-area: glo;
+    height: 410px;
+  }
+  #sol {
+    grid-area: flor;
+    align-self: end;
+    margin: 22px auto 0;
+  }
+  #cremos .atras {
+    grid-area: pon;
+    align-self: end;
+    margin-top: 18px;
+  }
+  #cremos .lista {
+    grid-area: lis;
+    margin-top: 28px;
+  }
+  #ponto p {
+    min-height: 6.6em;
+  }
+}
+@media (max-width: 760px) {
+  #cremos .vira {
+    flex-wrap: wrap;
+  }
+  #em-lista {
+    flex: 1 0 100% !important;
+  }
+}

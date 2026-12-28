@@ -81,8 +81,7 @@ nav.trilho a {
   pointer-events: none;
 }
 .trilho a:hover span,
-.trilho a:focus-visible span,
-.trilho.anda [aria-current] span {
+.trilho a:focus-visible span {
   opacity: 1;
   visibility: visible;
   transform: translate(0, -50%);
@@ -113,7 +112,8 @@ nav.trilho a {
     font-size: 0.76rem;
   }
 }
-@media (max-height: 430px) {
+/* só aparece quando sobra margem ao lado dos cartões */
+@media (max-width: 1279px), (max-height: 430px) {
   nav.trilho {
     display: none;
   }
@@ -124,7 +124,18 @@ nav.trilho a {
   line-height: 1.15;
   color: #c25f14;
 }
-#reveza {
+.dias small {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+#pausa:empty {
+  display: none;
+}
+#reveza,
+#pausa {
   margin-top: 18px;
   padding: 15px 18px;
   border-radius: 18px;
@@ -133,14 +144,11 @@ nav.trilho a {
   font-size: 0.92rem;
   line-height: 1.55;
 }
-#reveza b {
+#reveza b,
+#pausa b {
   display: block;
   font-weight: 600;
   color: var(--esm);
-}
-.dc em.rv {
-  opacity: 0.92;
-  font-weight: 500;
 }
 .pj p.qd {
   margin-top: 12px;

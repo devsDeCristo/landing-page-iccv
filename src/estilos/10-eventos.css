@@ -57,14 +57,15 @@
   opacity: 0.88;
   transform: rotate(-3deg);
 }
+/* toda arte aparece em 4x3 horizontal. */
 .varal img {
-  height: min(400px, 88vw);
-  width: auto;
+  display: block;
+  width: min(480px, 76vw);
+  height: auto;
+  aspect-ratio: 4/3;
   max-width: none;
+  object-fit: cover;
   pointer-events: none;
-}
-.varal .paisagem img {
-  height: min(330px, 52vw);
 }
 .varal figcaption {
   font: 400 1.4rem/1.2 var(--d);

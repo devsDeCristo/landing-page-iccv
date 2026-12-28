@@ -12,6 +12,7 @@ export const LOCAL_COMPLETO = `${ENDERECO}, ${CEP}`
 export const ESQUINA = 'Esquina com a Av. Deputado Gastão Mariz de Faria, 237'
 
 export const TELEFONE = '(84) 99170-1727'
+export const EMAIL = 'adm@iccidadeverde.com'
 
 export const links = {
   whatsapp: 'https://wa.me/5584991701727',
@@ -19,6 +20,7 @@ export const links = {
   perfilGoogle: 'https://www.google.com/maps?cid=10576922927908293200',
   eventos: 'https://eventos.iccidadeverde.com/login',
   instagram: 'https://www.instagram.com/iccidadeverde/',
+  mensagem: 'https://ig.me/m/iccidadeverde',
   youtube: 'https://www.youtube.com/@igrejadecristoemcidadeverde',
   videos: 'https://www.youtube.com/@igrejadecristoemcidadeverde/videos',
   aoVivo: 'https://www.youtube.com/@igrejadecristoemcidadeverde/live',

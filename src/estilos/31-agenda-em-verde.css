@@ -1,0 +1,93 @@
+/* ===== AGENDA EM VERDE =====  texto e botões em verde escuro, para contrastar com o tecido claro */
+#agenda {
+  --claro: #062e1d;
+  --rosa: #1f3d2c;
+  --sol: #0a4630;
+  --foco: #0a3a26;
+  --papel: #f6f3e6;
+  --tom: 10 58 38;
+}
+#agenda .cal-v {
+  background: linear-gradient(150deg, rgb(255 255 255/0.34), rgb(255 255 255/0.04) 45%, rgb(255 255 255/0.16)), rgb(246 243 233/0.2);
+  -webkit-backdrop-filter: blur(7px) saturate(1.25) brightness(1.06);
+  backdrop-filter: blur(7px) saturate(1.25) brightness(1.06);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255/0.5),
+    inset 0 1.5px 0 rgb(255 255 255/0.85),
+    inset 0 0 40px rgb(255 255 255/0.16),
+    0 24px 54px rgb(60 52 36/0.28);
+}
+#agenda .cal-v::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url(/imagens/granulado.webp) 0 0/256px;
+  opacity: 0.18;
+  pointer-events: none;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #agenda .cal-v {
+    background-color: #efeadd;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  #agenda .cal-v {
+    background-color: #efeadd;
+  }
+}
+#agenda .cal-b > button:not(.btn) {
+  background: rgb(var(--tom) / 0.1);
+}
+#agenda .cal-b > button:not(.btn):hover:enabled {
+  background: var(--sol);
+  color: var(--papel);
+}
+#agenda #cal-ver {
+  background: var(--sol);
+  color: var(--papel);
+}
+#agenda button.dc,
+#agenda .ct {
+  background: rgb(var(--tom) / 0.1);
+}
+#agenda button.dc:hover {
+  background: rgb(var(--tom) / 0.2);
+}
+#agenda button.dc.esp,
+#agenda .ct.esp {
+  background: var(--sol);
+  color: var(--papel);
+}
+#agenda button.dc.esp:hover {
+  background: #0f5c40;
+}
+#agenda .esp .brs u {
+  background: var(--papel) !important;
+}
+#agenda .ct.esp > small,
+#agenda .ct.esp li span,
+#agenda .ct.esp a {
+  color: var(--papel);
+}
+#agenda .fst,
+#agenda .lit li svg {
+  fill: var(--sol);
+}
+#agenda .esp .fst {
+  fill: var(--papel);
+}
+#agenda .prox li,
+#agenda .cal-r {
+  border-color: rgb(var(--tom) / 0.22);
+}
+#agenda .cal-i {
+  background: rgb(var(--tom) / 0.1);
+}
+#agenda .cal-i a {
+  color: var(--papel);
+}
+#agenda .cal-i a:hover {
+  background: #0f5c40;
+}

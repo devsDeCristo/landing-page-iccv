@@ -1,0 +1,31 @@
+/* ===== JARDIM =====  mais chão livre para as plantas aparecerem inteiras */
+#contato {
+  padding-bottom: 236px !important;
+}
+#jardim {
+  height: 350px;
+}
+#jardim .pl {
+  transition: transform 0.9s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.cre {
+  transform: scale(0);
+  transition: transform 1.3s var(--d) cubic-bezier(0.2, 1.25, 0.4, 1);
+}
+.nasceu .cre {
+  transform: none;
+}
+.flo {
+  transition: transform 0.8s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.perto .flo {
+  transform: scale(1.6) rotate(40deg);
+}
+@media (max-width: 760px) {
+  #contato {
+    padding-bottom: 190px !important;
+  }
+  #jardim {
+    height: 270px;
+  }
+}

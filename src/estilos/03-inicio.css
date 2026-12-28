@@ -9,7 +9,9 @@
   inset: -5%;
   background:
     linear-gradient(#07120c85, #07120cb8),
-    url(/imagens/folhas-hero-max.jpg) center/cover;
+    var(--hero),
+    url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACQBQCdASokABgAPt1iq04opaQiKqoBEBuJZwDIIBPjY0kPEvwUrcNwyFKxow05P7skyFh0AAD+ufnFUDADjSCHZZ5Cl6iBqBGqA+Gai98qpNmo1UBCj4gKTPRvGunpwAhptTU8vCI4WHLv4Ziyky4wxDpRp3zpqOZzF+gzSq2YigGBW2UEmVlanGUv7UI/HozytBeYAAAAAA==)
+      center/cover;
   animation: respira 22s ease-in-out infinite alternate;
 }
 #inicio .f::after {
@@ -17,6 +19,19 @@
   position: absolute;
   inset: 0;
   background: url(/imagens/grao.png);
+}
+/* três camadas: miniatura desfocada embutida na página, foto leve e, em tela larga, a foto grande, que o script troca depois de pronta */
+#inicio {
+  --hero: url(/imagens/folhas-hero.webp) center/cover;
+}
+#inicio .w {
+  transition: opacity 0.45s;
+}
+.espera #inicio .w {
+  opacity: 0;
+}
+.espera #inicio h1 * {
+  animation: none;
 }
 @keyframes respira {
   to {
@@ -39,8 +54,8 @@
   text-align: center;
   letter-spacing: 0;
 }
-/* nesta fonte, letra maiúscula no texto = enfeitada, minúscula = simples.
-   --c: ajuste entre letras que a própria fonte pede, para as caudas se entrelaçarem */
+/* nesta fonte, letra maiúscula no texto = enfeitada, minúscula = simples (igual à Cinzel) */
+/* --c: ajuste entre letras que a própria fonte pede, para as caudas se entrelaçarem */
 #inicio h1 span {
   margin-right: calc(var(--c, 0) * 0.001em);
   text-shadow: none;
@@ -70,8 +85,9 @@
 }
 @keyframes brota {
   from {
-    transform: translateY(60%) scaleY(0.3) rotate(6deg);
+    transform: translateY(18%);
     opacity: 0;
+    filter: blur(6px);
   }
 }
 #inicio .mao {
@@ -80,7 +96,7 @@
   bottom: -0.8em;
   font-size: clamp(2.4rem, 7.4vw, 6rem);
   color: var(--sol);
-  transform: rotate(-7deg);
+  transform: rotate(-4.2deg);
   text-transform: none;
   clip-path: inset(-40% -10% -50% -10%);
   animation: escreve 1.6s 1s ease-out both;

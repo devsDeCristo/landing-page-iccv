@@ -1,0 +1,17 @@
+/* ===== LETRAS =====  sem ligaduras enfeitadas nos títulos; a letra de mão precisa das dela para emendar */
+h1,
+h2,
+h3,
+blockquote,
+address,
+figcaption,
+#onde,
+#proximo,
+#proximo b,
+.fita,
+.dfim {
+  font-variant-ligatures: none !important;
+}
+.mao {
+  font-variant-ligatures: normal !important;
+}

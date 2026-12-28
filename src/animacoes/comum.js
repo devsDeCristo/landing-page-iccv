@@ -1,4 +1,5 @@
 import { imagem } from '../lib/caminhos'
+import { ladrilho } from '../lib/tinta'
 
 /* Curvas e contas usadas em todas as animações.
    lim: limita entre 0 e 1. seg: quanto do trecho [a, b] já passou. sai e vv: suavizações. mola: passa do ponto e volta. mix: mistura dois valores. */
@@ -6,14 +7,13 @@ export const lim = (k) => Math.max(0, Math.min(1, k)),
   seg = (t, a, b) => lim((t - a) / (b - a)),
   sai = (k) => 1 - Math.pow(1 - k, 3),
   vv = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2),
-  mola = (k) => (k <= 0 ? 0 : 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2)),
+  mola = (k) => (k <= 0 ? 0 : 1 + 1.8 * Math.pow(k - 1, 3) + 0.8 * Math.pow(k - 1, 2)),
   mix = (a, b, k) => a + (b - a) * k
 
-/* creme, laranja, menta e verde da identidade */
+/* creme, laranja e menta da identidade */
 export const CR = '#f1f4e0',
   LA = '#ffb163',
-  ME = '#7fd3a8',
-  ES = '#0b8468'
+  ME = '#7fd3a8'
 
 /* Cortes que seguem as letras da logo, medidos em pixels do arquivo (altura 404) */
 export const C2 = [0, 148, 210, 372, 543, 704, 835, 992, 1126, 1277, 1443, 1600]
@@ -28,8 +28,9 @@ for (const n of import.meta.env.SSR ? [] : pecas) {
   figs[n] = i
 }
 
-/* Devolve a peça pintada de uma cor só, ou null enquanto a imagem não chegou */
+/* Devolve a peça pintada de uma cor só, com a tinta granulada por cima, ou null enquanto a imagem não chegou */
 const tintas = {}
+const ALTURA_NA_TELA = { 'logo-l1': 144, 'logo-l2': 144, 'logo-simbolo': 230, 'logo-cruz': 180 }
 export function tinta(n, cor) {
   const i = figs[n],
     k = n + cor
@@ -43,26 +44,13 @@ export function tinta(n, cor) {
   x.globalCompositeOperation = 'source-in'
   x.fillStyle = cor
   x.fillRect(0, 0, c.width, c.height)
+  const p = x.createPattern(ladrilho, 'repeat')
+  p.setTransform(new DOMMatrix().scale(c.height / (ALTURA_NA_TELA[n] || 550)))
+  x.globalCompositeOperation = 'source-atop'
+  x.fillStyle = p
+  x.fillRect(0, 0, c.width, c.height)
   tintas[k] = c
   return c
-}
-
-/* Estrela de quatro pontas */
-export const e4 = (x, X, Y, s, cor, r = 0) => {
-  if (s <= 0) return
-  x.save()
-  x.translate(X, Y)
-  x.rotate(r)
-  x.scale(s, s)
-  x.fillStyle = cor
-  x.beginPath()
-  x.moveTo(0, -1)
-  x.quadraticCurveTo(0.13, -0.13, 1, 0)
-  x.quadraticCurveTo(0.13, 0.13, 0, 1)
-  x.quadraticCurveTo(-0.13, 0.13, -1, 0)
-  x.quadraticCurveTo(-0.13, -0.13, 0, -1)
-  x.fill()
-  x.restore()
 }
 
 /* nome da igreja, letra por letra. modo 1: máquina de escrever, centrado. modo 2: letras sobem, alinhado à esquerda */

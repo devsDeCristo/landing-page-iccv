@@ -1,0 +1,74 @@
+/* ===== DO INÍCIO PARA QUEM SOMOS =====  a folhagem continua por trás das faixas e só depois delas vira o fundo claro. --e: quanto ela desce além do que descia */
+#inicio {
+  --e: 190px;
+  padding-bottom: calc(130px + var(--e));
+}
+.fitas {
+  --e: 190px;
+  margin: calc(-58px - var(--e)) 0 calc(var(--e) - 70px);
+}
+#quem {
+  --f: 150px;
+  padding-top: 10px;
+}
+/* curva suave, sem começo nem fim marcados. h: altura da passagem */
+#quem::before,
+#inicio::after {
+  --h: var(--f);
+  --me: linear-gradient(
+    transparent,
+    rgb(0 0 0/0.01) calc(var(--h) * 0.1),
+    rgb(0 0 0/0.06) calc(var(--h) * 0.2),
+    rgb(0 0 0/0.16) calc(var(--h) * 0.3),
+    rgb(0 0 0/0.32) calc(var(--h) * 0.4),
+    rgb(0 0 0/0.5) calc(var(--h) * 0.5),
+    rgb(0 0 0/0.68) calc(var(--h) * 0.6),
+    rgb(0 0 0/0.84) calc(var(--h) * 0.7),
+    rgb(0 0 0/0.94) calc(var(--h) * 0.8),
+    rgb(0 0 0/0.99) calc(var(--h) * 0.9),
+    #000 var(--h)
+  );
+}
+/* a foto escura passa primeiro por um verde médio, para o encontro com o claro não ficar cinza */
+#inicio::after {
+  --h: calc(var(--e) + 60px);
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--h);
+  background: var(--jato), #5f9a78;
+  -webkit-mask-image: var(--me);
+  mask-image: var(--me);
+  pointer-events: none;
+}
+@media (max-width: 940px) {
+  #inicio,
+  .fitas {
+    --e: 180px;
+  }
+  .fitas {
+    margin: calc(-86px - var(--e)) 0 calc(var(--e) - 64px);
+  }
+  #quem {
+    --f: 130px;
+  }
+}
+@media (max-width: 760px) {
+  #inicio,
+  .fitas {
+    --e: 125px;
+  }
+  #inicio {
+    padding-bottom: calc(128px + var(--e));
+  }
+  .fitas {
+    margin: calc(-78px - var(--e)) 0 calc(var(--e) - 40px);
+  }
+  #quem {
+    --f: 105px;
+    padding-top: 8px;
+  }
+}

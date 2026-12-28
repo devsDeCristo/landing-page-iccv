@@ -16,7 +16,10 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: border-radius 0.9s var(--ease);
+  transition:
+    border-radius 0.6s var(--ease),
+    transform 1.1s var(--ease),
+    opacity 0.9s;
   overflow: hidden;
 }
 .pj h3 {

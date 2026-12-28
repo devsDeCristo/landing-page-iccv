@@ -1,0 +1,87 @@
+/* ===== ACESSO E MOVIMENTO ===== */
+.pular {
+  position: fixed;
+  left: 16px;
+  top: -90px;
+  z-index: 40;
+  padding: 12px 22px;
+  border-radius: 99px;
+  background: var(--mata);
+  color: var(--creme);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pular:focus {
+  top: 16px;
+}
+main:focus {
+  outline: none;
+}
+.quieto *,
+.quieto *::before,
+.quieto *::after {
+  animation: none !important;
+}
+.longe :not(h1, h1 *),
+.longe *::before,
+.longe *::after {
+  animation-play-state: paused !important;
+}
+/* bolinha de 30px com área de toque de 44px */
+.pausar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--creme);
+  opacity: 0.75;
+  transition: opacity 0.3s;
+}
+.pausar:hover,
+.pausar:focus-visible {
+  opacity: 1;
+}
+.pausar svg {
+  width: 30px;
+  height: 30px;
+  padding: 8px;
+  border-radius: 50%;
+  background: rgb(4 34 20/0.6);
+  box-shadow: inset 0 0 0 1px rgb(241 244 224/0.45);
+  fill: currentColor;
+}
+.pausar:focus-visible {
+  outline-offset: -4px;
+  border-radius: 50%;
+}
+#inicio .pausar {
+  position: absolute;
+  right: 15px;
+  bottom: -50px;
+}
+footer .pausar {
+  margin: 8px auto 0;
+}
+/* a tinta dos desenhos animados é feita no script, em TINTA E VOLUME, para se mover junto com eles */
+/* flor dos 14 pontos: dobra no meio da pétala, sombra perto do centro, luz na ponta e a tinta, tudo girando junto */
+#sol .p path:is(.gr, .dobra, .fundo) {
+  fill-opacity: 1 !important;
+  stroke: none !important;
+  pointer-events: none;
+}
+#sol .p path.gr {
+  fill: url(#grao-svg) !important;
+}
+#sol .p path.fundo {
+  fill: url(#fundo-flor) !important;
+}
+#sol .p path.dobra {
+  fill: #02180f !important;
+  fill-opacity: 0.2 !important;
+  transform-origin: 0 100%;
+}
+.sala .painel,
+.rel {
+  z-index: 1;
+}

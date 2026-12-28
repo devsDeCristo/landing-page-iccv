@@ -1,0 +1,64 @@
+/* ===== GRADE DA PALAVRA =====  a última linha sempre fecha */
+.it.yt {
+  background: var(--esm);
+  color: var(--creme);
+}
+.yt .c {
+  justify-content: center;
+}
+.it.yt.t1 {
+  grid-column: span 8;
+}
+.it.yt.t0,
+.it.g.cheio {
+  grid-column: 1/-1;
+}
+@media (min-width: 761px) {
+  .it:not(.g) .capa {
+    flex: none;
+    height: 210px;
+  }
+}
+@media (min-width: 961px) {
+  .so-refl .refl:last-child:nth-child(3n + 1) {
+    grid-column: 1/-1;
+  }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  .it.yt.t0,
+  .it.yt.t1,
+  .it.yt.t2 {
+    grid-column: span 6;
+  }
+  .so-refl .refl:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 640px) {
+  .it.yt.t0,
+  .it.yt.t1,
+  .it.yt.t2 {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 376px) {
+  header {
+    --lh: 26px;
+  }
+  h2 {
+    font-size: 2.35rem;
+  }
+  .filtros {
+    gap: 5px;
+  }
+  .filtros button {
+    padding: 10px;
+    font-size: 0.78rem;
+  }
+  .dias button,
+  .dias [aria-pressed='true'],
+  .dias button:hover {
+    grid-template-columns: 4.1rem 1fr auto;
+    font-size: 0.84rem;
+  }
+}

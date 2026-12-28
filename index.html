@@ -20,6 +20,20 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="image" type="image/webp" href="/imagens/folhas-hero.webp" fetchpriority="high" />
+    <script>
+      /* o topo só aparece quando a foto de fundo está pronta. Em conexão muito lenta, espera no máximo 3 segundos */
+      ;(() => {
+        const raiz = document.documentElement
+        const pronto = () => raiz.classList.remove('espera')
+        const foto = new Image()
+        raiz.classList.add('espera')
+        foto.fetchPriority = 'high'
+        foto.src = '%BASE_URL%imagens/folhas-hero.webp'
+        foto.decode().then(pronto, pronto)
+        setTimeout(pronto, 3000)
+      })()
+    </script>
     <!--dados-->
     <noscript
       ><style>

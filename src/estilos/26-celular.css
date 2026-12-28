@@ -16,7 +16,7 @@
     pointer-events: none;
     transition:
       opacity 0.5s 0.9s,
-      color 0.9s;
+      color 0s 0.14s;
   }
   .topo #onde,
   .digita #onde {
@@ -50,13 +50,6 @@
   #contato::before {
     background: linear-gradient(var(--cor) var(--f), transparent calc(var(--f) + 170px)), var(--tex);
     background-color: var(--cor);
-  }
-  .ests::after {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: calc(var(--f) + 150px);
-    background: linear-gradient(#fbf8ea var(--f), transparent);
   }
   #quem,
   #cremos,
@@ -215,36 +208,7 @@
   .sala {
     border-radius: 30px;
   }
-  /* agenda */
-  .cal-t {
-    min-height: 0;
-    gap: 18px;
-  }
-  #cal-corpo {
-    margin-top: 66px;
-  }
-  .cal-v {
-    background:
-      var(--jato),
-      linear-gradient(
-        color-mix(in srgb, var(--k1) 96%, transparent),
-        color-mix(in srgb, var(--k1) 92%, transparent) 222px,
-        color-mix(in srgb, var(--k2) 90%, transparent) 322px,
-        color-mix(in srgb, var(--k3) 93%, transparent) 60%,
-        color-mix(in srgb, var(--k3) 94%, transparent)
-      );
-  }
-  .dc em {
-    font-size: 0.7rem;
-    max-width: 52px;
-  }
-  span.dc .num {
-    opacity: 0.84;
-  }
-  .cm .foi .num,
-  .foi .brs {
-    opacity: 0.56;
-  }
+
   /* horários e botões que não quebram */
   #dia .mao {
     font-size: clamp(2.4rem, 11.6vw, 2.9rem);
@@ -284,12 +248,10 @@
     gap: 22px;
     padding: 28px 24px 26px;
   }
-  .pj:nth-child(odd),
-  .pj:nth-child(even):hover {
+  .pj:nth-child(odd) {
     border-radius: 96px 26px 26px 26px;
   }
-  .pj:nth-child(even),
-  .pj:nth-child(odd):hover {
+  .pj:nth-child(even) {
     border-radius: 26px 96px 26px 26px;
   }
   .pj svg {
@@ -300,7 +262,7 @@
     margin-bottom: 6px;
   }
 }
-/* espaço entre as linhas: Firmados na rocha e Sala de Oração (vale para todas as telas) */
+/* espaço entre as linhas: Firmados na rocha e Sala de Oração */
 #cremos .rotulo h2 .mao {
   display: block;
   margin-top: -0.2em;
@@ -310,25 +272,4 @@
 }
 .sala .sub {
   margin-top: 26px;
-}
-@media (max-width: 376px) {
-  header {
-    --lh: 26px;
-  }
-  h2 {
-    font-size: 2.35rem;
-  }
-  .filtros {
-    gap: 5px;
-  }
-  .filtros button {
-    padding: 10px;
-    font-size: 0.78rem;
-  }
-  .dias button,
-  .dias [aria-pressed='true'],
-  .dias button:hover {
-    grid-template-columns: 4.1rem 1fr auto;
-    font-size: 0.84rem;
-  }
 }

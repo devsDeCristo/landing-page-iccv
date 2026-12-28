@@ -50,7 +50,6 @@ header {
 .cur {
   width: 1px;
   height: calc(var(--lh) * 0.98);
-  /* --k vai de 1 a 0 quando as últimas letras se apagam: o cursor e o espaço dele fecham junto */
   margin: 0 calc(var(--lh) * 0.11 * var(--k, 1)) 0 calc(var(--lh) * 0.06 * var(--k, 1) - (1px - 1px * var(--k, 1)));
   background: currentColor;
   opacity: var(--k, 1);

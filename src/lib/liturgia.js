@@ -86,18 +86,3 @@ export function festas(ano) {
     ].map(([d, nome]) => [chave(d), nome]),
   )
 }
-
-/* Estações no Brasil e as cores do que cai do céu em cada uma */
-export const ESTACOES = {
-  verao: { nome: 'Verão', cores: ['#f3ab3f', '#fff'] },
-  outono: { nome: 'Outono', cores: ['#c98a3e', '#93481f', '#b5532c'] },
-  inverno: { nome: 'Inverno', cores: ['#7ba0b3', '#4c7f9c'] },
-  primavera: { nome: 'Primavera', cores: ['#e58a9c', '#f2b9c4', '#c04e6c'] },
-}
-
-export function estacaoDe(d) {
-  const n = (d.getMonth() + 1) * 100 + d.getDate()
-  if (n >= 1221 || n < 320) return 'verao'
-  if (n < 621) return 'outono'
-  return n < 922 ? 'inverno' : 'primavera'
-}

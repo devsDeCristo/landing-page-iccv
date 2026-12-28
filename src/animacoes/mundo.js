@@ -1,4 +1,5 @@
-import { CR, LA, ME, lim, mix, mola, nome, sai, seg, tinta, vv } from './comum'
+import { CR, LA, ME, lim, seg, sai, vv, mola, mix, tinta, nome } from './comum'
+import { corpo, grao, pintas } from '../lib/tinta'
 
 /* Contorno simplificado dos continentes, em graus [longitude, latitude] */
 const TERRA = [
@@ -443,6 +444,7 @@ export default function desenhaMundo(x, W, H, t) {
       x.translate(X, Y)
       x.rotate((pe[i] * Math.PI) / 180 + Math.sin(t * 2.2 + i) * 0.025 * (1 - rec))
       x.translate(0, -R - p * 0.3 + p * 1.9 * (1 - s))
+      x.scale(1, [0.93, 1.05, 0.99, 1.08, 0.88][i])
       x.fillStyle = cor[i]
       x.beginPath()
       x.moveTo(-p * 0.46, p * 0.3)
@@ -450,10 +452,12 @@ export default function desenhaMundo(x, W, H, t) {
       x.arc(0, -p * 0.3, p * 0.46, Math.PI, 0)
       x.lineTo(p * 0.46, p * 0.3)
       x.fill()
+      corpo(x, 0, -p * 0.1, p * 0.7)
       x.fillStyle = CR
       x.beginPath()
       x.arc(0, -p * 1.17, p * 0.31, 0, 7)
       x.fill()
+      corpo(x, 0, -p * 1.17, p * 0.31, 0.8)
       x.restore()
     })
   }
@@ -521,15 +525,41 @@ export default function desenhaMundo(x, W, H, t) {
       [135, -25],
       [-100, 40],
       [10, 50],
-    ].forEach(([l, f], i) => {
+    ].forEach(([l, f]) => {
       const o = orto((l * Math.PI) / 180, (f * Math.PI) / 180, l0, f0)
       if (o[2] > 0.15) {
         x.fillStyle = LA
         x.beginPath()
-        x.arc(X + o[0] * R, Y + o[1] * R, R * 0.03 * (1 + 0.35 * Math.sin(t * 5 + i)), 0, 7)
+        x.arc(X + o[0] * R, Y + o[1] * R, R * 0.026, 0, 7)
         x.fill()
       }
     })
+    /* tinta presa ao mapa: gira com ele e se aperta perto da borda */
+    ;[false, true].forEach((cl) => {
+      x.fillStyle = cl ? 'rgb(255 250 226/.3)' : 'rgb(3 26 30/.5)'
+      x.beginPath()
+      pintas.forEach(([l, f, t, k]) => {
+        if (k !== cl) return
+        const o = orto(l, f, l0, f0)
+        if (o[2] < 0.06) return
+        const a = R * 0.0075 * t
+        x.moveTo(X + o[0] * R + a, Y + o[1] * R)
+        x.arc(X + o[0] * R, Y + o[1] * R, a, 0, 7)
+      })
+      x.fill()
+    })
+    const ga = x.globalAlpha
+    x.globalAlpha = ga * 0.6
+    x.fillStyle = grao(x, X - l0 * R, Y)
+    x.fillRect(X - R, Y - R, R * 2, R * 2)
+    x.globalAlpha = ga
+    /* volume: luz em cima, sombra na borda */
+    const sb = x.createRadialGradient(X - R * 0.4, Y - R * 0.46, 0, X, Y, R)
+    sb.addColorStop(0, 'rgb(255 250 225/.24)')
+    sb.addColorStop(0.45, 'rgb(2 22 26/0)')
+    sb.addColorStop(1, 'rgb(2 18 24/.66)')
+    x.fillStyle = sb
+    x.fillRect(X - R, Y - R, R * 2, R * 2)
     x.restore()
     x.beginPath()
     x.arc(X, Y, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * tr)
@@ -549,14 +579,12 @@ export default function desenhaMundo(x, W, H, t) {
     x.globalAlpha = fp
     x.strokeStyle = LA
     x.lineWidth = 2
-    for (let i = 0; i < 3; i++) {
-      const k = ((t - 4.65 - i * 0.4) % 1.2) / 1.2
-      if (t > 4.65 + i * 0.4 && k > 0) {
-        x.globalAlpha = (1 - k) * fp
-        x.beginPath()
-        x.arc(nx, ny, k * R * 0.42, 0, 7)
-        x.stroke()
-      }
+    const k = (t - 4.65) / 1.1
+    if (k > 0 && k < 1) {
+      x.globalAlpha = (1 - k) * fp
+      x.beginPath()
+      x.arc(nx, ny, sai(k) * R * 0.36, 0, 7)
+      x.stroke()
     }
     x.globalAlpha = fp
     const a = R * 0.13,
@@ -568,6 +596,7 @@ export default function desenhaMundo(x, W, H, t) {
     x.arc(nx, yy - a * 2, a, Math.PI, 0)
     x.quadraticCurveTo(nx + a, yy - a * 1.3, nx, yy)
     x.fill()
+    corpo(x, nx, yy - a * 1.7, a * 1.4, 0.9)
     x.fillStyle = '#5c1512'
     x.beginPath()
     x.arc(nx, yy - a * 2, a * 0.4, 0, 7)
@@ -600,23 +629,6 @@ export default function desenhaMundo(x, W, H, t) {
         x.globalAlpha = lim(k * 2) * g
         x.drawImage(cl, w * i, 0, w, cz.height, qx, qy, 362 * q, 345 * q)
       }
-      x.globalAlpha = 1
-    }
-  const br = seg(t, 7.35, 8.1)
-  if (br > 0 && br < 1)
-    for (let i = 0; i < 8; i++) {
-      const a = (i * Math.PI) / 4,
-        r = (70 + 70 * sai(br)) * q
-      x.strokeStyle = LA
-      x.lineWidth = Math.max(2, 9 * q)
-      x.lineCap = 'round'
-      x.globalAlpha = 1 - br
-      x.beginPath()
-      const u = sx + 590 * q,
-        v = sy + 110 * q
-      x.moveTo(u + (r + 70 * q) * Math.cos(a), v + (r + 70 * q) * Math.sin(a))
-      x.lineTo(u + (r + 120 * q) * Math.cos(a), v + (r + 120 * q) * Math.sin(a))
-      x.stroke()
       x.globalAlpha = 1
     }
   nome(x, W / 2, H * 0.78, Math.min(H * 0.18, W * 0.21), t, 7.3, 1)

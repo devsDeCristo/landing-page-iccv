@@ -5,7 +5,7 @@ import { calmo } from '../lib/ambiente'
 const menu = [
   [
     ['#quem', 'Quem somos'],
-    ['#cremos', 'Firmados'],
+    ['#cremos', 'No que cremos'],
     ['#palavra', 'Palavra'],
   ],
   [
@@ -22,8 +22,8 @@ const FIM_DO_NOME = C2[C2.length - 1]
 
 /* Barra do site. No topo da página a logo fica no centro e divide o menu; ao rolar, vai para a lateral e o nome se apaga
    letra por letra. A barra veste a cor da seção que passa por baixo dela (as cores ficam em estilos/17-...).
-   doando: a página de doações está aberta. parte: nome mostrado no meio da barra no celular. estacao: estação da agenda. */
-export default function Cabecalho({ doando, doacoes, parte, estacao }) {
+   doando: a página de doações está aberta. parte: nome mostrado no meio da barra no celular. */
+export default function Cabecalho({ doando, doacoes, parte }) {
   const barra = useRef(null)
   const acoes = useRef(null)
   const doandoAgora = useRef(doando)
@@ -82,7 +82,11 @@ export default function Cabecalho({ doando, doacoes, parte, estacao }) {
       const centro = B.left + B.width / 2
       const larga = window.innerWidth > 940
       let aumento = 1
-      if (larga) aumento = window.innerWidth > 1100 ? 1.24 : 1.04
+      if (larga) {
+        /* a logo encolhe se faltar espaço entre os dois lados do menu */
+        const cabe = (2 * (B.width / 2 - 14 - Math.max(g1.offsetWidth, g2.offsetWidth) - 24)) / (LARGURA_DA_LOGO * escala())
+        aumento = Math.max(0.7, Math.min(window.innerWidth > 1100 ? 1.24 : 1.04, cabe))
+      }
       const w = LARGURA_DA_LOGO * escala() * aumento
       const meio = (q) => q.left + q.width / 2
       const poe = (nome, x) => cab.style.setProperty(nome, `${x.toFixed(1)}px`)
@@ -154,12 +158,24 @@ export default function Cabecalho({ doando, doacoes, parte, estacao }) {
     mede()
     tom()
     document.fonts.ready.then(() => montado && mede())
+    /* a letra pode terminar de carregar depois, e o zoom pode mudar: se a largura do menu mudar, a posição é refeita */
+    const partesDaBarra = [barra.current, g1, g2]
+    const larguras = () => partesDaBarra.map((o) => o.offsetWidth).join()
+    let larguraDasPartes = larguras()
+    const regua = new ResizeObserver(() => {
+      const agora = larguras()
+      if (agora === larguraDasPartes) return
+      larguraDasPartes = agora
+      mede()
+    })
+    partesDaBarra.forEach((o) => regua.observe(o))
     /* capture: também escuta a rolagem de dentro da página de doações */
     window.addEventListener('scroll', aoRolar, { passive: true, capture: true })
     window.addEventListener('resize', aoRedimensionar)
     const quadro = requestAnimationFrame(() => requestAnimationFrame(() => cab.classList.add('pronto')))
     return () => {
       montado = false
+      regua.disconnect()
       clearTimeout(relogio)
       cancelAnimationFrame(passo)
       cancelAnimationFrame(quadro)
@@ -208,7 +224,7 @@ export default function Cabecalho({ doando, doacoes, parte, estacao }) {
 
   const onde = doando ? 'Doar' : parte
   return (
-    <header className="topo" data-s="inicio" data-est={estacao}>
+    <header className="topo" data-s="inicio">
       <div className="barra" ref={barra}>
         <a className="logo" href="#inicio" aria-label="Igreja de Cristo Cidade Verde, início">
           <span className="tx" aria-hidden="true">
@@ -224,7 +240,7 @@ export default function Cabecalho({ doando, doacoes, parte, estacao }) {
         <button id="menu" aria-expanded={aberto} aria-controls="nav" onClick={() => setAberto(!aberto)}>
           {aberto ? 'Fechar' : 'Menu'}
         </button>
-        <nav id="nav" className={aberto ? 'aberto' : undefined}>
+        <nav id="nav" aria-label="Principal" className={aberto ? 'aberto' : undefined}>
           {menu.map((grupo, i) => (
             <span className="g" id={`g${i + 1}`} key={grupo[0][0]}>
               {grupo.map(([endereco, nome]) => (

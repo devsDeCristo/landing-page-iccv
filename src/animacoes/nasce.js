@@ -1,4 +1,5 @@
-import { ES, e4, lim, mix, mola, sai, seg, vv } from './comum'
+import { lim, seg, sai, vv, mola, mix } from './comum'
+import { corpo, grao } from '../lib/tinta'
 
 /* 2002: linhas de terra arada viram uma casa, e a casa vira a sigla ICCV */
 export const DURACAO = 7.4
@@ -40,6 +41,7 @@ export default function desenhaNasce(x, W, H, t) {
     for (let q = 0; q <= n; q++) x.lineTo(px - larg / 2 + (larg * q) / n, y - h / 2 + f(q / n))
     for (let q = n; q >= 0; q--) x.lineTo(px - larg / 2 + (larg * q) / n, y + h / 2 + f(q / n))
     x.fill()
+    corpo(x, px, py, S * e * 0.62, 0.55, px - larg / 2, y)
   }
   const ca = mola(seg(t, 1.2, 2)) * (1 - vv(seg(t, 3.4, 3.85)))
   if (ca > 0) {
@@ -72,6 +74,7 @@ export default function desenhaNasce(x, W, H, t) {
     x.arc(0, 0.12, 0.075, Math.PI, 0)
     x.lineTo(0.075, 0.33)
     x.fill()
+    corpo(x, 0, 0.2, 0.16, 0.7)
     x.fillStyle = '#2f9c78'
     ;[-0.19, 0.19].forEach((q) => {
       x.fillRect(q - 0.045, 0.03, 0.09, 0.1)
@@ -91,12 +94,14 @@ export default function desenhaNasce(x, W, H, t) {
       x.beginPath()
       x.arc(0, -0.1, 0.02, 0, 7)
       x.fill()
+      corpo(x, 0, -0.1, 0.02, 0.8)
       x.beginPath()
       x.moveTo(-0.026, 0)
       x.lineTo(-0.026, -0.045)
       x.arc(0, -0.045, 0.026, Math.PI, 0)
       x.lineTo(0.026, 0)
       x.fill()
+      corpo(x, 0, -0.035, 0.045)
       x.restore()
     }
     x.restore()
@@ -111,7 +116,10 @@ export default function desenhaNasce(x, W, H, t) {
       x.beginPath()
       x.rect(X - 4, yl - cap, (lw[i] + 8) * k, cap * 2)
       x.clip()
-      x.fillText(l, X - (1 - k) * cap * 0.25, yl + cap / 2)
+      const lx = X - (1 - k) * cap * 0.25
+      x.fillText(l, lx, yl + cap / 2)
+      x.fillStyle = grao(x, lx, yl)
+      x.fillText(l, lx, yl + cap / 2)
       x.restore()
     }
     X += lw[i]
@@ -132,5 +140,4 @@ export default function desenhaNasce(x, W, H, t) {
     })
     x.globalAlpha = 1
   }
-  e4(x, x0 + tot + cap * 0.2, yl - cap * 0.62, cap * 0.17 * mola(seg(t, 6.4, 7)), '#e07b2c', (1 - seg(t, 6.4, 7.2)) * 2)
 }

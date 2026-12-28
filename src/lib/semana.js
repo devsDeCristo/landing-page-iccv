@@ -1,26 +1,54 @@
-import { encontros, especiais } from '../dados/agenda'
-import { chave, DIA_EM_MS, DIAS, inicioNaSemana, MESES, minutoDaSemana, soDia, somaDias, somaMinutos } from './tempo'
+import { cancelados, encontros, especiais, recesso } from '../dados/agenda'
+import { chave, DIA_EM_MS, diaBarraMes, DIAS, inicioNaSemana, MESES, minutoDaSemana, soDia, somaDias, somaMinutos } from './tempo'
 
 const SEMANA = 10080
 const DURACAO_PADRAO = 120
 
-/* Diz se um encontro acontece na data (ano-mês-dia), respeitando o revezamento */
+const noRecesso = (data) => data >= recesso.de && (!recesso.ate || data <= recesso.ate)
+const parado = (encontro, data) => recesso.artes.includes(encontro.arte) && noRecesso(data)
+
+/* Diz se o encontro com esta arte está em recesso hoje */
+export const emRecesso = (arte, agora) => parado({ arte }, chave(agora))
+
+/* Diz se um encontro acontece na data (ano-mês-dia), respeitando o recesso, os cancelamentos e o revezamento */
 export function aconteceEm(encontro, data) {
+  if (parado(encontro, data) || cancelados.some((c) => c.data === data && c.arte === encontro.arte)) return false
   if (!encontro.desde) return true
   const n = Math.round((Date.parse(data) - Date.parse(encontro.desde)) / DIA_EM_MS)
   return n >= 0 && n % (encontro.cadaDias || 7) === 0
 }
 
+/* Como o encontro aparece na semana da tela. nota: linha pequena embaixo do nome. fora: não acontece nesta semana.
+   A Sala de Oração e os quinzenais ficam na lista mesmo quando não acontecem; os outros somem */
+function naSemana(e, data) {
+  const cancelado = cancelados.find((c) => c.data === data && c.arte === e.arte)
+  if (cancelado) return { ...e, fora: true, nota: 'Não haverá nesta semana', texto: cancelado.texto }
+  if (aconteceEm(e, data)) return e.cadaDias ? { ...e, nota: 'Quinzenal, nesta quinta' } : e
+  if (e.cadaDias) {
+    if (parado(e, data)) return { ...e, fora: true, nota: 'Quinzenal, em recesso', texto: `${e.texto} Em recesso por enquanto.` }
+    let proxima = Date.parse(e.desde)
+    while (proxima < Date.parse(data)) proxima += e.cadaDias * DIA_EM_MS
+    return { ...e, fora: true, nota: `Quinzenal, próximo em ${diaBarraMes(new Date(proxima).toISOString().slice(0, 10))}` }
+  }
+  if (e.arte !== 'sala') return null
+  return {
+    ...e,
+    fora: true,
+    nota: 'Em recesso',
+    texto: 'Em recesso por enquanto. O dia fixo é toda quarta-feira, das 5 da manhã à meia-noite. A volta será avisada no nosso Instagram.',
+  }
+}
+
 /* A semana que aparece na tela: os encontros de sempre, com a data especial no lugar dos encontros daquele dia */
 export function semanaDaTela(agora) {
   const hoje = soDia(agora)
-  let lista = encontros.filter((e) => aconteceEm(e, chave(somaDias(hoje, (e.dia - hoje.getDay() + 7) % 7))))
+  let lista = encontros.map((e) => naSemana(e, chave(somaDias(hoje, (e.dia - hoje.getDay() + 7) % 7)))).filter(Boolean)
   especiais.forEach((o) => {
     const d = new Date(`${o.data}T00:00`)
     const n = Math.round((d - hoje) / DIA_EM_MS)
-    if (n < 0 || n > 6 || !o.hora || !o.arte) return
+    if (n < 0 || n > 6 || !o.hora || !o.arteEmPe) return
     lista = lista.filter((e) => e.dia !== d.getDay())
-    lista.push({ dia: d.getDay(), hora: o.hora, titulo: o.titulo, arte: o.arte, texto: o.aviso || o.texto })
+    lista.push({ dia: d.getDay(), hora: o.hora, titulo: o.titulo, arte: o.arteEmPe, texto: o.aviso || o.texto })
   })
   return lista.sort((a, b) => a.dia - b.dia)
 }
@@ -28,10 +56,10 @@ export function semanaDaTela(agora) {
 /* Posição do próximo encontro dentro da semana da tela */
 export function proximoDaSemana(semana, agora) {
   const falta = (e) => (inicioNaSemana(e) - minutoDaSemana(agora) + SEMANA) % SEMANA
-  return semana.indexOf([...semana].sort((a, b) => falta(a) - falta(b))[0])
+  return Math.max(0, semana.indexOf(semana.filter((e) => !e.fora).sort((a, b) => falta(a) - falta(b))[0]))
 }
 
-/* Próxima data de cada encontro que se reveza. antes: nenhum deles começou ainda */
+/* Próxima data de cada encontro que se reveza. antes: nenhum deles começou ainda. pausa: o recesso alcança a primeira data de todos */
 export function revezamento(agora) {
   const hoje = Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate())
   const lista = encontros
@@ -43,7 +71,8 @@ export function revezamento(agora) {
       return { titulo: e.titulo, quando, data: `${d.getUTCDate()} de ${MESES[d.getUTCMonth()].toLowerCase()}` }
     })
     .sort((a, b) => a.quando - b.quando)
-  return { lista, antes: encontros.filter((e) => e.cadaDias).every((e) => Date.parse(e.desde) > hoje) }
+  const todos = encontros.filter((e) => e.cadaDias)
+  return { lista, antes: todos.every((e) => Date.parse(e.desde) > hoje), pausa: todos.every((e) => parado(e, e.desde)) }
 }
 
 /* O que mostrar no quadro do início.
@@ -81,9 +110,11 @@ export function situacao(agora) {
 }
 
 /* A Sala de Oração funciona às quartas, das 5h à meia-noite */
-export const salaAbertaAgora = (agora) => agora.getDay() === 3 && agora.getHours() >= 5
+export const salaAbertaAgora = (agora) => agora.getDay() === 3 && agora.getHours() >= 5 && !emRecesso('sala', agora)
 
-/* Próxima quarta em que ainda dá para marcar a Sala de Oração */
+/* Próxima quarta em que ainda dá para marcar a Sala de Oração. No recesso, a primeira depois da volta */
 export function proximaQuarta(agora) {
-  return somaDias(agora, (3 - agora.getDay() + 7) % 7 || (salaAbertaAgora(agora) ? 7 : 0))
+  const base = emRecesso('sala', agora) && recesso.ate ? somaDias(new Date(`${recesso.ate}T12:00`), 1) : agora
+  return somaDias(base, (3 - base.getDay() + 7) % 7 || (salaAbertaAgora(agora) ? 7 : 0))
 }
+export const voltaMarcada = Boolean(recesso.ate)

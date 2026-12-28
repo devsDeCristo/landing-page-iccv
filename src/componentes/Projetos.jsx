@@ -1,4 +1,8 @@
+import { useMemo, useRef } from 'react'
+import { useTinta } from '../hooks/useTinta'
 import { estrela } from '../lib/desenho'
+import { emRecesso } from '../lib/semana'
+import { agoraEmFortaleza } from '../lib/tempo'
 
 /* ---------- desenhos ---------- */
 /* [x, y, escala, atraso, cor] de cada pessoa que brota na árvore do discipulado */
@@ -73,7 +77,7 @@ const Flor = () => (
 )
 const Cacto = () => (
   <svg viewBox="0 0 300 230" aria-hidden="true">
-    <g fill="none" stroke="#006b54" strokeWidth="42" strokeLinecap="round" strokeLinejoin="round">
+    <g data-plano fill="none" stroke="#006b54" strokeWidth="42" strokeLinecap="round" strokeLinejoin="round">
       <path d="M150 226V56" />
       <path d="M150 164H86V112" strokeWidth="28" />
       <path d="M150 134H212V84" strokeWidth="28" />
@@ -93,18 +97,22 @@ const Cacto = () => (
   </svg>
 )
 
-/* ---------- projetos: edite aqui ---------- */
+/* ---------- projetos: edite aqui ----------
+   Com arte e noRecesso, o texto muda sozinho enquanto o encontro estiver no recesso de src/dados/agenda.js */
 const projetos = [
   {
     nome: 'Discipulado',
     Desenho: Discipulos,
     texto:
-      'Aprender a viver como Jesus caminhando junto com outras pessoas, e depois ajudar alguém a dar os mesmos passos. São três turmas: Teleios, para homens, Ezer, para mulheres, e o Discipulado CNX, que é diferente do encontro semanal dos jovens.',
+      'Aprender a viver como Jesus caminhando junto com outras pessoas, e depois ajudar alguém a dar os mesmos passos. O Discipulado CNX é diferente do encontro semanal dos jovens.',
   },
   {
     nome: 'Conexão (CNX)',
     Desenho: Elos,
     texto: 'O encontro semanal de todos os jovens da igreja. Toda sexta-feira, para se conectar com Deus e uns com os outros.',
+    arte: 'conexao',
+    noRecesso:
+      'O encontro semanal de todos os jovens da igreja, às sextas-feiras, para se conectar com Deus e uns com os outros. Em recesso por enquanto.',
   },
   {
     nome: 'Teleios',
@@ -122,21 +130,30 @@ const projetos = [
   { nome: 'Projeto Cactus', Desenho: Cacto, texto: 'Ação social que leva cuidado a comunidades. Flor também nasce em terra seca.' },
 ]
 
+function Projeto({ projeto: { nome, Desenho, texto, quando, arte, noRecesso }, ordem, agora }) {
+  const cartao = useRef(null)
+  useTinta(cartao)
+  return (
+    <div className="pj sobe vidro" ref={cartao} style={{ '--n': ordem }}>
+      <Desenho />
+      <div>
+        <h3>{nome}</h3>
+        <p>{arte && emRecesso(arte, agora) ? noRecesso : texto}</p>
+        {quando && <p className="qd">{quando}</p>}
+      </div>
+    </div>
+  )
+}
+
 export default function Projetos() {
+  const agora = useMemo(agoraEmFortaleza, [])
   return (
     <section id="projetos">
       <div className="w">
-        <h2 className="sobe vidro escuro rotulo">Onde a gente floresce</h2>
+        <h2 className="sobe rotulo">Onde a gente floresce</h2>
         <div className="tri">
-          {projetos.map(({ nome, Desenho, texto, quando }, i) => (
-            <div key={nome} className="pj sobe vidro" style={{ '--n': i < 2 ? i : i - 2 }}>
-              <Desenho />
-              <div>
-                <h3>{nome}</h3>
-                <p>{texto}</p>
-                {quando && <p className="qd">{quando}</p>}
-              </div>
-            </div>
+          {projetos.map((p, i) => (
+            <Projeto key={p.nome} projeto={p} ordem={i < 2 ? i : i - 2} agora={agora} />
           ))}
         </div>
       </div>

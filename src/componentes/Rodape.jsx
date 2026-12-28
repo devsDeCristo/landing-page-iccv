@@ -1,6 +1,7 @@
 import desenhaMaos, { DURACAO } from '../animacoes/maos'
 import { CNPJ, ENDERECO, LEMA, RAZAO_SOCIAL } from '../dados/igreja'
 import Palco from './Palco'
+import Pausar from './Pausar'
 
 export default function Rodape() {
   return (
@@ -18,6 +19,7 @@ export default function Rodape() {
           <b className="razao">{RAZAO_SOCIAL}</b>
           {ENDERECO} <span className="junto">CNPJ {CNPJ}</span>
         </div>
+        <Pausar />
       </footer>
     </div>
   )

@@ -47,9 +47,7 @@ export default function QuemSomos() {
         <Vinha />
         <div className="txt">
           <div className="passo sobe vidro claro">
-            <h2>
-              Uma história <span className="mao">de graça</span>
-            </h2>
+            <h2>Uma história de graça</h2>
             <p>
               A Igreja de Cristo Cidade Verde faz parte de uma família de fé que nasceu no Nordeste, no começo da década de 1930. Foi este
               caminho que nos trouxe até aqui.
@@ -83,7 +81,7 @@ export default function QuemSomos() {
             </details>
           </div>
           <div className="passo sobe vidro claro">
-            <div className="mao data">os primeiros anos</div>
+            <div className="mao data">Os primeiros anos</div>
             <h3>Sertão adentro</h3>
             <p>
               Enquanto muitas igrejas procuravam os grandes centros, a Igreja de Cristo começou pelo interior, com poucos recursos e muita
@@ -91,7 +89,7 @@ export default function QuemSomos() {
             </p>
           </div>
           <div className="passo sobe vidro claro" id="mirassol">
-            <div className="mao data">feito por jovens</div>
+            <div className="mao data">Feito por jovens</div>
             <h3>Projeto Mirassol</h3>
             <p>
               Antes da igreja, havia jovens que se reuniam. Foi no Projeto Mirassol que eles fundaram um pequeno grupo. Essa origem diz
@@ -115,7 +113,7 @@ export default function QuemSomos() {
             </p>
           </div>
           <div className="passo sobe vidro claro">
-            <div className="mao data">hoje</div>
+            <div className="mao data">Hoje</div>
             <h2 className="lema">
               Aprender servindo,
               <br />
@@ -130,7 +128,7 @@ export default function QuemSomos() {
             </p>
             <p className="mao fecho">Servimos amando, aprendemos indo.</p>
             <a className="btn" style={{ marginTop: 26, color: 'var(--esm)' }} href="#cremos">
-              Ver em que estamos firmados
+              Ver no que cremos
             </a>
           </div>
           <p className="fonte vidro claro">

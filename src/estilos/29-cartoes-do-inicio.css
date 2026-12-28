@@ -1,0 +1,128 @@
+/* ===== CARTÕES DO INÍCIO =====  mesma largura, mesma altura e os botões na mesma linha, embaixo */
+.pe .painel,
+#proximo {
+  width: 100%;
+  max-width: none;
+  padding: 30px 32px;
+  border-radius: 30px;
+}
+.pe .painel {
+  display: flex;
+  flex-direction: column;
+}
+.pe .painel p {
+  max-width: none;
+  margin: 0 0 26px;
+  font: 500 0.95rem/1.45 var(--b);
+}
+.pe .painel .convite,
+#proximo b {
+  font: 400 clamp(1.6rem, 2.3vw, 1.85rem)/1.2 var(--d);
+  color: var(--creme);
+  text-wrap: balance;
+  font-variant-ligatures: none;
+}
+.pe .painel .convite {
+  margin-bottom: 10px;
+}
+#proximo i {
+  color: #00402f;
+}
+@media (max-width: 1099px) {
+  .convite br {
+    display: none;
+  }
+}
+#proximo .rep {
+  padding: 0;
+}
+.pe .painel .acoes {
+  margin-top: auto;
+}
+#proximo {
+  align-content: space-between;
+}
+#proximo small {
+  padding-bottom: 10px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.cals {
+  margin-top: 26px;
+}
+@media (min-width: 761px) {
+  .pe {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+  #proximo {
+    justify-self: stretch;
+  }
+  .pe .acoes .btn,
+  #proximo a.cal,
+  #proximo button.cal {
+    min-height: 50px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+/* um botão só; as opções abrem logo acima dele */
+.agendar {
+  position: relative;
+}
+.agendar summary {
+  list-style: none;
+  cursor: pointer;
+  gap: 12px;
+}
+.agendar summary::-webkit-details-marker {
+  display: none;
+}
+.agendar summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.25s;
+}
+.agendar[open] summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+@media (min-width: 761px) {
+  #proximo summary.cal {
+    min-height: 50px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+.opcoes {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  z-index: 3;
+  width: max-content;
+  max-width: calc(100vw - 92px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 18px 18px;
+  border-radius: 22px;
+  background: var(--jato), #12382a;
+  box-shadow: 0 16px 36px rgb(0 0 0/0.45);
+}
+.opcoes .rep {
+  flex: 1 0 100%;
+}
+@media (max-width: 760px) {
+  .pe .painel,
+  #proximo {
+    padding: 26px 24px;
+  }
+  .pe {
+    gap: 18px;
+  }
+}

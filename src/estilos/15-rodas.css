@@ -2,17 +2,6 @@
 [data-gira] {
   animation: gira 90s linear infinite;
 }
-.boia {
-  animation: gira 70s linear infinite;
-}
-.boia.b {
-  animation: boiab 9s ease-in-out infinite alternate;
-}
-@keyframes boiab {
-  to {
-    transform: translate(12px, -10px);
-  }
-}
 #sol .p path {
   transform-box: fill-box;
   transform-origin: 50% 100%;
@@ -21,7 +10,7 @@
   transform: scale(1.12);
 }
 .it:hover .mv {
-  transform: rotate(26deg) scale(1.06);
+  transform: rotate(12deg);
 }
 .flor {
   animation-duration: 6s;

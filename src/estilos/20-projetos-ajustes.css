@@ -16,31 +16,29 @@
 .pj:nth-child(even) {
   border-radius: 28px 150px 28px 28px;
 }
-.pj:nth-child(odd):hover {
-  border-radius: 28px 150px 28px 28px;
+/* com o mouse, o canto grande só se abre. Nenhum canto encolhe, senão o mouse sai do cartão e ele fica piscando */
+@media (hover: hover) {
+  .pj:nth-child(n):hover {
+    border-radius: 28px;
+  }
 }
-.pj:nth-child(even):hover {
-  border-radius: 150px 28px 28px 28px;
+.pj:nth-child(n) {
+  --va: 0.92;
 }
 .pj:nth-child(1) {
   --vc: 10 84 92;
-  --va: 0.55;
 }
 .pj:nth-child(2) {
   --vc: 38 78 112;
-  --va: 0.52;
 }
 .pj:nth-child(3) {
-  --vc: 3 36 19;
-  --va: 0.52;
+  --vc: 3 56 32;
 }
 .pj:nth-child(4) {
   --vc: 122 32 46;
-  --va: 0.58;
 }
 .pj:nth-child(5) {
   --vc: 255 177 99;
-  --va: 0.72;
   color: var(--mata);
 }
 .pj > div {
@@ -73,7 +71,7 @@
   }
 }
 .broto {
-  animation: broto 8s cubic-bezier(0.2, 1.4, 0.4, 1) infinite backwards;
+  animation: broto 8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite backwards;
   transform-box: fill-box;
   transform-origin: 50% 100%;
 }

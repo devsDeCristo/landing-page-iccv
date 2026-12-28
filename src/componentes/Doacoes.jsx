@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { PIX, QR, QR_LADO, QUEM_RECEBE } from '../dados/doacao'
 import { CNPJ } from '../dados/igreja'
+import { useTinta } from '../hooks/useTinta'
 import { copia } from '../lib/ambiente'
 import { fecha } from '../lib/rota'
 
@@ -15,9 +16,16 @@ const folhas = [
 ]
 
 function Broto() {
+  const svg = useRef(null)
+  useTinta(svg)
   return (
-    <svg className="broto-d" viewBox="0 0 420 340" aria-hidden="true">
-      <g transform="translate(210 300)">
+    <svg className="broto-d" ref={svg} viewBox="0 0 420 340" aria-hidden="true">
+      <defs>
+        <clipPath id="chao-doa">
+          <path d="M-210-200H210V0H-210Z" />
+        </clipPath>
+      </defs>
+      <g transform="translate(210 300)" clipPath="url(#chao-doa)">
         <g className="raios">
           {Array.from({ length: 10 }, (_, i) => (
             <path
@@ -118,9 +126,7 @@ export default function Doacoes({ aberta, ref }) {
     <dialog id="doacoes" aria-labelledby="dt" ref={ref}>
       <div className="dgrade">
         <div className="dtxt">
-          <h2 id="dt">
-            Ajude a manter <span className="mao">esta obra</span>
-          </h2>
+          <h2 id="dt">Ajude a manter esta obra</h2>
           <p>
             O que Deus faz em Cidade Verde passa também pelas mãos de quem contribui. A sua oferta, de qualquer valor, ajuda a manter os
             cultos, o ensino da Bíblia, a oração e os projetos da igreja.
@@ -160,7 +166,10 @@ export default function Doacoes({ aberta, ref }) {
               <dd>{CNPJ}</dd>
             </div>
           </dl>
-          <p className="dconf">Antes de confirmar, veja se o nome da igreja aparece na tela do seu banco.</p>
+          <p className="dconf">
+            Antes de confirmar, veja se o nome da igreja aparece na tela do seu banco. Ele pode vir cortado, como “IGREJA DE CRISTO NO
+            BRASI”.
+          </p>
         </div>
       </div>
       <p className="dfim">

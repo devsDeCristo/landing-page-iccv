@@ -1,0 +1,23 @@
+/* ===== FIM DAS SEÇÕES =====  respiro antes da passagem para o fundo seguinte. Para mudar todas de uma vez, altere --fim */
+:root {
+  --fim: 150px;
+}
+#quem,
+#cremos,
+#palavra,
+#programacao,
+#agenda,
+#projetos {
+  padding-bottom: var(--fim);
+}
+#eventos {
+  padding-bottom: calc(var(--fim) - 32px);
+}
+@media (max-width: 760px) {
+  :root {
+    --fim: 84px;
+  }
+  #eventos {
+    padding-bottom: calc(var(--fim) - 20px);
+  }
+}

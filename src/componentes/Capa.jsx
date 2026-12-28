@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { useTinta } from '../hooks/useTinta'
 import { estrela } from '../lib/desenho'
 
 const E4 = ({ x, y, s }) => <use href="#e4" transform={`translate(${x} ${y}) scale(${s})`} />
@@ -14,7 +16,7 @@ const desenhos = {
   ),
   folhas: () =>
     conta(9, (i) => (
-      <use key={i} href="#folha" transform={`translate(200 130) rotate(${i * 40}) scale(1.75)`} opacity={i % 2 ? 0.72 : 1} />
+      <use key={i} href="#folha-g" transform={`translate(200 130) rotate(${i * 40}) scale(1.75)`} opacity={i % 2 ? 0.72 : 1} />
     )),
   arcos: (a, b) =>
     conta(5, (i) => (
@@ -30,6 +32,24 @@ const desenhos = {
         transform={`rotate(${i * 52} 200 130)`}
       />
     )),
+  toca: (a, b) => (
+    <>
+      {conta(4, (i) => (
+        <circle
+          key={i}
+          cx="200"
+          cy="130"
+          r={62 + i * 32}
+          fill="none"
+          stroke={b}
+          strokeWidth="11"
+          strokeDasharray={`${(62 + i * 32) * 4.4} 900`}
+          transform={`rotate(${i * 64 - 30} 200 130)`}
+        />
+      ))}
+      <path d="M182 101Q182 93 189 97L235 125Q242 130 235 135L189 163Q182 167 182 159Z" fill="#ffb163" />
+    </>
+  ),
   estrelas: () => (
     <>
       <E4 x={200} y={130} s={92} />
@@ -54,10 +74,12 @@ const desenhos = {
 }
 
 export default function Capa({ desenho, cores: [fundo, frente] }) {
+  const figura = useRef(null)
+  useTinta(figura)
   return (
     <div className="capa" style={{ background: fundo }}>
       <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g className={desenho === 'luas' ? 'mv desl' : 'mv'} fill={frente}>
+        <g ref={figura} className={desenho === 'luas' ? 'mv desl' : 'mv'} fill={frente}>
           {desenhos[desenho](fundo, frente)}
         </g>
       </svg>

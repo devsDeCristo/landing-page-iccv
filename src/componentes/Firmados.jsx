@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import desenhaLinhas from '../animacoes/linhas'
 import desenhaMundo, { DURACAO } from '../animacoes/mundo'
 import { pontos } from '../dados/confissao'
-import { useQuadros } from '../hooks/useQuadros'
+import { useTinta } from '../hooks/useTinta'
 import { calmo } from '../lib/ambiente'
-import { estrela, preparaCanvas } from '../lib/desenho'
 import { baixaPontos, preparaPdf, todosOsPontos } from '../lib/pdf'
 import { abre } from '../lib/rota'
 import Palco from './Palco'
@@ -12,13 +10,17 @@ import Palco from './Palco'
 const TOTAL = pontos.length
 const PASSO = 360 / TOTAL
 
-function Linhas() {
-  const canvas = useRef(null)
-  useQuadros(canvas, (t) => {
-    const tela = preparaCanvas(canvas.current, 1)
-    if (tela) desenhaLinhas(tela.x, tela.W, tela.H, t)
-  })
-  return <canvas id="linhas" ref={canvas} aria-hidden="true" />
+const PETALA = 'M0-72C-34-110-32-158 0-190C32-158 34-110 0-72Z'
+
+function Cruz() {
+  const cruz = useRef(null)
+  useTinta(cruz)
+  return (
+    <g className="cruz-flor" ref={cruz} fill="#006b54">
+      <rect x="-6" y="-37" width="12" height="74" rx="2" />
+      <rect x="-24" y="-18" width="48" height="12" rx="2" />
+    </g>
+  )
 }
 
 /* Sol de 14 pétalas: gira até a escolhida pelo caminho mais curto */
@@ -56,7 +58,7 @@ function Sol({ atual, onEscolhe }) {
   }, [atual])
 
   return (
-    <svg id="sol" viewBox="-215 -215 430 430" role="group" aria-label="Os 14 pontos da confissão de fé">
+    <svg id="sol" viewBox="-206 -206 412 412" role="group" aria-label="Os 14 pontos da confissão de fé">
       <g className="roda" ref={roda}>
         {pontos.map((p, i) => (
           <g
@@ -74,16 +76,19 @@ function Sol({ atual, onEscolhe }) {
               onEscolhe(i)
             }}
           >
-            <path d="M0-72C-34-110-32-158 0-190C32-158 34-110 0-72Z" />
+            <path d={PETALA} />
+            <path className="dobra" d="M0-72V-190C32-158 34-110 0-72Z" />
+            <path className="fundo" d={PETALA} />
+            <path className="gr" d={PETALA} />
             <text y="-134">{i + 1}</text>
           </g>
         ))}
       </g>
+      <circle r="89" fill="url(#sombra-flor)" pointerEvents="none" />
       <circle r="62" fill="#f1f4e0" />
-      <g fill="#006b54">
-        <rect x="-6" y="-37" width="12" height="74" rx="2" />
-        <rect x="-24" y="-18" width="48" height="12" rx="2" />
-      </g>
+      <circle r="62" fill="url(#luz-svg)" />
+      <circle r="62" fill="url(#grao-svg)" />
+      <Cruz />
     </svg>
   )
 }
@@ -94,7 +99,9 @@ export default function Firmados({ emLeitura }) {
   const [lidoAntes, setLidoAntes] = useState(emLeitura)
   const [mudou, setMudou] = useState(false)
   const [aviso, setAviso] = useState('')
+  const [emLista, setEmLista] = useState(false)
   const convite = useRef(null)
+  const lista = useRef(null)
 
   const escolhe = (i) => {
     setAtual((i + TOTAL) % TOTAL)
@@ -110,6 +117,12 @@ export default function Firmados({ emLeitura }) {
       convite.current.animate([{ opacity: 1 }, { opacity: 0.7, offset: 0.3 }, { opacity: 1 }], { duration: 900, delay: 350 })
   }, [atual, mudou])
 
+  useEffect(() => {
+    if (!emLista) return
+    lista.current.focus({ preventScroll: true })
+    lista.current.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' })
+  }, [emLista])
+
   const baixa = async () => {
     setAviso('Preparando o PDF...')
     setAviso(await baixaPontos(todosOsPontos, 'firmados-na-rocha.pdf'))
@@ -118,10 +131,9 @@ export default function Firmados({ emLeitura }) {
   const ponto = pontos[atual]
   return (
     <section id="cremos">
-      <Linhas />
       <div className="w">
         <div className="abre">
-          <div className="vidro fume painel rotulo sobe">
+          <div className="rotulo sobe">
             <h2>
               Firmados <span className="mao">na rocha</span>
             </h2>
@@ -139,14 +151,6 @@ export default function Firmados({ emLeitura }) {
         <div className="credo">
           <Sol atual={atual} onEscolhe={escolhe} />
           <div className="atras">
-            <svg className="boia" viewBox="-100 -100 200 200" aria-hidden="true">
-              <path className="raio" d={estrela(14, 98, 58)} fill="#ffb163" />
-            </svg>
-            <svg className="boia b" viewBox="0 0 190 100" aria-hidden="true" fill="#7fd3a8">
-              <path d="M0 0A50 50 0 0 1 0 100Z" />
-              <path d="M45 0A50 50 0 0 1 45 100Z" />
-              <path d="M90 0A50 50 0 0 1 90 100Z" />
-            </svg>
             <div className="vidro fume painel">
               <div id="ponto" aria-live="polite">
                 <div key={atual} className={mudou ? 'troca' : ''}>
@@ -158,7 +162,7 @@ export default function Firmados({ emLeitura }) {
                 </div>
               </div>
               <div className="acoes" style={{ marginTop: 24 }}>
-                <button className="btn" id="ler" ref={convite} onClick={() => abre(`#ler-base-${atual + 1}`)}>
+                <button className="btn sol" id="ler" ref={convite} onClick={() => abre(`#ler-base-${atual + 1}`)}>
                   <span>Ver texto completo</span>
                 </button>
                 <button
@@ -178,6 +182,9 @@ export default function Firmados({ emLeitura }) {
                 <button className="btn" id="seg" onClick={() => escolhe(atual + 1)}>
                   Próximo
                 </button>
+                <button className="btn" id="em-lista" aria-expanded={emLista} aria-controls="lista" onClick={() => setEmLista(!emLista)}>
+                  {emLista ? 'Fechar lista' : 'Ler em lista'}
+                </button>
               </div>
               <div id="msgfe" role="status">
                 {aviso}
@@ -185,8 +192,15 @@ export default function Firmados({ emLeitura }) {
             </div>
           </div>
         </div>
-        <details className="lista vidro fume painel">
-          <summary>Ler os 14 pontos em lista</summary>
+        <div
+          className="lista vidro fume painel"
+          id="lista"
+          ref={lista}
+          tabIndex="-1"
+          role="region"
+          aria-label="Os 14 pontos em lista"
+          hidden={!emLista}
+        >
           <ol id="ol">
             {pontos.map((p, i) => (
               <li key={p.titulo}>
@@ -198,7 +212,7 @@ export default function Firmados({ emLeitura }) {
               </li>
             ))}
           </ol>
-        </details>
+        </div>
       </div>
     </section>
   )

@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { encontros } from '../dados/agenda'
 import { links, LOCAL_COMPLETO } from '../dados/igreja'
 import { baixaArquivo } from '../lib/ambiente'
 import { arquivoIcs, linkGoogle } from '../lib/convite'
 import { situacao } from '../lib/semana'
-import { agoraEmFortaleza, diaBarraMes, DIAS } from '../lib/tempo'
+import { agoraEmFortaleza, diaBarraMes, DIAS, horaCurta } from '../lib/tempo'
 
 const chaveDe = (s) => [s.tipo, s.encontro.arte, s.quando, s.salaAberta].join()
 const externo = { target: '_blank', rel: 'noopener' }
@@ -20,25 +20,64 @@ function Convite({ encontro, inicio, tipo }) {
       setAviso('Abra o arquivo salvo para incluir no Calendário.')
     } catch {
       const dia = encontro.data ? diaBarraMes(encontro.data) : DIAS[encontro.dia]
-      setAviso(`Não foi possível gerar o arquivo aqui. Anote: ${encontro.titulo}, ${dia} às ${encontro.hora}. ${LOCAL_COMPLETO}`)
+      setAviso(`Não foi possível gerar o arquivo aqui. Anote: ${encontro.titulo}, ${dia} às ${horaCurta(encontro.hora)}. ${LOCAL_COMPLETO}`)
     }
+  }
+
+  /* fecha as opções ao tocar fora ou com Esc */
+  const caixa = useRef(null)
+  useEffect(() => {
+    const fora = (e) => {
+      if (!caixa.current.contains(e.target)) caixa.current.open = false
+    }
+    const tecla = (e) => {
+      if (e.key !== 'Escape' || !caixa.current.open) return
+      caixa.current.open = false
+      caixa.current.querySelector('summary').focus()
+    }
+    window.addEventListener('click', fora)
+    window.addEventListener('keydown', tecla)
+    return () => {
+      window.removeEventListener('click', fora)
+      window.removeEventListener('keydown', tecla)
+    }
+  }, [])
+  const fecha = () => {
+    caixa.current.open = false
   }
 
   return (
     <>
       <div className="cals">
-        <span>Adicionar ao calendário</span>
-        <a className="cal" href={linkGoogle(encontro, inicio, repete)} {...externo} aria-label="Adicionar ao Google Agenda">
-          Google Agenda
-        </a>
-        <button className="cal" onClick={apple} aria-label="Adicionar ao Calendário da Apple">
-          Apple
-        </button>
-        {tipo === 'semana' && (
-          <button className="rep" role="switch" aria-checked={repete} onClick={() => setRepete(!repete)}>
-            {encontro.cadaDias === 14 ? 'Repetir a cada 15 dias' : 'Repetir toda semana'}
-          </button>
-        )}
+        <details className="agendar" ref={caixa}>
+          <summary className="cal">Adicionar ao calendário</summary>
+          <div className="opcoes">
+            {tipo === 'semana' && (
+              <button className="rep" role="switch" aria-checked={repete} onClick={() => setRepete(!repete)}>
+                {encontro.cadaDias === 14 ? 'Repetir a cada 15 dias' : 'Repetir toda semana'}
+              </button>
+            )}
+            <a
+              className="cal"
+              href={linkGoogle(encontro, inicio, repete)}
+              {...externo}
+              aria-label="Adicionar ao Google Agenda"
+              onClick={fecha}
+            >
+              Google Agenda
+            </a>
+            <button
+              className="cal"
+              aria-label="Adicionar ao Calendário da Apple"
+              onClick={() => {
+                fecha()
+                apple()
+              }}
+            >
+              Apple
+            </button>
+          </div>
+        </details>
       </div>
       <div id="calmsg" role="status">
         {aviso}
@@ -58,7 +97,7 @@ function QuadroFixo() {
         <br />
         {culto.titulo}
       </b>
-      <i>{culto.hora}</i>
+      <i>{horaCurta(culto.hora)}</i>
     </div>
   )
 }
@@ -83,6 +122,11 @@ function QuadroVivo() {
 
   const { encontro, tipo, quando, inicio, salaAberta } = agora
   const vivo = tipo === 'agora'
+  /* com transmissão no ar, o destaque passa do botão "Ver a semana" para o "Assistir ao vivo" */
+  const noAr = vivo && Boolean(encontro.aoVivo)
+  useEffect(() => {
+    document.getElementById('ver-semana').classList.toggle('sol', !noAr)
+  }, [noAr])
   return (
     <div id="proximo" className={`vidro escuro${vivo ? ' vivo' : ''}`}>
       {salaAberta && (
@@ -100,19 +144,12 @@ function QuadroVivo() {
         )}
         {encontro.titulo}
       </b>
-      <i>{encontro.hora || diaBarraMes(encontro.data)}</i>
-      {vivo && (
+      <i>{encontro.hora ? horaCurta(encontro.hora) : diaBarraMes(encontro.data)}</i>
+      {vivo && encontro.aoVivo && (
         <div className="cals">
-          {encontro.aoVivo && (
-            <>
-              <span>Não pode vir hoje? Acompanhe pelo YouTube.</span>
-              <a className="cal" href={links.aoVivo} {...externo}>
-                Assistir ao vivo
-              </a>
-            </>
-          )}
-          <a className="cal" href="#contato">
-            Como chegar
+          <span>Não pode vir hoje? Acompanhe pelo YouTube.</span>
+          <a className="cal viva" href={links.aoVivo} {...externo}>
+            Assistir ao vivo
           </a>
         </div>
       )}
