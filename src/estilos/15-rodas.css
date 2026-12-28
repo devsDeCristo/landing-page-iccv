@@ -12,11 +12,3 @@
 .it:hover .mv {
   transform: rotate(12deg);
 }
-.flor {
-  animation-duration: 6s;
-}
-@keyframes flor {
-  from {
-    transform: scale(0.84);
-  }
-}

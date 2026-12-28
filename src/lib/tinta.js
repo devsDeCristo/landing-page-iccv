@@ -69,7 +69,7 @@ export const pintas = (() => {
   const r = () => (s = (s * 16807) % 2147483647) / 2147483647
   return [...Array(520)].map(() => [(r() * 2 - 1) * Math.PI, Math.asin(r() * 2 - 1), 0.4 + Math.pow(r(), 3) * 1.6, r() > 0.6])
 })()
-/* o mesmo nos desenhos em SVG: cópias de cada forma, dentro do mesmo grupo, com a luz e a tinta por cima. data-plano: só a tinta */
+/* o mesmo nos desenhos em SVG: cópias de cada forma, dentro do mesmo grupo, com a luz e a tinta por cima. */
 export function texturiza(raiz) {
   const g = document.getElementById('grao-img')
   if (!g.getAttribute('href')) g.setAttribute('href', ladrilho.toDataURL())
@@ -82,7 +82,7 @@ export function texturiza(raiz) {
     o.dataset.t = 1
     const pai = o.parentNode,
       fim = o.nextSibling,
-      cop = (o.closest('[data-plano]') ? ['grao-svg'] : ['luz-svg', 'grao-svg']).map((u) => {
+      cop = ['luz-svg', 'grao-svg'].map((u) => {
         const k = o.cloneNode()
         k.style.fill = cheio ? `url(#${u})` : 'none'
         k.style.stroke = fio ? `url(#${u})` : 'none'

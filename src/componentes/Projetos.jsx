@@ -1,6 +1,5 @@
 import { useMemo, useRef } from 'react'
 import { useTinta } from '../hooks/useTinta'
-import { estrela } from '../lib/desenho'
 import { emRecesso } from '../lib/semana'
 import { agoraEmFortaleza } from '../lib/tempo'
 
@@ -75,27 +74,6 @@ const Flor = () => (
     </g>
   </svg>
 )
-const Cacto = () => (
-  <svg viewBox="0 0 300 230" aria-hidden="true">
-    <g data-plano fill="none" stroke="#006b54" strokeWidth="42" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M150 226V56" />
-      <path d="M150 164H86V112" strokeWidth="28" />
-      <path d="M150 134H212V84" strokeWidth="28" />
-    </g>
-    <path d="M150 50V220M140 70V220M160 70V220" stroke="#7fd3a8" strokeWidth="2" strokeDasharray="3 9" fill="none" />
-    <g fill="#8f1d18">
-      <g transform="translate(150 32)">
-        <path className="flor raio" d={estrela(8, 26, 11)} />
-      </g>
-      <g transform="translate(86 94)">
-        <path className="flor raio" d={estrela(8, 17, 7)} style={{ animationDelay: '-1.6s' }} />
-      </g>
-      <g transform="translate(212 66)">
-        <path className="flor raio" d={estrela(8, 17, 7)} style={{ animationDelay: '-3s' }} />
-      </g>
-    </g>
-  </svg>
-)
 
 /* ---------- projetos: edite aqui ----------
    Com arte e noRecesso, o texto muda sozinho enquanto o encontro estiver no recesso de src/dados/agenda.js */
@@ -127,7 +105,6 @@ const projetos = [
       'O projeto de mulheres da igreja. O nome vem do hebraico e quer dizer ajuda, palavra que a Bíblia usa também para o socorro de Deus.',
     quando: 'Quintas, 19h30, revezando com o Teleios',
   },
-  { nome: 'Projeto Cactus', Desenho: Cacto, texto: 'Ação social que leva cuidado a comunidades. Flor também nasce em terra seca.' },
 ]
 
 function Projeto({ projeto: { nome, Desenho, texto, quando, arte, noRecesso }, ordem, agora }) {
@@ -153,7 +130,7 @@ export default function Projetos() {
         <h2 className="sobe rotulo">Onde a gente floresce</h2>
         <div className="tri">
           {projetos.map((p, i) => (
-            <Projeto key={p.nome} projeto={p} ordem={i < 2 ? i : i - 2} agora={agora} />
+            <Projeto key={p.nome} projeto={p} ordem={i % 2} agora={agora} />
           ))}
         </div>
       </div>

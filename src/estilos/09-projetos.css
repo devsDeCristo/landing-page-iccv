@@ -62,16 +62,6 @@
     stroke-dashoffset: 0;
   }
 }
-.flor {
-  animation: flor 5s ease-in-out infinite alternate;
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-}
-@keyframes flor {
-  from {
-    transform: scale(0.5) rotate(-40deg);
-  }
-}
 @media (max-width: 860px) {
   .tri {
     grid-template-columns: 1fr;
