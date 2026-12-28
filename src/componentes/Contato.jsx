@@ -3,7 +3,9 @@ import { CEP, EMAIL, ENDERECO, ESQUINA, links } from '../dados/igreja'
 import { copia } from '../lib/ambiente'
 import Jardim from './Jardim'
 
+const visite = `${import.meta.env.BASE_URL}visite`
 const contatos = [
+  ['Primeira vez?', 'Veja como é nos visitar', visite],
   ['Fale com a gente', 'Mensagem no Instagram', links.mensagem],
   ['E-mail', EMAIL, `mailto:${EMAIL}`],
   ['ICCV Eventos', 'Datas e inscrições', links.eventos],
@@ -45,7 +47,7 @@ export default function Contato() {
         <ul className="vidro claro painel">
           {contatos.map(([nome, detalhe, endereco]) => (
             <li key={nome}>
-              <a href={endereco} target="_blank" rel="noopener">
+              <a href={endereco} {...(endereco !== visite && { target: '_blank', rel: 'noopener' })}>
                 {nome} <span>{detalhe}</span>
               </a>
             </li>
