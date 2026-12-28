@@ -6,4 +6,5 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   base: process.env.BASE || '/',
   plugins: [react()],
+  build: { rolldownOptions: { input: ['index.html', 'visite.html'] } },
 })

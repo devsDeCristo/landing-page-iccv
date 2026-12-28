@@ -11,7 +11,10 @@ export const LOCAL_COMPLETO = `${ENDERECO}, ${CEP}`
 /* A igreja fica na esquina: o perfil no Google usa o endereço desta avenida */
 export const ESQUINA = 'Esquina com a Av. Deputado Gastão Mariz de Faria, 237'
 
+export const TELEFONE = '(84) 99170-1727'
+
 export const links = {
+  whatsapp: 'https://wa.me/5584991701727',
   mapa: 'https://www.google.com/maps/search/?api=1&query=Rua+Pitangueira%2C+70%2C+Nova+Parnamirim%2C+Parnamirim+RN%2C+59152-020',
   perfilGoogle: 'https://www.google.com/maps?cid=10576922927908293200',
   eventos: 'https://eventos.iccidadeverde.com/login',

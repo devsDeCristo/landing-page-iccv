@@ -35,7 +35,7 @@ Quase tudo o que muda no dia a dia fica em `src/dados`:
 
 O quadro do início, a lista da semana, o calendário e os convites leem o mesmo `agenda.js`, então basta mudar lá uma vez. Os horários são sempre os de Fortaleza.
 
-A história da igreja está em `src/componentes/QuemSomos.jsx`, e os projetos, em `src/componentes/Projetos.jsx`. As imagens ficam em `public/imagens`, e a fonte do "Bem-vindo", em `public/fontes`.
+A história da igreja está em `src/componentes/QuemSomos.jsx`, e os projetos, em `src/componentes/Projetos.jsx`. A página `/visite` está em `src/visite/Visite.jsx` e lê os horários do mesmo `agenda.js`. As imagens ficam em `public/imagens`, e a fonte do "Bem-vindo", em `public/fontes`.
 
 ### Exemplo: uma data especial
 

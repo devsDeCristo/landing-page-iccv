@@ -1,13 +1,12 @@
 import { renderToString } from 'react-dom/server'
 import App from './App'
+import Visite from './visite/Visite'
 import { especiais } from './dados/agenda'
-import { CEP, links, NOME } from './dados/igreja'
+import { CEP, links, NOME, TELEFONE } from './dados/igreja'
 import { agoraEmFortaleza, chave } from './lib/tempo'
 
 /* Usado só no build (scripts/gera-html.mjs): o texto da página e os dados que Google e IAs leem */
 const SITE = 'https://iccidadeverde.com/'
-
-export const pagina = () => renderToString(<App />)
 
 const address = {
   '@type': 'PostalAddress',
@@ -33,23 +32,58 @@ const evento = (e) => ({
   organizer: { '@id': `${SITE}#igreja` },
 })
 
-export const dados = () => ({
+const igreja = {
+  '@type': ['Church', 'Organization'],
+  '@id': `${SITE}#igreja`,
+  name: NOME,
+  alternateName: ['ICCV', 'Igreja de Cristo em Cidade Verde', 'Igreja de Cristo no Brasil - Cidade Verde'],
+  url: SITE,
+  logo: `${SITE}favicon.png`,
+  image: `${SITE}imagens/compartilhar.jpg`,
+  address,
+  hasMap: links.perfilGoogle,
+  sameAs: [links.instagram, links.youtube],
+  parentOrganization: { '@type': 'Organization', name: 'Igreja de Cristo no Brasil', url: links.igrejaNoBrasil },
+}
+
+const dadosDoInicio = () => ({
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': ['Church', 'Organization'],
-      '@id': `${SITE}#igreja`,
-      name: NOME,
-      alternateName: ['ICCV', 'Igreja de Cristo em Cidade Verde', 'Igreja de Cristo no Brasil - Cidade Verde'],
-      url: SITE,
-      logo: `${SITE}favicon.png`,
-      image: `${SITE}imagens/compartilhar.jpg`,
-      address,
-      hasMap: links.perfilGoogle,
-      sameAs: [links.instagram, links.youtube],
-      parentOrganization: { '@type': 'Organization', name: 'Igreja de Cristo no Brasil', url: links.igrejaNoBrasil },
-    },
+    igreja,
     { '@type': 'WebSite', '@id': `${SITE}#site`, name: NOME, url: SITE, inLanguage: 'pt-BR', publisher: { '@id': `${SITE}#igreja` } },
     ...especiais.filter((e) => e.hora && e.data >= chave(agoraEmFortaleza())).map(evento),
   ],
 })
+
+const dadosDaVisita = () => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { ...igreja, telephone: `+55 ${TELEFONE}` },
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE}visite`,
+      url: `${SITE}visite`,
+      name: `Visite a ${NOME}`,
+      inLanguage: 'pt-BR',
+      isPartOf: { '@id': `${SITE}#site` },
+      about: { '@id': `${SITE}#igreja` },
+    },
+  ],
+})
+
+/* confere: textos que não podem faltar no HTML. semJs: página sem interação, que vai ao ar sem JavaScript */
+export const paginas = () => [
+  {
+    arquivo: 'index.html',
+    html: renderToString(<App />),
+    dados: dadosDoInicio(),
+    confere: ['Rua Pitangueira, 70', 'Escola Bíblica Dominical', 'Conexão', 'Pastor Kleber'],
+  },
+  {
+    arquivo: 'visite.html',
+    html: renderToString(<Visite />),
+    dados: dadosDaVisita(),
+    confere: ['Rua Pitangueira, 70', 'Escola Bíblica Dominical', 'crianças', TELEFONE],
+    semJs: true,
+  },
+]
