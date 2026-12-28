@@ -186,6 +186,9 @@ export default function Firmados({ emLeitura }) {
                   {emLista ? 'Fechar lista' : 'Ler em lista'}
                 </button>
               </div>
+              <a className="mais" href={`${import.meta.env.BASE_URL}no-que-cremos`} style={{ marginTop: 18 }}>
+                Ler os 14 pontos em uma página
+              </a>
               <div id="msgfe" role="status">
                 {aviso}
               </div>
