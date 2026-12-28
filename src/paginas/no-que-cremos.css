@@ -1,0 +1,93 @@
+/* Página /no-que-cremos: leitura longa, com o índice ao lado */
+@import './moldura.css';
+
+.corpo {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 40rem);
+  gap: clamp(40px, 9vw, 130px);
+  padding-block: clamp(56px, 8vw, 100px);
+}
+nav {
+  position: sticky;
+  top: 32px;
+  align-self: start;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+}
+nav ol {
+  padding-left: 1.9rem;
+}
+nav li {
+  padding: 5px 0;
+  line-height: 1.4;
+  font-size: 0.93rem;
+}
+nav li::marker {
+  color: var(--barro);
+  font-weight: 600;
+}
+nav a:not(:hover) {
+  text-decoration: none;
+}
+article {
+  padding-bottom: clamp(48px, 6vw, 72px);
+  scroll-margin-top: 32px;
+}
+article + article {
+  padding-top: clamp(48px, 6vw, 72px);
+  border-top: 1px solid #03291533;
+}
+article h2 {
+  font-size: clamp(2.1rem, 5vw, 3.1rem);
+  margin-bottom: 0.6em;
+}
+.numero {
+  display: block;
+  margin-bottom: 0.1em;
+  color: var(--barro);
+  font-size: 1.5em;
+}
+main .corpo p {
+  max-width: none;
+}
+.resumo {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+blockquote {
+  margin: 28px 0;
+  font: 400 1.5rem/1.4 var(--d);
+  color: var(--vinho);
+}
+cite {
+  display: block;
+  margin-top: 8px;
+  font: 600 0.93rem var(--b);
+  color: var(--mata);
+}
+.refs,
+.credito {
+  font-size: 0.9rem;
+}
+.credito {
+  padding-top: 28px;
+  border-top: 1px solid #03291533;
+}
+.convite {
+  background: var(--pessego);
+}
+.convite h2 .mao {
+  color: var(--vinho);
+}
+.convite .acoes {
+  margin-top: 28px;
+}
+@media (max-width: 860px) {
+  .corpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  nav {
+    position: static;
+    max-height: none;
+  }
+}

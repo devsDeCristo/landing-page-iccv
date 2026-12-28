@@ -1,0 +1,103 @@
+/* Página /visite */
+@import './moldura.css';
+
+.dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px clamp(32px, 7vw, 96px);
+}
+.domingo h2 .mao {
+  color: var(--vinho);
+}
+.hora {
+  display: block;
+  margin-bottom: 14px;
+  font: 400 clamp(3.6rem, 9vw, 6.4rem)/1 var(--d);
+  color: var(--barro);
+}
+.criancas {
+  background: var(--pessego);
+}
+.criancas .w {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px clamp(32px, 7vw, 96px);
+  align-items: center;
+  font-size: 1.08rem;
+}
+.durante {
+  padding-bottom: 0;
+}
+.criancas h2 {
+  margin: 0;
+}
+dl > div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 18px 32px;
+  padding: 24px 0;
+  border-top: 1px solid #03291526;
+}
+dt {
+  grid-row: 1 / span 3;
+  font: 400 1.6rem/1.2 var(--d);
+  color: var(--barro);
+}
+dd {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 20px;
+}
+dd span:last-child {
+  grid-column: 1/-1;
+  max-width: 40rem;
+}
+.quando {
+  font-weight: 600;
+}
+.tel {
+  white-space: nowrap;
+}
+.quando em {
+  font-style: normal;
+  color: var(--vinho);
+}
+.aviso {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--pessego);
+}
+.durante h2 .mao,
+.criancas h2 .mao,
+.chegar h2 .mao {
+  color: var(--vinho);
+}
+address {
+  max-width: 28rem;
+  font: 400 1.6rem/1.35 var(--d);
+}
+address + p {
+  margin-top: 14px;
+}
+.dupla .btn {
+  margin-top: 24px;
+}
+@media (max-width: 780px) {
+  .dupla,
+  .criancas .w {
+    grid-template-columns: 1fr;
+  }
+  dl > div {
+    grid-template-columns: 1fr;
+  }
+  dt,
+  dd {
+    grid-area: auto;
+  }
+}
+@media (max-width: 480px) {
+  dd {
+    grid-template-columns: 1fr;
+  }
+}

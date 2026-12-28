@@ -1,9 +1,11 @@
 import { renderToString } from 'react-dom/server'
 import App from './App'
-import Visite from './visite/Visite'
+import { pontos } from './dados/confissao'
 import { especiais } from './dados/agenda'
 import { CEP, links, NOME, TELEFONE } from './dados/igreja'
 import { agoraEmFortaleza, chave } from './lib/tempo'
+import NoQueCremos from './paginas/NoQueCremos'
+import Visite from './paginas/Visite'
 
 /* Usado só no build (scripts/gera-html.mjs): o texto da página e os dados que Google e IAs leem */
 const SITE = 'https://iccidadeverde.com/'
@@ -55,15 +57,16 @@ const dadosDoInicio = () => ({
   ],
 })
 
-const dadosDaVisita = () => ({
+/* Dados de uma página própria: a igreja, com telefone, e a página em si */
+const dadosDaPagina = (nome, name) => ({
   '@context': 'https://schema.org',
   '@graph': [
     { ...igreja, telephone: `+55 ${TELEFONE}` },
     {
       '@type': 'WebPage',
-      '@id': `${SITE}visite`,
-      url: `${SITE}visite`,
-      name: `Visite a ${NOME}`,
+      '@id': `${SITE}${nome}`,
+      url: `${SITE}${nome}`,
+      name,
       inLanguage: 'pt-BR',
       isPartOf: { '@id': `${SITE}#site` },
       about: { '@id': `${SITE}#igreja` },
@@ -82,8 +85,15 @@ export const paginas = () => [
   {
     arquivo: 'visite.html',
     html: renderToString(<Visite />),
-    dados: dadosDaVisita(),
+    dados: dadosDaPagina('visite', `Visite a ${NOME}`),
     confere: ['Rua Pitangueira, 70', 'Escola Bíblica Dominical', 'crianças', TELEFONE],
+    semJs: true,
+  },
+  {
+    arquivo: 'no-que-cremos.html',
+    html: renderToString(<NoQueCremos />),
+    dados: dadosDaPagina('no-que-cremos', `No que cremos: ${NOME}`),
+    confere: pontos.flatMap((p) => [p.titulo, ...p.paragrafos]),
     semJs: true,
   },
 ]
