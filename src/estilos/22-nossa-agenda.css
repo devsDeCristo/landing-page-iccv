@@ -26,7 +26,7 @@ header[data-s='agenda'] {
   position: relative;
   max-width: 900px;
   margin: 0 auto;
-  padding: 30px 34px 24px;
+  padding: 30px 34px 34px;
   border-radius: 34px;
   background:
     url(/imagens/granulado.webp) 0 0/256px,
@@ -259,8 +259,7 @@ button.dc.esp:hover {
   display: flex;
   gap: 3px;
 }
-.brs u,
-.cal-l u {
+.brs u {
   display: block;
   width: 7px;
   height: 7px;
@@ -307,50 +306,6 @@ button.dc.esp:hover {
 }
 .cal-i a:hover {
   background: #ffc488;
-}
-/* encontros fixos: os que estão acontecendo e os que estão em recesso */
-.cal-l {
-  margin-top: 20px;
-}
-.cal-l ul {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px 20px;
-  font-size: 0.88rem;
-  line-height: 1.4;
-}
-.cal-l li {
-  display: grid;
-  grid-template-columns: 9px 1fr;
-  column-gap: 10px;
-  align-items: center;
-  align-content: start;
-}
-.cal-l li b {
-  font-weight: 600;
-}
-.cal-l li span {
-  grid-column: 2;
-  font-size: 0.84rem;
-  color: var(--rosa);
-}
-.cal-l u {
-  width: 9px;
-  height: 9px;
-}
-.cal-r {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid rgb(255 255 255/0.18);
-}
-.cal-r h3 {
-  font-size: 1.3rem;
-}
-.cal-r p {
-  margin: 4px 0 12px;
-  font-size: 0.88rem;
-  line-height: 1.5;
 }
 /* detalhes: um ladrilho por dia, com tudo escrito */
 .det .cal-g {
@@ -423,76 +378,6 @@ button.dc.esp:hover {
   outline: 3px solid var(--claro);
   outline-offset: 3px;
 }
-/* o tempo da igreja: o mês inteiro numa fita só */
-.lit {
-  margin-top: 16px;
-}
-.fitaL {
-  display: flex;
-  gap: 4px;
-}
-.fitaL span {
-  flex: var(--d) 1 0;
-  min-width: 8px;
-  height: 8px;
-  border-radius: 9px;
-  background: var(--q);
-}
-.lit summary {
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  width: fit-content;
-  min-height: 44px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  list-style: none;
-}
-.lit summary::-webkit-details-marker {
-  display: none;
-}
-.lit summary::after {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  transform: translateY(-2px) rotate(45deg);
-  transition: transform 0.3s;
-}
-.lit [open] summary::after {
-  transform: translateY(2px) rotate(225deg);
-}
-.lit p {
-  max-width: 38rem;
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-.lit ul {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 20px;
-  margin: 8px 0 6px;
-  font-size: 0.86rem;
-}
-.lit li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.lit li u {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--q);
-}
-.lit li svg {
-  width: 11px;
-  height: 11px;
-  fill: #ffe19a;
-}
 @media (max-width: 760px) {
   .cal-i {
     grid-template-columns: auto 1fr;
@@ -502,11 +387,8 @@ button.dc.esp:hover {
     grid-column: 2;
     justify-self: start;
   }
-  .cal-l ul {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .cal-v {
-    padding: 24px 18px 16px;
+    padding: 24px 18px 18px;
     border-radius: 28px;
   }
   .cal-t {

@@ -71,15 +71,13 @@
 #agenda .ct.esp a {
   color: var(--papel);
 }
-#agenda .fst,
-#agenda .lit li svg {
+#agenda .fst {
   fill: var(--sol);
 }
 #agenda .esp .fst {
   fill: var(--papel);
 }
-#agenda .prox li,
-#agenda .cal-r {
+#agenda .prox li {
   border-color: rgb(var(--tom) / 0.22);
 }
 #agenda .cal-i {

@@ -1,36 +1,5 @@
 import { chave, somaDias } from './tempo'
 
-/* Tempos do calendário litúrgico: nome, cor da faixa e frase */
-export const TEMPOS = {
-  advento: {
-    nome: 'Advento',
-    cor: '#8a5cc0',
-    frase: 'Quatro semanas de espera pela chegada de Jesus. A cor é o roxo, de preparo e esperança.',
-  },
-  natal: {
-    nome: 'Tempo do Natal',
-    cor: '#f4d27a',
-    frase: 'Deus se fez gente e veio morar entre nós. As cores são o branco e o dourado, de festa e luz.',
-  },
-  comum: {
-    nome: 'Tempo Comum',
-    cor: '#5fae6e',
-    frase: 'A fé que cresce no dia a dia, aprendendo com a vida de Jesus. A cor é o verde, de vida e crescimento.',
-  },
-  quaresma: {
-    nome: 'Quaresma',
-    cor: '#a65a99',
-    frase: 'Quarenta dias de arrependimento e preparo para a Páscoa. A cor é o roxo, de recolhimento.',
-  },
-  santa: {
-    nome: 'Semana Santa',
-    cor: '#e0483e',
-    frase: 'Os últimos passos de Jesus até a cruz. A cor é o vermelho, do sangue derramado por nós.',
-  },
-  pascoa: { nome: 'Tempo da Páscoa', cor: '#ffe3a0', frase: 'Cristo ressuscitou! Cinquenta dias de alegria, em branco e dourado.' },
-  pentecostes: { nome: 'Pentecostes', cor: '#ff7a45', frase: 'O Espírito Santo é derramado sobre a Igreja. A cor é o vermelho, do fogo.' },
-}
-
 /* Domingo de Páscoa, pelo cálculo de Meeus */
 export function pascoa(ano) {
   const a = ano % 19
@@ -52,19 +21,6 @@ export function pascoa(ano) {
 function inicioDoAdvento(ano) {
   const natal = new Date(ano, 11, 25)
   return somaDias(natal, -(natal.getDay() || 7) - 21)
-}
-
-export function tempoLiturgico(d) {
-  const ano = d.getFullYear()
-  const p = pascoa(ano)
-  const k = chave(d)
-  const entre = (a, b) => k >= chave(somaDias(p, a)) && k <= chave(somaDias(p, b))
-  if (k >= `${ano}-12-25` || k <= `${ano}-01-06`) return 'natal'
-  if (k >= chave(inicioDoAdvento(ano))) return 'advento'
-  if (entre(-46, -8)) return 'quaresma'
-  if (entre(-7, -1)) return 'santa'
-  if (entre(0, 48)) return 'pascoa'
-  return entre(49, 49) ? 'pentecostes' : 'comum'
 }
 
 /* Dias marcados com estrela no calendário: { 'ano-mês-dia': nome } */

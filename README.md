@@ -80,7 +80,7 @@ src/
 ```
 
 - **Endereços internos:** `#doar` abre as doações e `#ler-...` abre as leituras. O voltar do navegador fecha cada uma.
-- **Calendário:** a fita embaixo do mês mostra o tempo litúrgico, calculado a partir da Páscoa (`src/lib/liturgia.js`).
+- **Calendário:** a estrela marca as datas da igreja, calculadas a partir da Páscoa (`src/lib/liturgia.js`).
 - **Tinta e volume:** a textura granulada dos desenhos é feita no navegador (`src/lib/tinta.js`).
 - **Google e IAs:** o build grava o texto da página e os dados estruturados no `index.html` (`scripts/gera-html.mjs` e `src/servidor.jsx`). O que depende do dia de hoje fica de fora desse HTML, porque envelheceria; use `import.meta.env.SSR` para isso.
 - **Menos movimento:** quem pede menos animação no aparelho vê os quadros finais, sem movimento. O botão de pausa, no início e no rodapé, faz o mesmo para qualquer pessoa (`src/lib/movimento.js`).

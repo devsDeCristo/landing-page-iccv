@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { encontros } from '../dados/agenda'
 import { links } from '../dados/igreja'
 import { calmo } from '../lib/ambiente'
-import { festas, TEMPOS } from '../lib/liturgia'
-import { diasDaGrade, diasDoMes, doDia, horario, liturgiaDoMes, proximosEncontros } from '../lib/mes'
-import { emRecesso } from '../lib/semana'
+import { festas } from '../lib/liturgia'
+import { diasDaGrade, diasDoMes, doDia, horario, proximosEncontros } from '../lib/mes'
 import { agoraEmFortaleza, chave, DIAS, DIAS_CURTOS, doisDigitos, MESES } from '../lib/tempo'
 
 /* Num dia com mais de um encontro, a cor principal segue esta ordem */
@@ -182,58 +180,6 @@ function Detalhes({ dias, hoje, foco }) {
   )
 }
 
-/* O tempo da igreja: o mês inteiro numa fita só, com a explicação guardada */
-function Liturgia({ tempo, faixas, mes }) {
-  const doMes = Object.entries(festas(Number(mes.slice(0, 4)))).filter(([dia]) => dia.startsWith(mes))
-  return (
-    <div className="lit" id="lit">
-      <div className="fitaL" aria-hidden="true">
-        {faixas.map((f) => (
-          <span key={f.de} style={{ '--d': f.ate - f.de + 1, '--q': TEMPOS[f.tempo].cor }} />
-        ))}
-      </div>
-      <details key={mes}>
-        <summary>{TEMPOS[tempo].nome}</summary>
-        <p>{TEMPOS[tempo].frase}</p>
-        <ul>
-          {faixas.map((f) => (
-            <li key={f.de}>
-              <u style={{ '--q': TEMPOS[f.tempo].cor }} />
-              {TEMPOS[f.tempo].nome}, {f.de === f.ate ? `dia ${f.de}` : `${f.de} a ${f.ate}`}
-            </li>
-          ))}
-        </ul>
-        {doMes.length > 0 && (
-          <ul>
-            {doMes.map(([dia, nome]) => (
-              <li key={dia}>
-                <Estrela aria-hidden="true" />
-                <b>{nome}</b>dia {Number(dia.slice(8))}
-              </li>
-            ))}
-          </ul>
-        )}
-      </details>
-    </div>
-  )
-}
-
-/* Dia e horário fixos de cada encontro */
-const Fixos = ({ lista }) => (
-  <ul>
-    {lista.map((e) => (
-      <li key={e.titulo}>
-        <u style={{ background: e.cor }} />
-        <b>{e.titulo}</b>{' '}
-        <span>
-          {DIAS[e.dia]}, {horario(e)}
-          {e.cadaDias ? ', a cada 15 dias' : ''}
-        </span>
-      </li>
-    ))}
-  </ul>
-)
-
 /* Calendário do mês: um cartão de vidro sobre o tecido de linho */
 export default function Agenda() {
   const agora = useMemo(agoraEmFortaleza, [])
@@ -243,10 +189,6 @@ export default function Agenda() {
   const [foco, setFoco] = useState(null)
 
   const dias = useMemo(() => diasDoMes(agora, distancia), [agora, distancia])
-  const { tempo, faixas } = useMemo(() => liturgiaDoMes(dias, agora, distancia), [dias, agora, distancia])
-  /* em recesso, ou com data de início ainda por vir */
-  const parou = (e) => emRecesso(e.arte, agora) || Boolean(e.desde && e.desde > hoje)
-  const parados = encontros.filter(parou)
 
   const muda = (n) => {
     setDistancia(distancia + n)
@@ -265,7 +207,7 @@ export default function Agenda() {
     <section id="agenda">
       <div className="w">
         <div className={classes('cal-v', detalhado && 'det')} id="cal">
-          {/* o mês envelhece: no HTML gerado pelo build ficam só os avisos e a lista fixa abaixo */}
+          {/* o mês envelhece: no HTML gerado pelo build fica só o aviso abaixo */}
           {!import.meta.env.SSR && (
             <>
               <div className="cal-t">
@@ -330,17 +272,6 @@ export default function Agenda() {
               Ver @iccidadeverde
             </a>
           </div>
-          <div className="cal-l" id="cal-leg">
-            <Fixos lista={encontros.filter((e) => !parou(e))} />
-            {parados.length > 0 && (
-              <div className="cal-r">
-                <h3>Em recesso por enquanto</h3>
-                <p>Estes encontros estão temporariamente sem datas. Os dias e horários fixos continuam sendo estes:</p>
-                <Fixos lista={parados} />
-              </div>
-            )}
-          </div>
-          {!import.meta.env.SSR && <Liturgia tempo={tempo} faixas={faixas} mes={chave(dias[0]).slice(0, 7)} />}
         </div>
       </div>
     </section>

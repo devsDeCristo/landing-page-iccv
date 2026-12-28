@@ -85,3 +85,43 @@
     flex: 1 0 100% !important;
   }
 }
+/* tela estreita: globo e flor lado a lado. Abaixo de 480px a flor precisa da largura toda, para dar para tocar nas pétalas */
+@media (min-width: 480px) and (max-width: 860px) {
+  #cremos .w {
+    display: grid;
+    grid-template: 'tit tit' auto 'glo flor' auto 'pon pon' auto 'lis lis' auto/minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 20px;
+    align-items: center;
+  }
+  #cremos .abre,
+  #cremos .credo {
+    display: contents;
+  }
+  #cremos .rotulo {
+    grid-area: tit;
+  }
+  #cremos #mundo {
+    grid-area: glo;
+    height: clamp(250px, 48vw, 410px);
+  }
+  #cremos #sol {
+    grid-area: flor;
+    margin: 0 auto;
+  }
+  #cremos .atras {
+    grid-area: pon;
+    margin-top: 22px;
+  }
+  #cremos .lista {
+    grid-area: lis;
+    margin-top: 24px;
+  }
+  #ponto p {
+    min-height: 0;
+  }
+}
+@media (min-width: 480px) and (max-width: 700px) {
+  #sol .p text {
+    font-size: 18px;
+  }
+}
