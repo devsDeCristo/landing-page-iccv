@@ -81,8 +81,8 @@ export default function Eventos() {
           </div>
           <div className="insc">
             <p>
-              Retiro, conferência, cursilhos, Santa Ceia e outros encontros que marcam a nossa caminhada. As datas e as inscrições ficam no
-              ICCV Eventos. Na primeira vez, é só criar o seu cadastro.
+              Retiro, conferência, cursilhos e outros encontros que marcam a nossa caminhada. As datas e as inscrições ficam no ICCV
+              Eventos. Na primeira vez, é só criar o seu cadastro.
             </p>
             <a className="btn sol" href={links.eventos} target="_blank" rel="noopener">
               Ver datas e se inscrever
