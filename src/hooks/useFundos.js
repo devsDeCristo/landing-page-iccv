@@ -26,13 +26,13 @@ export function useFundos() {
     }
     const fotoGrande = async () => {
       try {
-        const [a, b] = await Promise.all([abre('folhas-hero.webp'), abre('folhas-hero-max.jpg')])
+        const [a, b] = await Promise.all([abre('folhas-hero.webp'), abre('folhas-hero-max.webp')])
         if (montado && Math.abs(a - b) < 0.02)
           document
             .getElementById('inicio')
             .style.setProperty(
               '--hero',
-              `url(${imagem('folhas-hero-max.jpg')}) center/cover,url(${imagem('folhas-hero.webp')}) center/cover`,
+              `url(${imagem('folhas-hero-max.webp')}) center/cover,url(${imagem('folhas-hero.webp')}) center/cover`,
             )
       } catch {
         /* fica a foto leve */

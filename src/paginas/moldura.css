@@ -18,9 +18,9 @@ body {
   color: var(--creme);
 }
 /* a mesma passagem da página inicial: a foto vira verde médio (--h) e só então se dissolve no papel (--f), em curva suave.
-   folhas-topo e folhas-topo-leve são o folhas-hero.webp reduzido */
+   folhas-topo-leve é o folhas-hero.webp reduzido, para o celular */
 .abertura::before {
-  --foto: url(/imagens/folhas-topo.webp);
+  --foto: url(/imagens/folhas-hero.webp);
   --h: 250px;
   --f: 150px;
   --me: linear-gradient(
