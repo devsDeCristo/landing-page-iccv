@@ -1,4 +1,23 @@
 /* Ideia: um jardim que cresce com a leitura. Cores e formas vêm das artes da igreja: sóis, meias-luas, estrelas e linhas orgânicas. */
+/* letras guardadas no site (licença livre OFL): sem espera pelo Google Fonts */
+@font-face {
+  font-family: 'Elsie';
+  src: url(/fontes/elsie-regular.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url(/fontes/montserrat-variavel.woff2) format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ms Madi';
+  src: url(/fontes/ms-madi-regular.woff2) format('woff2');
+  font-weight: 400;
+  font-display: block; /* a frase só aparece já na letra cursiva */
+}
 :root {
   color-scheme: light;
   --mata: #032915;

@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { useTinta } from '../hooks/useTinta'
 import Pausar from './Pausar'
 import QuadroEncontro from './QuadroEncontro'
@@ -28,7 +28,17 @@ function Estrela({ classe, medidas }) {
   )
 }
 
+/* o Bem-vindo já vem escrito no HTML e começa a se animar antes do React. Guarda quando, para ele continuar em vez de recomeçar */
+const comecou = import.meta.env.SSR ? null : document.querySelector('#inicio h1 span')?.getAnimations()[0]?.startTime
+
 export default function Inicio() {
+  const titulo = useRef(null)
+  useLayoutEffect(() => {
+    if (comecou == null) return
+    titulo.current.getAnimations({ subtree: true }).forEach((a) => {
+      a.startTime = comecou
+    })
+  }, [])
   return (
     <section id="inicio">
       <div className="f" aria-hidden="true"></div>
@@ -36,7 +46,7 @@ export default function Inicio() {
         <Estrela key={medidas['--y']} classe={cel ? 'estb cel' : 'estb'} medidas={medidas} />
       ))}
       <div className="w">
-        <h1>
+        <h1 ref={titulo}>
           <b className="so-leitor">Bem-vindo à Igreja de Cristo Cidade Verde, em Nova Parnamirim</b>
           {BEM_VINDO.map((letra, i) => (
             <span key={i} aria-hidden="true" style={{ '--i': i, '--c': AJUSTE[i] }}>

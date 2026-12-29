@@ -24,15 +24,6 @@
 #inicio {
   --hero: url(/imagens/folhas-hero.webp) center/cover;
 }
-#inicio .w {
-  transition: opacity 0.45s;
-}
-.espera #inicio .w {
-  opacity: 0;
-}
-.espera #inicio h1 * {
-  animation: none;
-}
 @keyframes respira {
   to {
     transform: scale(1.07) rotate(0.8deg);
@@ -83,11 +74,11 @@
   animation-delay: calc(var(--i) * 75ms + 0.15s);
   transform-origin: 50% 100%;
 }
+/* só posição e transparência: o navegador anima estas à parte, sem travar quando o processador está ocupado */
 @keyframes brota {
   from {
     transform: translateY(18%);
     opacity: 0;
-    filter: blur(6px);
   }
 }
 #inicio .mao {

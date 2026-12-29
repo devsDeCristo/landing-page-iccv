@@ -85,3 +85,13 @@ footer .pausar {
 .rel {
   z-index: 1;
 }
+/* fundos: cada seção só baixa os seus quando a pessoa se aproxima (useFundos põe "com-fundo"). Até lá fica a cor */
+@media (scripting: enabled) {
+  :is(section, .base, footer):not(#inicio, .com-fundo),
+  :is(section, .base, footer):not(#inicio, .com-fundo)::before,
+  :is(section, .base, footer):not(#inicio, .com-fundo) *,
+  :is(section, .base, footer):not(#inicio, .com-fundo) *::before,
+  :is(section, .base, footer):not(#inicio, .com-fundo) *::after {
+    background-image: none !important;
+  }
+}

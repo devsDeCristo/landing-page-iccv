@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { calmo } from '../lib/ambiente'
 import { estrela, sorteio } from '../lib/desenho'
 import { quieto } from '../lib/movimento'
+import { quandoPerto } from '../lib/perto'
 import { texturiza } from '../lib/tinta'
 
 const VERDES = ['#006b54', '#032915', '#0b8468']
@@ -48,12 +49,15 @@ export default function Jardim() {
   useEffect(() => {
     const jardim = svg.current
     const secao = jardim.closest('section')
-    let plantas = planta(jardim)
+    let plantas = []
+    const esquece = quandoPerto(jardim, () => {
+      plantas = planta(jardim)
+    })
     let largura = window.innerWidth
     const refaz = () => {
       if (window.innerWidth === largura) return
       largura = window.innerWidth
-      plantas = planta(jardim)
+      if (plantas.length) plantas = planta(jardim)
     }
 
     /* x nulo solta todas */
@@ -101,6 +105,7 @@ export default function Jardim() {
     secao.addEventListener('pointerleave', sai)
     window.addEventListener('resize', refaz)
     return () => {
+      esquece()
       olho.disconnect()
       clearTimeout(solta)
       cancelAnimationFrame(quadro)

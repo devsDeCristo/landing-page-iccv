@@ -16,6 +16,17 @@ export function useFundos() {
       rootMargin: '200px 0px',
     })
 
+    /* os fundos de cada seção são baixados um pouco antes de ela aparecer */
+    olha(
+      [...document.querySelectorAll('section, .base, footer')],
+      (v, olho) => {
+        if (!v.isIntersecting) return
+        v.target.classList.add('com-fundo')
+        olho.unobserve(v.target)
+      },
+      { rootMargin: '1500px 0px' },
+    )
+
     const leve = window.innerWidth < 941 || navigator.connection?.saveData
     /* em tela larga, a versão grande da foto do topo entra depois que tudo carregou, se tiver o mesmo enquadramento da leve */
     const abre = async (nome) => {

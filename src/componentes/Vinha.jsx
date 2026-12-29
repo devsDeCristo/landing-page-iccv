@@ -6,6 +6,26 @@ import { useQuadros } from '../hooks/useQuadros'
 const VERDES = ['#006b54', '#7fd3a8', '#0b8468', '#ffb163']
 const lim = (k) => Math.max(0, Math.min(1, k))
 
+/* Pontos ao longo do caule, de curva em curva, com a distância andada até cada um. Bem mais rápido que perguntar cada ponto ao navegador */
+const PARTES = 60
+function mede(curvas) {
+  const pontos = []
+  let q = 0
+  curvas.forEach(([x0, y0, x1, y1, x2, y2, x3, y3]) => {
+    for (let i = pontos.length ? 1 : 0; i <= PARTES; i++) {
+      const t = i / PARTES
+      const u = 1 - t
+      const [a, b, c, d] = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t]
+      const x = a * x0 + b * x1 + c * x2 + d * x3
+      const y = a * y0 + b * y1 + c * y2 + d * y3
+      const antes = pontos.at(-1)
+      if (antes) q += Math.hypot(x - antes.x, y - antes.y)
+      pontos.push({ x, y, q })
+    }
+  })
+  return pontos
+}
+
 /* Desenha o caule e as folhas dentro do svg e devolve o que a animação precisa */
 function planta(svg) {
   const sorte = sorteio(11)
@@ -16,10 +36,14 @@ function planta(svg) {
   const n = Math.max(4, Math.round(h / 210))
   const s = h / n
   /* nasce atrás das faixas */
-  let d = `M${c} ${window.innerWidth <= 760 ? -128 : -200}`
+  const topo = window.innerWidth <= 760 ? -128 : -200
+  let d = `M${c} ${topo}`
+  const curvas = []
   for (let i = 0; i < n; i++) {
     const l = i % 2 ? 1 : -1
-    d += `C${c + l * A * 1.5} ${i * s + s * 0.25} ${c + l * A * 1.5} ${i * s + s * 0.75} ${c} ${(i + 1) * s}`
+    const curva = [c + l * A * 1.5, i * s + s * 0.25, c + l * A * 1.5, i * s + s * 0.75, c, (i + 1) * s]
+    d += `C${curva.join(' ')}`
+    curvas.push([c, i ? i * s : topo, ...curva])
   }
   svg.innerHTML = `<path class="t" d="${d}"/>`
   const caule = svg.firstChild
@@ -28,9 +52,18 @@ function planta(svg) {
   const passo = w < 120 ? 64 : 56
   const tamanho = w < 120 ? 0.52 : 1.15
   const folhas = []
+  const pontos = mede(curvas)
+  let k = 1
+  /* sempre pedido em ordem crescente */
+  const ponto = (q) => {
+    while (k < pontos.length - 1 && pontos[k].q < q) k++
+    const [a, b] = [pontos[k - 1], pontos[k]]
+    const z = (q - a.q) / (b.q - a.q)
+    return { x: a.x + (b.x - a.x) * z, y: a.y + (b.y - a.y) * z }
+  }
   for (let q = 70, i = 0; q < comprimento - 20; q += passo, i++) {
-    const a = caule.getPointAtLength(q)
-    const b = caule.getPointAtLength(q + 2)
+    const a = ponto(q)
+    const b = ponto(q + 2)
     const e = document.createElementNS('http://www.w3.org/2000/svg', 'use')
     e.setAttribute('href', '#folha-g')
     e.setAttribute('fill', VERDES[i % 7 === 5 ? 3 : i % 3])
@@ -75,9 +108,11 @@ export default function Vinha() {
 
   useEffect(() => {
     let largura = window.innerWidth
+    let altura = 0
     let montado = true
     const refaz = () => {
       if (!montado) return
+      altura = svg.current.clientHeight
       pe.current = planta(svg.current)
       cresce(0)
     }
@@ -87,7 +122,8 @@ export default function Vinha() {
       refaz()
     }
     refaz()
-    document.fonts.ready.then(refaz)
+    /* as letras definitivas podem mudar a altura da história */
+    document.fonts.ready.then(() => montado && svg.current.clientHeight !== altura && refaz())
     window.addEventListener('resize', aoMudar)
     return () => {
       montado = false

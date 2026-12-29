@@ -2,7 +2,7 @@
 .base {
   background:
     linear-gradient(#071c18b0, #071c1894),
-    url(/imagens/capa.webp) center/cover;
+    url(/imagens/capa.webp) center/cover #0c2320;
 }
 .base #fim,
 .base footer {
