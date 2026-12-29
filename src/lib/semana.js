@@ -98,7 +98,8 @@ export function situacao(agora) {
   const daSemana = encontros.map((e) => {
     let falta = (inicioNaSemana(e) - m + SEMANA) % SEMANA || SEMANA
     const data = () => chave(somaMinutos(agora, falta))
-    while (temEspecial(data()) || !aconteceEm(e, data())) falta += SEMANA
+    /* procura por até um ano: no recesso sem data de volta não há próxima data, e a busca travaria a página */
+    while (falta < SEMANA * 53 && (temEspecial(data()) || !aconteceEm(e, data()))) falta += SEMANA
     return { encontro: e, falta, tipo: 'semana' }
   })
   const deData = marcados
