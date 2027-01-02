@@ -87,7 +87,7 @@ src/
 
 ## Colocar no ar
 
-O site fica em `iccidadeverde.com`. Cada push na `main` gera a imagem Docker, publica no GitHub Container Registry e atualiza o serviço `landing-page-iccv_web` no Docker Swarm (`.github/workflows/build-push.yml`). O serviço precisa ter sido criado antes no servidor, e o repositório precisa dos secrets `DEPLOY_HOST`, `DEPLOY_USER` e `DEPLOY_PASSWORD`. Sem `DEPLOY_HOST`, só a imagem é publicada.
+O site fica em `iccidadeverde.com`. Cada push na `main` gera a imagem Docker, publica no GitHub Container Registry e atualiza o serviço `landing-page-iccv_web` no Docker Swarm (`.github/workflows/build-push.yml`). O serviço precisa ter sido criado antes no servidor, e o repositório precisa dos secrets `DEPLOY_HOST` e `DEPLOY_SSH_KEY` (a chave só atualiza este serviço). Sem `DEPLOY_HOST`, só a imagem é publicada.
 
 Para testar a imagem no computador, em `http://localhost:8080`:
 
